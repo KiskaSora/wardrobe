@@ -47,7 +47,13 @@
   {
    "id": "c1791273877107",
    "name": "vampire",
-   "char": "ch1"
+   "char": "ch1",
+   "magazine": {
+    "coverType": "upload",
+    "showCoverText": true,
+    "coverFit": "crop",
+    "coverImage": "images/mag-c1791273877107-1795928728601.png"
+   }
   },
   {
    "id": "c1791526987608",
@@ -113,7 +119,13 @@
   {
    "id": "c1791882891679",
    "name": "asia suhi",
-   "char": "ch1"
+   "char": "ch1",
+   "magazine": {
+    "coverType": "upload",
+    "showCoverText": true,
+    "coverFit": "crop",
+    "coverImage": "images/mag-c1791882891679-1795928732579.png"
+   }
   },
   {
    "id": "c1791882924457",
