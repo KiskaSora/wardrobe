@@ -522,12 +522,38 @@
   {
    "id": "c1795931503349",
    "name": "GODDES CASUAL",
-   "char": "ch1795931068428"
+   "char": "ch1795931068428",
+   "magazine": {
+    "coverType": "upload",
+    "showCoverText": true,
+    "coverFit": "crop",
+    "titleSize": 67,
+    "titleY": 12,
+    "titleInk": "#ffffff",
+    "titleAlign": "center",
+    "coverShade": 17,
+    "showTop": false,
+    "showBottom": true,
+    "coverImage": "images/mag-c1795931503349-1795933550021.png"
+   }
   },
   {
    "id": "c1795932498927",
    "name": "Silk Garden",
-   "char": "ch1795931068428"
+   "char": "ch1795931068428",
+   "magazine": {
+    "coverType": "upload",
+    "showCoverText": true,
+    "coverFit": "crop",
+    "titleSize": 75,
+    "titleY": 84,
+    "titleInk": "#ffffff",
+    "titleAlign": "center",
+    "coverShade": 23,
+    "showTop": false,
+    "showBottom": true,
+    "coverImage": "images/mag-c1795932498927-1795933554419.png"
+   }
   }
  ],
  "items": [
