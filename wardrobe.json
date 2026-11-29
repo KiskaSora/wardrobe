@@ -173,6 +173,11 @@
    "id": "c1795916260508",
    "name": "my fandom my man",
    "char": "ch1791815482305"
+  },
+  {
+   "id": "c1795924897360",
+   "name": "тест",
+   "char": "ch1791815644486"
   }
  ],
  "items": [
@@ -2594,5 +2599,7 @@
    "name": "Эндзин",
    "desc": "enjin (gachiakuta), handsome adult man, tall, lean muscular build, spiky swept-back sandy blond hair, sharp golden eyes, thick eyebrows, defined jawline, high cheekbones, straight nose, attractive masculine face, half-lidded eyes, confident seductive smirk, black hoop earrings, tattoos on neck and hands, black nail polish, rings, effortlessly sexy, charismatic, cocky expression"
   }
- ]
+ ],
+ "trash": [],
+ "drafts": []
 }
