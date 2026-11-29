@@ -300,32 +300,110 @@
   {
    "id": "c1795349182463",
    "name": "casual",
-   "char": "ch1795349119245"
+   "char": "ch1795349119245",
+   "magazine": {
+    "coverType": "upload",
+    "showCoverText": true,
+    "coverFit": "crop",
+    "titleSize": 109,
+    "titleY": 24,
+    "titleInk": "#ffffff",
+    "titleAlign": "left",
+    "coverShade": 23,
+    "showTop": false,
+    "showBottom": true,
+    "coverImage": "images/mag-c1795349182463-1795930827844.png"
+   }
   },
   {
    "id": "c1795349204363",
    "name": "nigthmare",
-   "char": "ch1795349119245"
+   "char": "ch1795349119245",
+   "magazine": {
+    "coverType": "upload",
+    "showCoverText": true,
+    "coverFit": "crop",
+    "titleSize": 111,
+    "titleY": 84,
+    "titleInk": "#ffffff",
+    "titleAlign": "center",
+    "coverShade": 16,
+    "showTop": false,
+    "showBottom": true,
+    "coverImage": "images/mag-c1795349204363-1795930831462.png"
+   }
   },
   {
    "id": "c1795350013214",
    "name": "narutonyashka",
-   "char": "ch1795349119245"
+   "char": "ch1795349119245",
+   "magazine": {
+    "coverType": "upload",
+    "showCoverText": true,
+    "coverFit": "crop",
+    "titleSize": 79,
+    "titleY": 84,
+    "titleInk": "#ffffff",
+    "titleAlign": "center",
+    "coverShade": 22,
+    "showTop": false,
+    "showBottom": true,
+    "coverImage": "images/mag-c1795350013214-1795930834349.png"
+   }
   },
   {
    "id": "c1795351409083",
    "name": "little home",
-   "char": "ch1795349119245"
+   "char": "ch1795349119245",
+   "magazine": {
+    "coverType": "upload",
+    "showCoverText": true,
+    "coverFit": "crop",
+    "titleSize": 126,
+    "titleY": 78,
+    "titleInk": "#ffffff",
+    "titleAlign": "center",
+    "coverShade": 24,
+    "showTop": false,
+    "showBottom": true,
+    "coverImage": "images/mag-c1795351409083-1795930837505.png"
+   }
   },
   {
    "id": "c1795517749254",
    "name": "animals couture",
-   "char": "ch1795349119245"
+   "char": "ch1795349119245",
+   "magazine": {
+    "coverType": "upload",
+    "showCoverText": true,
+    "coverFit": "crop",
+    "titleSize": 82,
+    "titleY": 84,
+    "titleInk": "#ffffff",
+    "titleAlign": "center",
+    "coverShade": 22,
+    "showTop": false,
+    "showBottom": true,
+    "coverImage": "images/mag-c1795517749254-1795930840593.png"
+   }
   },
   {
    "id": "c1795518792524",
    "name": "butterflay",
-   "char": "ch1795349119245"
+   "char": "ch1795349119245",
+   "magazine": {
+    "coverType": "upload",
+    "showCoverText": true,
+    "coverFit": "crop",
+    "titleSize": 90,
+    "titleY": 84,
+    "titleInk": "#ffffff",
+    "titleAlign": "center",
+    "coverShade": 35,
+    "showTop": false,
+    "showBottom": true,
+    "coverImage": "images/mag-c1795518792524-1795930844021.png"
+   }
   },
   {
    "id": "c1795519025570",
@@ -340,12 +418,38 @@
   {
    "id": "c1795592623141",
    "name": "no no sleep",
-   "char": "ch1795349119245"
+   "char": "ch1795349119245",
+   "magazine": {
+    "coverType": "upload",
+    "showCoverText": true,
+    "coverFit": "crop",
+    "titleSize": 100,
+    "titleY": 84,
+    "titleInk": "#ffffff",
+    "titleAlign": "center",
+    "coverShade": 45,
+    "showTop": false,
+    "showBottom": true,
+    "coverImage": "images/mag-c1795592623141-1795930847096.png"
+   }
   },
   {
    "id": "c1795597584612",
    "name": "FANDOM PUSH",
-   "char": "ch1795349119245"
+   "char": "ch1795349119245",
+   "magazine": {
+    "coverType": "upload",
+    "showCoverText": true,
+    "coverFit": "crop",
+    "titleSize": 78,
+    "titleY": 84,
+    "titleInk": "#ffffff",
+    "titleAlign": "center",
+    "coverShade": 13,
+    "showTop": false,
+    "showBottom": true,
+    "coverImage": "images/mag-c1795597584612-1795930850462.png"
+   }
   },
   {
    "id": "c1795782661018",
