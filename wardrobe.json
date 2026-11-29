@@ -279,7 +279,7 @@
    "cat": "c1791880510438",
    "desc": "Main color: Icy blue / silver / pale grey.\nDress: Off-the-shoulder bridal gown with a structured silver-blue corset, embroidered floral details, delicate lacing, and decorative silver chains across the bodice. The fitted waist transitions into a layered skirt made of sheer, gathered fabric with cascading ruffles and asymmetrical draping. The front of the skirt features a high slit, while fine chains and jeweled ornaments are attached along the hips.\nSilhouette: Hourglass shape with a fitted corseted bodice, defined waist, and voluminous flowing skirt.\nLength: Full-length gown reaching the floor with a long, translucent train.\nSleeves: Detached off-the-shoulder puff sleeves made from sheer icy-blue fabric, with layered ruffles, gathered sections, and fitted cuffs.\nFootwear: Silver pointed high heels with delicate ankle chains and metallic embellishments.\nAccessories: Long translucent bridal veil, silver choker, layered fine necklaces, dangling crystal earrings, delicate waist chains, jeweled corset ornaments, and silver hair accessories.\nHairstyle: Very long, thick hair with soft, loose waves and face-framing curls, partially covered by a sheer silver-blue veil.",
    "img": "images/i1791531619006.jpg",
-   "fav": false
+   "fav": true
   },
   {
    "id": "i1791531827238",
@@ -2484,6 +2484,27 @@
    "cat": "c1795916260508",
    "desc": "",
    "img": "images/i1795919451195.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1795924101838",
+   "cat": "c1795916260508",
+   "desc": "",
+   "img": "images/i1795924101838.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1795924101839",
+   "cat": "c1795916260508",
+   "desc": "",
+   "img": "images/i1795924101839.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1795924101840",
+   "cat": "c1795916260508",
+   "desc": "",
+   "img": "images/i1795924101840.jpg",
    "fav": false
   }
  ],
