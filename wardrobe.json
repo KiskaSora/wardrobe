@@ -246,12 +246,38 @@
   {
    "id": "c1794120825295",
    "name": "mermaid",
-   "char": "ch1794120817859"
+   "char": "ch1794120817859",
+   "magazine": {
+    "coverType": "upload",
+    "showCoverText": true,
+    "coverFit": "crop",
+    "titleSize": 114,
+    "titleY": 13,
+    "titleInk": "#ffffff",
+    "titleAlign": "center",
+    "coverShade": 35,
+    "showTop": false,
+    "showBottom": true,
+    "coverImage": "images/mag-c1794120825295-1795929934307.png"
+   }
   },
   {
    "id": "c1794120860812",
    "name": "casual girl",
-   "char": "ch1794120817859"
+   "char": "ch1794120817859",
+   "magazine": {
+    "coverType": "upload",
+    "showCoverText": true,
+    "coverFit": "crop",
+    "titleSize": 102,
+    "titleY": 84,
+    "titleInk": "#ffffff",
+    "titleAlign": "right",
+    "coverShade": 15,
+    "showTop": false,
+    "showBottom": true,
+    "coverImage": "images/mag-c1794120860812-1795929942878.png"
+   }
   },
   {
    "id": "c1794122586840",
