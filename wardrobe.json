@@ -408,12 +408,38 @@
   {
    "id": "c1795519025570",
    "name": "BITE",
-   "char": "ch1795349119245"
+   "char": "ch1795349119245",
+   "magazine": {
+    "coverType": "upload",
+    "showCoverText": true,
+    "coverFit": "crop",
+    "titleSize": 142,
+    "titleY": 82,
+    "titleInk": "#ffffff",
+    "titleAlign": "left",
+    "coverShade": 35,
+    "showTop": false,
+    "showBottom": true,
+    "coverImage": "images/mag-c1795519025570-1795930922852.png"
+   }
   },
   {
    "id": "c1795520745077",
    "name": "ALT!",
-   "char": "ch1795349119245"
+   "char": "ch1795349119245",
+   "magazine": {
+    "coverType": "upload",
+    "showCoverText": true,
+    "coverFit": "crop",
+    "titleSize": 145,
+    "titleY": 83,
+    "titleInk": "#ffffff",
+    "titleAlign": "center",
+    "coverShade": 37,
+    "showTop": false,
+    "showBottom": true,
+    "coverImage": "images/mag-c1795520745077-1795930927206.png"
+   }
   },
   {
    "id": "c1795592623141",
