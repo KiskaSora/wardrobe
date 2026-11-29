@@ -245,13 +245,6 @@
    "fav": false
   },
   {
-   "id": "i1791530860215",
-   "cat": "c1791815508301",
-   "desc": "Main color: Ivory / off-white.  \nDress: Luxurious off-the-shoulder corseted gown with a structured ivory satin bodice, delicate gold embroidery, decorative corset lacing, and layered ruffles. The fitted bodice flows into a gathered, asymmetrical skirt with cascading fabric panels, a high front slit, and a long flowing train.  \nSilhouette: Hourglass shape with a tightly fitted waist, structured corset, and voluminous layered skirt.  \nLength: Full-length gown reaching the floor with an extended train.  \nSleeves: Detached oversized off-the-shoulder puff sleeves made from sheer ivory fabric, gathered at the upper arms and wrists.  \nFootwear: Pointed ivory high heels with delicate gold detailing. White lace thigh-high stockings with intricate floral patterns.  \nAccessories: Pearl choker, layered delicate gold chains, dangling pearl and gold earrings, fine gold body chains, and decorative gold clasps throughout the corset and skirt.  \nHairstyle: Very long, voluminous hair in loose, soft curls, with delicate metallic ornaments woven into the sides.",
-   "img": "images/i1791530860215.jpg",
-   "fav": false
-  },
-  {
    "id": "i1791530912188",
    "cat": "c1791881889850",
    "desc": "Main color: Dark olive green / black.  \nDress: Dramatic witch gown with a deep plunging neckline, fitted wrap-style bodice, cinched waist, and layered asymmetrical skirt. Black fabric forms a long trailing underskirt, while dark olive-green panels overlap at the front and sides, revealing the legs through a high slit. Decorative belts, buckles, and gold chains wrap around the waist and hips.  \nSilhouette: Hourglass shape with a fitted bodice, defined waist, voluminous sleeves, and flowing layered skirt.  \nLength: Floor-length gown with a long black train and an asymmetrical front opening.  \nSleeves: Oversized gathered bishop sleeves in dark olive-green fabric, with voluminous shoulders and fitted black cuffs.  \nFootwear: Black pointed high heels with delicate gold ankle chains.  \nAccessories: Wide-brimmed pointed black witch hat decorated with feathers, dried botanical ornaments, and antique metallic details; black gloves, layered gold necklaces, a decorative waist belt, dangling earrings, and delicate gold chains.  \nHairstyle: Very long, thick hair with abundant loose waves flowing over the shoulders and down the back.",
@@ -739,13 +732,6 @@
    "cat": "c1791882466077",
    "desc": "Main color: Burgundy and black. Dress: Off-the-shoulder burgundy satin corset top with black lace trim over a black tiered ruffled maxi skirt with a high slit, chains and a heart charm. Silhouette: Hourglass shape with a defined waist and voluminous layered skirt. Length: Full-length skirt reaching the floor. Sleeves: Fitted long burgundy satin sleeves with lace cuffs. Footwear: Burgundy glossy platform lace-up boots with buckles, worn with black lace-top fishnet stockings. Accessories: Red gem choker, layered silver necklaces, chain and heart charm details, earrings, hair clips. Hairstyle: Long loose curly hair with voluminous soft texture and a small hair clip.",
    "img": "images/i1792734069794.jpg",
-   "fav": false
-  },
-  {
-   "id": "i1792734097317",
-   "cat": "c1791882466077",
-   "desc": "Main color: Glossy black. Dress: Latex-style corset gown with a halter neckline, winged off-shoulder ruffles and a tiered ruffled mermaid skirt. Silhouette: Hourglass shape with a sharply defined waist and a flared skirt. Length: Full-length gown reaching the floor. Sleeves: Fitted long glossy sleeves with fingerless gloves. Footwear: Black glossy lace-up platform heeled boots with buckles, worn with fishnet stockings. Accessories: Black choker, silver details, earrings, hair clips. Hairstyle: Long loose curly hair with voluminous soft texture.",
-   "img": "images/i1792734097317.jpg",
    "fav": false
   },
   {
@@ -2511,6 +2497,13 @@
    "desc": "",
    "img": "images/i1795924101840.jpg",
    "fav": false
+  },
+  {
+   "id": "i1795925060815",
+   "cat": "c1791815508301",
+   "desc": "Main color: Ivory / off-white.  \nDress: Luxurious off-the-shoulder corseted gown with a structured ivory satin bodice, delicate gold embroidery, decorative corset lacing, and layered ruffles. The fitted bodice flows into a gathered, asymmetrical skirt with cascading fabric panels, a high front slit, and a long flowing train.  \nSilhouette: Hourglass shape with a tightly fitted waist, structured corset, and voluminous layered skirt.  \nLength: Full-length gown reaching the floor with an extended train.  \nSleeves: Detached oversized off-the-shoulder puff sleeves made from sheer ivory fabric, gathered at the upper arms and wrists.  \nFootwear: Pointed ivory high heels with delicate gold detailing. White lace thigh-high stockings with intricate floral patterns.  \nAccessories: Pearl choker, layered delicate gold chains, dangling pearl and gold earrings, fine gold body chains, and decorative gold clasps throughout the corset and skirt.  \nHairstyle: Very long, voluminous hair in loose, soft curls, with delicate metallic ornaments woven into the sides.",
+   "img": "images/i1795925060815.jpg",
+   "fav": false
   }
  ],
  "looks": [
@@ -2600,6 +2593,25 @@
    "desc": "enjin (gachiakuta), handsome adult man, tall, lean muscular build, spiky swept-back sandy blond hair, sharp golden eyes, thick eyebrows, defined jawline, high cheekbones, straight nose, attractive masculine face, half-lidded eyes, confident seductive smirk, black hoop earrings, tattoos on neck and hands, black nail polish, rings, effortlessly sexy, charismatic, cocky expression"
   }
  ],
- "trash": [],
+ "trash": [
+  {
+   "id": "i1792734097317",
+   "cat": "c1791882466077",
+   "desc": "Main color: Glossy black. Dress: Latex-style corset gown with a halter neckline, winged off-shoulder ruffles and a tiered ruffled mermaid skirt. Silhouette: Hourglass shape with a sharply defined waist and a flared skirt. Length: Full-length gown reaching the floor. Sleeves: Fitted long glossy sleeves with fingerless gloves. Footwear: Black glossy lace-up platform heeled boots with buckles, worn with fishnet stockings. Accessories: Black choker, silver details, earrings, hair clips. Hairstyle: Long loose curly hair with voluminous soft texture.",
+   "img": "images/i1792734097317.jpg",
+   "fav": false,
+   "deletedAt": 1795924976752,
+   "deletedCatName": "Сорабелла · so so casual"
+  },
+  {
+   "id": "i1791530860215",
+   "cat": "c1791815508301",
+   "desc": "Main color: Ivory / off-white.  \nDress: Luxurious off-the-shoulder corseted gown with a structured ivory satin bodice, delicate gold embroidery, decorative corset lacing, and layered ruffles. The fitted bodice flows into a gathered, asymmetrical skirt with cascading fabric panels, a high front slit, and a long flowing train.  \nSilhouette: Hourglass shape with a tightly fitted waist, structured corset, and voluminous layered skirt.  \nLength: Full-length gown reaching the floor with an extended train.  \nSleeves: Detached oversized off-the-shoulder puff sleeves made from sheer ivory fabric, gathered at the upper arms and wrists.  \nFootwear: Pointed ivory high heels with delicate gold detailing. White lace thigh-high stockings with intricate floral patterns.  \nAccessories: Pearl choker, layered delicate gold chains, dangling pearl and gold earrings, fine gold body chains, and decorative gold clasps throughout the corset and skirt.  \nHairstyle: Very long, voluminous hair in loose, soft curls, with delicate metallic ornaments woven into the sides.",
+   "img": "images/i1791530860215.jpg",
+   "fav": false,
+   "deletedAt": 1795925072385,
+   "deletedCatName": "Сорабелла · princess"
+  }
+ ],
  "drafts": []
 }
