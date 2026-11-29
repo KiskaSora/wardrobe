@@ -204,12 +204,24 @@
   {
    "id": "c1795782661018",
    "name": "wedding",
-   "char": "ch1791815482305"
+   "char": "ch1791815482305",
+   "magazine": {
+    "coverType": "upload",
+    "showCoverText": true,
+    "coverFit": "crop",
+    "coverImage": "images/mag-c1795782661018-1795928397304.png"
+   }
   },
   {
    "id": "c1795916260508",
    "name": "my fandom my man",
-   "char": "ch1791815482305"
+   "char": "ch1791815482305",
+   "magazine": {
+    "coverType": "upload",
+    "showCoverText": true,
+    "coverFit": "crop",
+    "coverImage": "images/mag-c1795916260508-1795928401252.png"
+   }
   }
  ],
  "items": [
