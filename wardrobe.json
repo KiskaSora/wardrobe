@@ -68,6 +68,13 @@
     "coverType": "upload",
     "showCoverText": true,
     "coverFit": "crop",
+    "titleSize": 94,
+    "titleY": 12,
+    "titleInk": "#ffffff",
+    "titleAlign": "center",
+    "coverShade": 15,
+    "showTop": false,
+    "showBottom": true,
     "coverImage": "images/mag-c1791815508301-1795928152128.png"
    }
   },
@@ -79,6 +86,13 @@
     "coverType": "upload",
     "showCoverText": true,
     "coverFit": "crop",
+    "titleSize": 101,
+    "titleY": 84,
+    "titleInk": "#ffffff",
+    "titleAlign": "center",
+    "coverShade": 22,
+    "showTop": false,
+    "showBottom": true,
     "coverImage": "images/mag-c1791880510438-1795928156025.png"
    }
   },
@@ -90,6 +104,13 @@
     "coverType": "upload",
     "showCoverText": true,
     "coverFit": "crop",
+    "titleSize": 88,
+    "titleY": 12,
+    "titleInk": "#ffffff",
+    "titleAlign": "right",
+    "coverShade": 35,
+    "showTop": false,
+    "showBottom": true,
     "coverImage": "images/mag-c1791881889850-1795928159077.png"
    }
   },
@@ -101,6 +122,13 @@
     "coverType": "upload",
     "showCoverText": true,
     "coverFit": "crop",
+    "titleSize": 82,
+    "titleY": 84,
+    "titleInk": "#ffffff",
+    "titleAlign": "center",
+    "coverShade": 13,
+    "showTop": false,
+    "showBottom": true,
     "coverImage": "images/mag-c1791881922706-1795928162215.png"
    }
   },
@@ -113,6 +141,13 @@
     "coverType": "upload",
     "showCoverText": true,
     "coverFit": "crop",
+    "titleSize": 82,
+    "titleY": 84,
+    "titleInk": "#ffffff",
+    "titleAlign": "center",
+    "coverShade": 16,
+    "showTop": false,
+    "showBottom": true,
     "coverImage": "images/mag-c1791882466077-1795928165346.png"
    }
   },
@@ -145,6 +180,13 @@
     "coverType": "upload",
     "showCoverText": true,
     "coverFit": "crop",
+    "titleSize": 57,
+    "titleY": 84,
+    "titleInk": "#ffffff",
+    "titleAlign": "center",
+    "coverShade": 25,
+    "showTop": false,
+    "showBottom": true,
     "coverImage": "images/mag-c1794111487497-1795928168377.png"
    }
   },
@@ -221,6 +263,13 @@
     "coverType": "upload",
     "showCoverText": true,
     "coverFit": "crop",
+    "titleSize": 82,
+    "titleY": 12,
+    "titleInk": "#ffffff",
+    "titleAlign": "center",
+    "coverShade": 35,
+    "showTop": false,
+    "showBottom": true,
     "coverImage": "images/mag-c1795782661018-1795928397304.png"
    }
   },
@@ -232,6 +281,13 @@
     "coverType": "upload",
     "showCoverText": true,
     "coverFit": "crop",
+    "titleSize": 61,
+    "titleY": 84,
+    "titleInk": "#ffffff",
+    "titleAlign": "center",
+    "coverShade": 24,
+    "showTop": false,
+    "showBottom": true,
     "coverImage": "images/mag-c1795916260508-1795928401252.png"
    }
   }
