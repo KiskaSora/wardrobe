@@ -279,9 +279,31 @@ try{SZ=localStorage.getItem('wds')||'m'}catch(e){}
 if(!['s','m','l'].includes(SZ))SZ='m';document.body.dataset.sz=SZ;
 try{const s=localStorage.getItem('wd');if(s)S=JSON.parse(s);G=JSON.parse(localStorage.getItem('wdg')||'{}');dirty=localStorage.getItem('wdd')==='1';lastPush=+localStorage.getItem('wdp')||0}catch(e){}
 function toast(t){const e=$('st');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2800)}
-function save(){try{localStorage.setItem('wd',JSON.stringify(S))}catch(e){toast('Память браузера заполнена, сохрани на GitHub')}}
+// Wardrobe 2.1.1: IndexedDB storage
+const WD_DB='wardrobe-cache-v211:'+location.pathname.replace(/index\.html$/,'').replace(/\/$/,'');
+let wdDb=null,wdQueue=Promise.resolve(),wdLegacy=false;
+const wdActiveKey='wd.idb.active:'+WD_DB;
+function wdOpen(){return new Promise((resolve,reject)=>{let r;try{r=indexedDB.open(WD_DB,1)}catch(e){reject(e);return}r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains('state'))r.result.createObjectStore('state')};r.onerror=()=>reject(r.error||Error('IndexedDB недоступна'));r.onblocked=()=>reject(Error('Закрой другие вкладки гардероба и обнови страницу'));r.onsuccess=()=>{const db=r.result;db.onversionchange=()=>db.close();resolve(db)}})}
+function wdRead(){return new Promise((resolve,reject)=>{const tx=wdDb.transaction('state','readonly'),r=tx.objectStore('state').get('catalog');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);tx.onabort=()=>reject(tx.error||Error('Чтение отменено'))})}
+function wdWrite(record){return new Promise((resolve,reject)=>{const tx=wdDb.transaction('state','readwrite');tx.objectStore('state').put(record,'catalog');tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error||Error('Ошибка записи'));tx.onabort=()=>reject(tx.error||Error('Запись отменена'))})}
+function persistWardrobe(state,changed){
+ const record={state:JSON.parse(JSON.stringify(state)),dirty:!!changed,lastPush};
+ const write=async()=>{if(wdLegacy){localStorage.setItem('wd',JSON.stringify(record.state));localStorage.setItem('wdd',record.dirty?'1':'0');return}if(!wdDb)throw Error('Хранилище ещё не готово');await wdWrite(record);try{localStorage.setItem(wdActiveKey,'1');localStorage.removeItem('wd')}catch(_){} };
+ const result=wdQueue.then(write);wdQueue=result.catch(()=>{});return result;
+}
+function save(){return persistWardrobe(S,dirty).then(()=>true).catch(e=>{toast('Не удалось сохранить локально: '+e.message+'. Не закрывай страницу; сохрани на GitHub.');return false})}
+async function wdInit(){
+ document.body.inert=true;
+ try{
+  let saved;try{wdDb=await wdOpen();saved=await wdRead()}catch(e){let active=false;try{active=localStorage.getItem(wdActiveKey)==='1'}catch(_){}if(active)throw e;wdLegacy=true;wdDb=null;toast('IndexedDB недоступна: используется старое хранилище')}
+  if(saved){if(!saved.state||!Array.isArray(saved.state.items)||!Array.isArray(saved.state.cats))throw Error('Некорректная локальная копия');S=saved.state;dirty=!!saved.dirty;lastPush=+saved.lastPush||0}
+  const a=migrate(),b=clean();let h=false;try{if(!localStorage.getItem('wdh')){h=noHair();localStorage.setItem('wdh','1')}}catch(_){}
+  if(a||b||h)dirty=true;mark(dirty);const ok=await save();render();if(ok&&!dirty&&Date.now()-lastPush>600000)await pull(true);
+  document.body.inert=false;
+ }catch(e){document.body.inert=false;const blocker=document.createElement('div');blocker.setAttribute('role','alert');blocker.style.cssText='position:fixed;inset:0;z-index:9999;background:var(--bg);color:var(--tx);display:grid;place-content:center;padding:30px;text-align:center';const msg=document.createElement('p');msg.textContent='Локальный гардероб не удалось открыть. Чтобы не потерять несохранённые данные, редактирование остановлено: '+e.message;const retry=document.createElement('button');retry.textContent='Попробовать снова';retry.onclick=()=>location.reload();blocker.append(msg,retry);document.body.append(blocker);for(const child of document.body.children)if(child!==blocker)child.inert=true;}
+}
 function mark(v){dirty=v;try{localStorage.setItem('wdd',v?'1':'0')}catch(e){}$('bPush').classList.toggle('dot',v)}
-function commit(){save();mark(true)}
+function commit(){mark(true);save()}
 function clean(){const n=S.items.length+S.cats.length;S.items=S.items.filter(i=>i.id!=='i1'&&i.id!=='i2');S.cats=S.cats.filter(c=>!['c1','c2','c3'].includes(c.id)||S.items.some(i=>i.cat===c.id));return n!==S.items.length+S.cats.length}
 const HAIR=/\b(?:copper-red|ginger-red|auburn|red)\s+hair\b/gi;
 function noHair(){let ch=false;S.items.forEach(i=>{const n=(i.desc||'').replace(HAIR,m=>/^[A-Z]/.test(m)?'Hair':'hair');if(n!==i.desc){i.desc=n;ch=true}});return ch}
@@ -631,7 +653,7 @@ async function push(){
     S.chars.forEach(c=>{if(cpaths[c.id]){c.img=cpaths[c.id];delete c.v}});
     let gone=0;try{gone=await sweep(new Set([...out.items.map(i=>i.img),...out.chars.map(c=>c.img)].filter(Boolean).map(p=>p.split('?')[0])))}catch(e){}
     lastPush=Date.now();try{localStorage.setItem('wdp',lastPush)}catch(e){}
-    save();mark(false);render();toast('Всё сохранено на GitHub'+(gone?' · убрано лишних файлов: '+gone:''))
+    mark(false);await save();render();toast('Всё сохранено на GitHub'+(gone?' · убрано лишних файлов: '+gone:''))
   }catch(e){toast('Ошибка GitHub: '+e.message)}
 }
 async function pull(silent){
@@ -640,12 +662,10 @@ async function pull(silent){
     let d;
     if(G.u&&G.r&&G.t){const r=await fetch(api('wardrobe.json'),{headers:hd()});if(!r.ok)throw new Error('файл не найден');d=JSON.parse(decodeURIComponent(escape(atob((await r.json()).content.replace(/\n/g,'')))))}
     else{const r=await fetch('wardrobe.json?t='+Date.now());if(!r.ok)throw new Error('файл не найден');d=await r.json()}
-    S=d;const a=migrate(),b=clean();save();mark(a||b);render();if(silent!==true)toast('Обновлено')
+    S=d;const a=migrate(),b=clean();mark(a||b);await save();render();if(silent!==true)toast('Обновлено')
   }catch(e){if(silent!==true)toast('Ошибка: '+e.message)}
 }
-{const a=migrate(),b=clean();let h=false;try{if(!localStorage.getItem('wdh')){h=noHair();localStorage.setItem('wdh','1')}}catch(e){}if(a||b||h){save();mark(true)}}
-mark(dirty);render();
-if(!dirty&&Date.now()-lastPush>600000)pull(true);
+wdInit();
 </script>
 
 <!-- Wardrobe 2.0: gallery upgrade. Paste before </body>, after the existing script. -->
@@ -775,7 +795,7 @@ body[data-new-style="off"] .nw{display:none}
  d.addEventListener('paste',e=>{const f=[...(e.clipboardData?.files||[])];if(f.some(x=>x.type.startsWith('image/'))){e.preventDefault();addFiles(f.filter(x=>x.type.startsWith('image/')))}});
  get('wbMode').onclick=()=>{one=!one;draw()};get('wbPrev').onclick=()=>{current--;draw()};get('wbNext').onclick=()=>{current++;draw();get('wbList').querySelector('textarea')?.focus()};get('wbPasteToggle').onclick=()=>{get('wbPaste').hidden=!get('wbPaste').hidden;if(!get('wbPaste').hidden)get('wbPasteText').focus()};get('wbPasteClose').onclick=()=>get('wbPaste').hidden=true;
  get('wbApply').onclick=()=>{const raw=get('wbPasteText').value.replace(/\r\n?/g,'\n');if(!raw.trim())return status('Вставь хотя бы одно описание.',true);const parts=raw.split(/^\s*---+\s*$/m).map(s=>s.trim());if(parts.length>entries.length)return status(`Описаний ${parts.length}, фотографий ${entries.length}. Убери лишние описания.`,true);if(parts.some((p,i)=>entries[i].desc.trim()&&p!==entries[i].desc.trim())&&!confirm('Заменить уже заполненные описания?'))return;parts.forEach((p,i)=>entries[i].desc=p);get('wbPaste').hidden=true;draw();status(`Распределено описаний: ${parts.length} из ${entries.length}.`)};
- get('wbSave').onclick=()=>{if(busy||!can()||!entries.length)return;const cat=get('wbCat').value;if(!S.cats.some(x=>x.id===cat))return status('Выбери существующую категорию.',true);let stamp=Date.now();const used=new Set(S.items.map(x=>x.id));const batch=entries.map(e=>{while(used.has('i'+stamp))stamp++;const id='i'+stamp++;used.add(id);return {id,cat,desc:e.desc.trim(),img:e.url,fav:false}});const next={...S,items:[...S.items,...batch]};try{localStorage.setItem('wd',JSON.stringify(next))}catch(err){return status('Не хватает памяти браузера. Ничего не добавлено. Убери часть фотографий, добавь меньшую партию и сохрани её на GitHub. Оставшиеся фотографии можно загрузить следующей партией.',true)}S.items=next.items;mark(true);const n=batch.length;entries=[];d.close();render();toast(`Добавлено: ${n}. Не забудь сохранить на GitHub.`)};
+ get('wbSave').onclick=async()=>{if(busy||!can()||!entries.length)return;const cat=get('wbCat').value;if(!S.cats.some(x=>x.id===cat))return status('Выбери существующую категорию.',true);let stamp=Date.now();const used=new Set(S.items.map(x=>x.id));const batch=entries.map(e=>{while(used.has('i'+stamp))stamp++;const id='i'+stamp++;used.add(id);return {id,cat,desc:e.desc.trim(),img:e.url,fav:false}});const next={...S,items:[...S.items,...batch]};busy=true;draw();status('Сохраняю фотографии в браузере…');try{await persistWardrobe(next,true)}catch(err){busy=false;draw();return status('Не удалось сохранить: '+(err.message||err.name||'ошибка хранилища')+'. Фотографии и описания остались в этом окне.',true)}S.items=next.items;mark(true);const n=batch.length;entries=[];busy=false;d.close();render();toast(`Добавлено: ${n}. Не забудь сохранить на GitHub.`)};
  // All existing plus buttons call openAdd. Reuse that entry point for one or many files.
  openAdd=function(cat){if(!can())return;entries=[];current=0;one=false;busy=false;fillChars(cat);status();draw();d.showModal()};
 })();
