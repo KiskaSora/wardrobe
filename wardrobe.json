@@ -57,7 +57,12 @@
   {
    "id": "c1791815508301",
    "name": "princess",
-   "char": "ch1791815482305"
+   "char": "ch1791815482305",
+   "magazine": {
+    "coverType": "upload",
+    "showCoverText": true,
+    "coverImage": "images/mag-c1791815508301-1795927402478.png"
+   }
   },
   {
    "id": "c1791880510438",
@@ -72,7 +77,12 @@
   {
    "id": "c1791881922706",
    "name": "sezon holodov",
-   "char": "ch1791815482305"
+   "char": "ch1791815482305",
+   "magazine": {
+    "coverType": "upload",
+    "showCoverText": true,
+    "coverImage": "images/mag-c1791881922706-1795927406354.png"
+   }
   },
   {
    "id": "c1791882466077",
