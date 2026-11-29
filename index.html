@@ -647,5 +647,103 @@ async function pull(silent){
 mark(dirty);render();
 if(!dirty&&Date.now()-lastPush>600000)pull(true);
 </script>
+
+<!-- Wardrobe 2.0: gallery upgrade. Paste before </body>, after the existing script. -->
+<style>
+/* Maintain the existing theme, and retain the original star. */
+body[data-sz="s"]{--ar:3/4;--pbg:#fff;--tw:112px;--gw:116px}
+body[data-sz="m"]{--ar:2/3;--pbg:#fff;--tw:142px;--gw:145px}
+body[data-sz="l"]{--ar:2/3;--pbg:#fff;--tw:174px;--gw:178px}
+.p{background:var(--wardrobe-edge,var(--pbg));isolation:isolate}
+.dp{background:var(--wardrobe-edge,#fff)}
+.p img{object-fit:contain;object-position:center}
+.gr{grid-template-columns:repeat(auto-fill,minmax(min(100%,var(--gw)),1fr))}
+body[data-new-style="mini"] .nw{width:auto;height:auto;top:8px;left:8px;padding:4px 8px;transform:none;filter:none;background:#e8325f;border-radius:20px;font-size:10px;letter-spacing:.5px}
+body[data-new-style="mini"] .nw::before{display:none}
+body[data-new-style="off"] .nw{display:none}
+#wdZoomBtn{position:absolute;bottom:12px;right:12px;z-index:3;background:var(--bg);color:var(--tx)}
+#wdZoom{width:min(96vw,1200px);max-width:96vw;height:94dvh;max-height:94dvh;padding:0;overflow:auto;background:var(--bg)}
+#wdZoom .wd-zoom-head{position:sticky;top:0;z-index:2;display:flex;gap:8px;align-items:center;padding:10px;background:var(--card);border-bottom:1px solid var(--bd)}
+#wdZoom .wd-zoom-head span{flex:1;color:var(--mut);font-size:13px}
+#wdZoomPic{display:block;width:auto;height:auto;max-width:100%;max-height:calc(94dvh - 65px);margin:0 auto;object-fit:contain;cursor:zoom-in}
+#wdZoomPic.wd-zoom-full{max-width:none;max-height:none;min-width:100%;cursor:zoom-out}
+#wdFilmstrip{display:none}
+#wdGalleryOptions{margin-top:14px;border-top:1px solid var(--bd);padding-top:10px}
+#wdGalleryOptions label{display:block;font-size:13px;color:var(--mut);margin:8px 0 0}
+#wdGalleryOptions select{margin:5px 0}
+@media (min-width:900px){
+ .wrap{max-width:1440px;padding-inline:clamp(24px,4vw,60px)}
+ body[data-sz="s"]{--tw:146px;--gw:146px;--ar:3/4}
+ body[data-sz="m"]{--tw:190px;--gw:176px;--ar:2/3}
+ body[data-sz="l"]{--tw:238px;--gw:224px;--ar:2/3}
+ .gr{gap:16px;align-items:start}.rw{gap:14px}
+ #det{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(320px,.85fr);grid-template-rows:minmax(0,1fr) auto;gap:16px 26px;padding:clamp(16px,2.2vw,36px) max(clamp(16px,2.2vw,36px),calc((100vw - 1500px)/2));overflow:auto}
+ #det .dp{grid-column:1;grid-row:1;height:auto;min-height:0;border:1px solid var(--bd);border-radius:20px;background:var(--wardrobe-edge,#fff);box-shadow:none}
+ #det .dp::before,#det .dp::after{display:none}
+ #det .dp img{object-fit:contain;object-position:center}
+ #det .db{grid-column:2;grid-row:1 / 3;max-width:none;width:100%;padding:12px 4px 14px;min-height:0;overflow-y:auto;align-self:stretch;scrollbar-width:thin}
+ #det .db::-webkit-scrollbar{display:block;width:6px}
+ #det .db::-webkit-scrollbar-thumb{background:var(--bd);border-radius:8px}
+ #det #vDesc{line-height:1.55;min-height:160px;overflow:auto;resize:vertical}
+ #wdFilmstrip{grid-column:1;grid-row:2;display:flex;justify-content:center;gap:8px;min-width:0;overflow-x:auto;padding:2px 0 4px}
+ #wdFilmstrip button{flex:0 0 64px;height:85px;padding:0;background:#fff;border:2px solid transparent;overflow:hidden;border-radius:9px;opacity:.72}
+ #wdFilmstrip button[aria-current="true"]{border-color:var(--ac);opacity:1}
+ #wdFilmstrip img{width:100%;height:100%;object-fit:contain;display:block}
+}
+@media (min-width:900px) and (max-height:520px){#det{grid-template-rows:minmax(300px,1fr) auto}}
+</style>
+<script>
+(()=>{
+ 'use strict';
+ const det=document.getElementById('det'),view=document.getElementById('vImg'),szDialog=document.getElementById('dSz');
+ if(!det||!view||!szDialog||document.getElementById('wdFilmstrip'))return;
+ const desktop=matchMedia('(min-width:900px)');
+ const read=(key,fallback)=>{try{return localStorage.getItem(key)||fallback}catch(_){return fallback}};
+ const write=(key,value)=>{try{localStorage.setItem(key,value)}catch(_){}};
+ const sizeKey=()=>desktop.matches?'wd.gallery.desktop.size':'wd.gallery.mobile.size';
+ const oldSize=read('wds','m');
+ for(const k of ['wd.gallery.desktop.size','wd.gallery.mobile.size'])write(k,read(k,oldSize));
+ function applySize(){const s=read(sizeKey(),oldSize);SZ=['s','m','l'].includes(s)?s:'m';document.body.dataset.sz=SZ;}
+ applySize();
+ const originalSetSz=setSz;
+ setSz=function(k){if(!['s','m','l'].includes(k))return;write(sizeKey(),k);originalSetSz(k);};
+ const onResize=()=>{applySize();if(!det.hidden)fit();};
+ if(desktop.addEventListener)desktop.addEventListener('change',onResize);else desktop.addListener(onResize);
+ const styleKey='wd.gallery.newStyle';
+ function applyNew(s){document.body.dataset.newStyle=['star','mini','off'].includes(s)?s:'star';}
+ applyNew(read(styleKey,'star'));
+ const settings=document.createElement('div');settings.id='wdGalleryOptions';
+ const label=document.createElement('label');label.htmlFor='wdNewStyle';label.textContent='Значок новых нарядов';
+ const select=document.createElement('select');select.id='wdNewStyle';
+ for(const [v,t] of [['star','Звёздочка NEW'],['mini','Компактный NEW'],['off','Скрыть']]){const opt=document.createElement('option');opt.value=v;opt.textContent=t;select.append(opt)}
+ select.value=document.body.dataset.newStyle;select.addEventListener('change',()=>{applyNew(select.value);write(styleKey,select.value)});settings.append(label,select);szDialog.querySelector('#szList').after(settings);
+ // Sample the perimeter only. No cropping, file rewrites, network requests or metadata changes.
+ const colors=new Map();const canvas=document.createElement('canvas');canvas.width=32;canvas.height=32;
+ const ctx=canvas.getContext('2d',{willReadFrequently:true});
+ const median=arr=>arr.sort((a,b)=>a-b)[Math.floor(arr.length/2)];
+ function edgeColor(img){
+   if(!ctx||!img.naturalWidth)return '#fff';const src=img.currentSrc||img.src;if(colors.has(src))return colors.get(src);
+   let result='#fff';try{canvas.width=32;canvas.height=32;ctx.clearRect(0,0,32,32);ctx.drawImage(img,0,0,32,32);const pixels=ctx.getImageData(0,0,32,32).data;let samples=[];
+     for(let y=0;y<32;y++)for(let x=0;x<32;x++){if(x>1&&x<30&&y>1&&y<30)continue;const p=(y*32+x)*4;if(pixels[p+3]>245)samples.push([pixels[p],pixels[p+1],pixels[p+2]])}
+     if(samples.length){const m=[0,1,2].map(c=>median(samples.map(a=>a[c])));const agree=samples.filter(a=>Math.max(...a.map((v,i)=>Math.abs(v-m[i])))<=28).length/samples.length;if(agree>=.65)result=`rgb(${m.join(',')})`;}
+   }catch(_){/* cross-origin or unsupported image: retain white */}
+   colors.set(src,result);return result;
+ }
+ function adapt(img){if(!(img instanceof HTMLImageElement)||!img.complete||!img.naturalWidth)return;const frame=img.closest('.p,.dp');if(frame)frame.style.setProperty('--wardrobe-edge',edgeColor(img));}
+ document.addEventListener('load',e=>adapt(e.target),true);
+ document.querySelectorAll('.p img,.dp img').forEach(adapt);
+ const strip=document.createElement('div');strip.id='wdFilmstrip';strip.setAttribute('aria-label','Соседние наряды');det.append(strip);
+ function updateStrip(){if(det.hidden)return;strip.replaceChildren();const k=navL.indexOf(openId);if(k<0)return;const start=Math.max(0,Math.min(k-3,navL.length-7));for(let j=start;j<Math.min(start+7,navL.length);j++){const o=S.items.find(i=>i.id===navL[j]);if(!o||!o.img)continue;const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',`Наряд ${j+1}`);b.setAttribute('aria-current',String(j===k));const im=document.createElement('img');im.src=o.img;im.alt='';b.append(im);b.addEventListener('click',()=>{if(j===navL.indexOf(openId))return;flush();const prev=navL.indexOf(openId);openId=o.id;paint(j>prev?1:-1);det.scrollTop=0;});strip.append(b);}}
+ const originalPaint=paint;paint=function(dir){view.parentElement.style.removeProperty('--wardrobe-edge');originalPaint(dir);adapt(view);updateStrip();const db=det.querySelector('.db');if(db)db.scrollTop=0;};
+ const zoom=document.createElement('dialog');zoom.id='wdZoom';zoom.setAttribute('aria-label','Увеличенное изображение');
+ const zh=document.createElement('div');zh.className='wd-zoom-head';const hint=document.createElement('span');hint.textContent='Нажми на изображение, чтобы увеличить';const close=document.createElement('button');close.type='button';close.className='ghost';close.textContent='Закрыть';close.onclick=()=>zoom.close();zh.append(hint,close);const pic=document.createElement('img');pic.id='wdZoomPic';pic.alt='Наряд';pic.onclick=()=>pic.classList.toggle('wd-zoom-full');zoom.append(zh,pic);document.body.append(zoom);
+ const btn=document.createElement('button');btn.id='wdZoomBtn';btn.type='button';btn.className='ic';btn.setAttribute('aria-label','Увеличить изображение');btn.innerHTML='<svg class="i" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5M8 10.5h5m-2.5-2.5v5"/></svg>';btn.onclick=()=>{pic.src=view.currentSrc||view.src;pic.classList.remove('wd-zoom-full');zoom.showModal();};view.parentElement.append(btn);
+ // The original keyboard listener must not navigate underneath the zoom dialog.
+ window.addEventListener('keydown',e=>{if(zoom.open&&['ArrowLeft','ArrowRight','Escape'].includes(e.key))e.stopImmediatePropagation();},true);
+ zoom.addEventListener('close',()=>{pic.removeAttribute('src');pic.classList.remove('wd-zoom-full');});
+})();
+</script>
+<!-- End Wardrobe 2.0 gallery upgrade -->
+
 </body>
 </html>
