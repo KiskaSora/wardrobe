@@ -65,7 +65,20 @@
   {
    "id": "c1791526987608",
    "name": "dark princess",
-   "char": "ch1791815644486"
+   "char": "ch1791815644486",
+   "magazine": {
+    "coverType": "upload",
+    "showCoverText": true,
+    "coverFit": "crop",
+    "titleSize": 92,
+    "titleY": 84,
+    "titleInk": "#ffffff",
+    "titleAlign": "center",
+    "coverShade": 29,
+    "showTop": false,
+    "showBottom": true,
+    "coverImage": "images/mag-c1791526987608-1795929668706.png"
+   }
   },
   {
    "id": "c1791815508301",
@@ -179,7 +192,20 @@
   {
    "id": "c1791882924457",
    "name": "bunny",
-   "char": "ch1791815644486"
+   "char": "ch1791815644486",
+   "magazine": {
+    "coverType": "upload",
+    "showCoverText": true,
+    "coverFit": "crop",
+    "titleSize": 120,
+    "titleY": 12,
+    "titleInk": "#ffffff",
+    "titleAlign": "right",
+    "coverShade": 14,
+    "showTop": false,
+    "showBottom": true,
+    "coverImage": "images/mag-c1791882924457-1795929673123.png"
+   }
   },
   {
    "id": "c1792672179244",
