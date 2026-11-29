@@ -518,6 +518,11 @@
     "showBottom": true,
     "coverImage": "images/mag-c1795916260508-1795928401252.png"
    }
+  },
+  {
+   "id": "c1795931503349",
+   "name": "GODDES CASUAL",
+   "char": "ch1795931068428"
   }
  ],
  "items": [
@@ -2847,6 +2852,69 @@
    "cat": "c1791526987608",
    "desc": "Main color: Black.\nDress: Gothic floor-length gown with a fitted bodice, high neckline, tightly ruched waist and hips, and layered flowing skirt with intricate lace panels.\nSilhouette: Hourglass shape with a strongly defined waist and fitted upper body, gradually widening into a dramatic trailing skirt.\nLength: Full-length gown reaching and pooling on the floor.\nSleeves: Long fitted semi-sheer sleeves extending to the wrists, with delicate lace detailing along the edges.\nFootwear: Black pointed heeled shoes mostly concealed beneath the long skirt.\nAccessories: Ornate black gothic tiara and a long sheer black lace-edged bridal veil falling to the floor.\nHairstyle: Very long loose wavy hair with soft curtain bangs framing the face.",
    "img": "images/i1795929759583.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1795932420640",
+   "cat": "c1795931503349",
+   "desc": "",
+   "img": "images/i1795932420640.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1795932420641",
+   "cat": "c1795931503349",
+   "desc": "",
+   "img": "images/i1795932420641.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1795932420642",
+   "cat": "c1795931503349",
+   "desc": "",
+   "img": "images/i1795932420642.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1795932420643",
+   "cat": "c1795931503349",
+   "desc": "",
+   "img": "images/i1795932420643.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1795932420644",
+   "cat": "c1795931503349",
+   "desc": "",
+   "img": "images/i1795932420644.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1795932420645",
+   "cat": "c1795931503349",
+   "desc": "",
+   "img": "images/i1795932420645.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1795932420646",
+   "cat": "c1795931503349",
+   "desc": "",
+   "img": "images/i1795932420646.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1795932420647",
+   "cat": "c1795931503349",
+   "desc": "",
+   "img": "images/i1795932420647.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1795932420648",
+   "cat": "c1795931503349",
+   "desc": "",
+   "img": "images/i1795932420648.jpg",
    "fav": false
   }
  ],
