@@ -381,13 +381,6 @@
    "fav": false
   },
   {
-   "id": "i1791276167888",
-   "cat": "c1791526987608",
-   "desc": "Main color: Black.\nDress: Gothic floor-length gown with a fitted bodice, high neckline, tightly ruched waist and hips, and layered flowing skirt with intricate lace panels.\nSilhouette: Hourglass shape with a strongly defined waist and fitted upper body, gradually widening into a dramatic trailing skirt.\nLength: Full-length gown reaching and pooling on the floor.\nSleeves: Long fitted semi-sheer sleeves extending to the wrists, with delicate lace detailing along the edges.\nFootwear: Black pointed heeled shoes mostly concealed beneath the long skirt.\nAccessories: Ornate black gothic tiara and a long sheer black lace-edged bridal veil falling to the floor.\nHairstyle: Very long loose wavy hair with soft curtain bangs framing the face.",
-   "img": "images/i1791276167888.jpg",
-   "fav": false
-  },
-  {
    "id": "i1791526851300",
    "cat": "c1791273877107",
    "desc": "Main color: Dusty rose / muted pink. Dress: Off-the-shoulder corseted gown with a structured sweetheart bodice, ruched fabric panels, layered translucent draping, and intricate silver chain embellishments around the waist and skirt. Silhouette: Hourglass shape with a fitted bodice and defined waist. Length: Asymmetrical floor-length gown with a short inner skirt and long trailing sheer panels. Sleeves: Detached, voluminous sheer sleeves with ruffled edges and hanging fabric strips. Footwear: Pointed dusty rose high heels with delicate crisscross ankle straps. Accessories: Ornate layered silver choker, dangling chains, decorative waist chains, and long earrings. Hairstyle: Hair styled in a messy high bun with loose face-framing strands and wispy bangs.",
@@ -2686,6 +2679,13 @@
    "desc": "Main color: Taupe, warm brown, dark chocolate and charcoal. Outfit: Oversized taupe-brown double-breasted long coat with broad lapels and large dark buttons, worn over a dark chocolate ribbed turtleneck sweater and a brown plaid pleated miniskirt. Silhouette: Relaxed oversized outerwear contrasted with a fitted high-neck sweater, a short structured skirt and long fitted socks. Length: Long coat extending to the ankles, miniskirt ending at the upper thighs, and thigh-high socks reaching above the knees. Sleeves: Long, oversized coat sleeves with gathered cuffs and voluminous fabric. Footwear: Black chunky platform loafers with glossy leather finish, double straps and block heels. Accessories: Black leather belt with a silver buckle, small black shoulder bag with metal hardware, takeaway coffee cup, dark hair clip and subtle earrings. Hairstyle: Very long hair styled in loose natural waves, with soft face-framing strands and a small black hair clip on one side.",
    "img": "images/i1795928137397.jpg",
    "fav": false
+  },
+  {
+   "id": "i1795929759583",
+   "cat": "c1791526987608",
+   "desc": "Main color: Black.\nDress: Gothic floor-length gown with a fitted bodice, high neckline, tightly ruched waist and hips, and layered flowing skirt with intricate lace panels.\nSilhouette: Hourglass shape with a strongly defined waist and fitted upper body, gradually widening into a dramatic trailing skirt.\nLength: Full-length gown reaching and pooling on the floor.\nSleeves: Long fitted semi-sheer sleeves extending to the wrists, with delicate lace detailing along the edges.\nFootwear: Black pointed heeled shoes mostly concealed beneath the long skirt.\nAccessories: Ornate black gothic tiara and a long sheer black lace-edged bridal veil falling to the floor.\nHairstyle: Very long loose wavy hair with soft curtain bangs framing the face.",
+   "img": "images/i1795929759583.jpg",
+   "fav": false
   }
  ],
  "looks": [
@@ -2784,6 +2784,15 @@
    "fav": false,
    "deletedAt": 1795928150169,
    "deletedCatName": "Сорабелла · so so casual"
+  },
+  {
+   "id": "i1791276167888",
+   "cat": "c1791526987608",
+   "desc": "Main color: Black.\nDress: Gothic floor-length gown with a fitted bodice, high neckline, tightly ruched waist and hips, and layered flowing skirt with intricate lace panels.\nSilhouette: Hourglass shape with a strongly defined waist and fitted upper body, gradually widening into a dramatic trailing skirt.\nLength: Full-length gown reaching and pooling on the floor.\nSleeves: Long fitted semi-sheer sleeves extending to the wrists, with delicate lace detailing along the edges.\nFootwear: Black pointed heeled shoes mostly concealed beneath the long skirt.\nAccessories: Ornate black gothic tiara and a long sheer black lace-edged bridal veil falling to the floor.\nHairstyle: Very long loose wavy hair with soft curtain bangs framing the face.",
+   "img": "images/i1791276167888.jpg",
+   "fav": false,
+   "deletedAt": 1795929762786,
+   "deletedCatName": "Лилит · dark princess"
   }
  ],
  "drafts": []
