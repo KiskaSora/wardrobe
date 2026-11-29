@@ -173,11 +173,6 @@
    "id": "c1795916260508",
    "name": "my fandom my man",
    "char": "ch1791815482305"
-  },
-  {
-   "id": "c1795924897360",
-   "name": "тест",
-   "char": "ch1791815644486"
   }
  ],
  "items": [
@@ -2244,7 +2239,11 @@
    "cat": "c1795916260508",
    "desc": "Main color: Obsidian black / icy blue / metallic silver / graphite.\n\nDress: Avant-garde black satin mini dress with a high sculptural folded collar, sharply pointed shoulders, and an asymmetrical draped bodice. Wide structured black waist corset decorated with two oversized metallic silver infinity symbols. Asymmetrical pleated mini skirt with angular overlapping panels. Icy-blue opaque tights decorated with repeating silver eye motifs.\n\nSilhouette: Architectural shoulders, tightly corseted waist, angular pleated skirt, and elongated fitted legs.\n\nLength: Upper-thigh-length mini dress.\n\nSleeves: Long fitted black sleeves with dramatically flared angular cuffs.\n\nFootwear: Glossy black patent leather platform ankle boots with extremely thick soles and oversized silver infinity ornaments.\n\nAccessories: Round black sunglasses, symmetrical metallic silver wing-shaped hair clips, dangling sapphire-blue crystal earrings, and a structured metallic silver shoulder handbag decorated with a large sculptural infinity symbol.\n\nHairstyle: Voluminous high half-up ponytail with cascading waves and center-parted curtain bangs.",
    "img": "images/i1795916273306.jpg",
-   "fav": false
+   "fav": false,
+   "tags": [
+    "Для Годжо"
+   ],
+   "naiPrompt": "black fitted architectural jacket, oversized high stand collar, sculptural corset waist, silver infinity symbol clasps, asymmetrical black pleated skort, 1.5::opaque ice blue tights with silver eye patterns::, black platform ankle boots with infinity-shaped metallic heels, enormous round black sunglasses, structured silver handbag with infinity symbol handle, silver wing-shaped hair clips, blue crystal earrings, sleek high ponytail, icy blue graphic eyeliner, silver eyeshadow, glossy pale pink lipstick, black and silver manicure, futuristic Japanese luxury streetwear"
   },
   {
    "id": "i1795916296243",
@@ -2593,25 +2592,6 @@
    "desc": "enjin (gachiakuta), handsome adult man, tall, lean muscular build, spiky swept-back sandy blond hair, sharp golden eyes, thick eyebrows, defined jawline, high cheekbones, straight nose, attractive masculine face, half-lidded eyes, confident seductive smirk, black hoop earrings, tattoos on neck and hands, black nail polish, rings, effortlessly sexy, charismatic, cocky expression"
   }
  ],
- "trash": [
-  {
-   "id": "i1792734097317",
-   "cat": "c1791882466077",
-   "desc": "Main color: Glossy black. Dress: Latex-style corset gown with a halter neckline, winged off-shoulder ruffles and a tiered ruffled mermaid skirt. Silhouette: Hourglass shape with a sharply defined waist and a flared skirt. Length: Full-length gown reaching the floor. Sleeves: Fitted long glossy sleeves with fingerless gloves. Footwear: Black glossy lace-up platform heeled boots with buckles, worn with fishnet stockings. Accessories: Black choker, silver details, earrings, hair clips. Hairstyle: Long loose curly hair with voluminous soft texture.",
-   "img": "images/i1792734097317.jpg",
-   "fav": false,
-   "deletedAt": 1795924976752,
-   "deletedCatName": "Сорабелла · so so casual"
-  },
-  {
-   "id": "i1791530860215",
-   "cat": "c1791815508301",
-   "desc": "Main color: Ivory / off-white.  \nDress: Luxurious off-the-shoulder corseted gown with a structured ivory satin bodice, delicate gold embroidery, decorative corset lacing, and layered ruffles. The fitted bodice flows into a gathered, asymmetrical skirt with cascading fabric panels, a high front slit, and a long flowing train.  \nSilhouette: Hourglass shape with a tightly fitted waist, structured corset, and voluminous layered skirt.  \nLength: Full-length gown reaching the floor with an extended train.  \nSleeves: Detached oversized off-the-shoulder puff sleeves made from sheer ivory fabric, gathered at the upper arms and wrists.  \nFootwear: Pointed ivory high heels with delicate gold detailing. White lace thigh-high stockings with intricate floral patterns.  \nAccessories: Pearl choker, layered delicate gold chains, dangling pearl and gold earrings, fine gold body chains, and decorative gold clasps throughout the corset and skirt.  \nHairstyle: Very long, voluminous hair in loose, soft curls, with delicate metallic ornaments woven into the sides.",
-   "img": "images/i1791530860215.jpg",
-   "fav": false,
-   "deletedAt": 1795925072385,
-   "deletedCatName": "Сорабелла · princess"
-  }
- ],
+ "trash": [],
  "drafts": []
 }
