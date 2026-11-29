@@ -52,6 +52,13 @@
     "coverType": "upload",
     "showCoverText": true,
     "coverFit": "crop",
+    "titleSize": 57,
+    "titleY": 84,
+    "titleInk": "#ffffff",
+    "titleAlign": "left",
+    "coverShade": 18,
+    "showTop": false,
+    "showBottom": true,
     "coverImage": "images/mag-c1791273877107-1795928728601.png"
    }
   },
@@ -159,6 +166,13 @@
     "coverType": "upload",
     "showCoverText": true,
     "coverFit": "crop",
+    "titleSize": 53,
+    "titleY": 12,
+    "titleInk": "#ffffff",
+    "titleAlign": "right",
+    "coverShade": 24,
+    "showTop": false,
+    "showBottom": true,
     "coverImage": "images/mag-c1791882891679-1795928732579.png"
    }
   },
@@ -170,7 +184,20 @@
   {
    "id": "c1792672179244",
    "name": "casual",
-   "char": "ch1"
+   "char": "ch1",
+   "magazine": {
+    "coverType": "upload",
+    "showCoverText": true,
+    "coverFit": "crop",
+    "titleSize": 77,
+    "titleY": 84,
+    "titleInk": "#ffffff",
+    "titleAlign": "left",
+    "coverShade": 18,
+    "showTop": false,
+    "showBottom": true,
+    "coverImage": "images/mag-c1792672179244-1795929117993.png"
+   }
   },
   {
    "id": "c1794111487497",
@@ -203,7 +230,20 @@
   {
    "id": "c1794122586840",
    "name": "madonna",
-   "char": "ch1"
+   "char": "ch1",
+   "magazine": {
+    "coverType": "upload",
+    "showCoverText": true,
+    "coverFit": "crop",
+    "titleSize": 145,
+    "titleY": 23,
+    "titleInk": "#ffffff",
+    "titleAlign": "center",
+    "coverShade": 35,
+    "showTop": false,
+    "showBottom": true,
+    "coverImage": "images/mag-c1794122586840-1795929122341.png"
+   }
   },
   {
    "id": "c1795349182463",
