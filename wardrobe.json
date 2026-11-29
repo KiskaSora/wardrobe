@@ -61,18 +61,31 @@
    "magazine": {
     "coverType": "upload",
     "showCoverText": true,
-    "coverImage": "images/mag-c1791815508301-1795927402478.png"
+    "coverFit": "crop",
+    "coverImage": "images/mag-c1791815508301-1795928152128.png"
    }
   },
   {
    "id": "c1791880510438",
    "name": "vostok",
-   "char": "ch1791815482305"
+   "char": "ch1791815482305",
+   "magazine": {
+    "coverType": "upload",
+    "showCoverText": true,
+    "coverFit": "crop",
+    "coverImage": "images/mag-c1791880510438-1795928156025.png"
+   }
   },
   {
    "id": "c1791881889850",
    "name": "witch",
-   "char": "ch1791815482305"
+   "char": "ch1791815482305",
+   "magazine": {
+    "coverType": "upload",
+    "showCoverText": true,
+    "coverFit": "crop",
+    "coverImage": "images/mag-c1791881889850-1795928159077.png"
+   }
   },
   {
    "id": "c1791881922706",
@@ -81,14 +94,21 @@
    "magazine": {
     "coverType": "upload",
     "showCoverText": true,
-    "coverImage": "images/mag-c1791881922706-1795927406354.png"
+    "coverFit": "crop",
+    "coverImage": "images/mag-c1791881922706-1795928162215.png"
    }
   },
   {
    "id": "c1791882466077",
    "name": "so so casual",
    "char": "ch1791815482305",
-   "coverIds": []
+   "coverIds": [],
+   "magazine": {
+    "coverType": "upload",
+    "showCoverText": true,
+    "coverFit": "crop",
+    "coverImage": "images/mag-c1791882466077-1795928165346.png"
+   }
   },
   {
    "id": "c1791882891679",
@@ -108,7 +128,13 @@
   {
    "id": "c1794111487497",
    "name": "temachik",
-   "char": "ch1791815482305"
+   "char": "ch1791815482305",
+   "magazine": {
+    "coverType": "upload",
+    "showCoverText": true,
+    "coverFit": "crop",
+    "coverImage": "images/mag-c1794111487497-1795928168377.png"
+   }
   },
   {
    "id": "c1794120825295",
@@ -521,13 +547,6 @@
    "cat": "c1791882466077",
    "desc": "Main color: Black and charcoal. Outfit: Glossy black leather corset bustier with structured cups, paired with a cropped black leather jacket featuring sharp wide lapels and silver stitching, and an asymmetrical black draped skirt with gathered fabric and sheer layered panels. Silhouette: Dramatic hourglass shape with a tightly fitted corset, defined waist, fitted hips and a high slit revealing one leg. Length: Short cropped jacket ending at the waist, with a floor-length asymmetrical skirt and translucent trailing panels. Sleeves: Long fitted black leather sleeves with structured shoulders and subtle silver detailing. Footwear: Pointed black high-heeled pumps with delicate ankle straps, paired with sheer black thigh-high stockings and lace garter details. Accessories: Black choker, layered silver necklaces, thin chain belt, black leather gloves, silver rings and a small glossy black handbag with dangling chain details. Hairstyle: Very long voluminous hair in loose, tousled waves, with the front sections pinned back using small dark hair clips.",
    "img": "images/i1792672089269.jpg",
-   "fav": false
-  },
-  {
-   "id": "i1792672103708",
-   "cat": "c1791882466077",
-   "desc": "Main color: Taupe, warm brown, dark chocolate and charcoal. Outfit: Oversized taupe-brown double-breasted long coat with broad lapels and large dark buttons, worn over a dark chocolate ribbed turtleneck sweater and a brown plaid pleated miniskirt. Silhouette: Relaxed oversized outerwear contrasted with a fitted high-neck sweater, a short structured skirt and long fitted socks. Length: Long coat extending to the ankles, miniskirt ending at the upper thighs, and thigh-high socks reaching above the knees. Sleeves: Long, oversized coat sleeves with gathered cuffs and voluminous fabric. Footwear: Black chunky platform loafers with glossy leather finish, double straps and block heels. Accessories: Black leather belt with a silver buckle, small black shoulder bag with metal hardware, takeaway coffee cup, dark hair clip and subtle earrings. Hairstyle: Very long hair styled in loose natural waves, with soft face-framing strands and a small black hair clip on one side.",
-   "img": "images/i1792672103708.jpg",
    "fav": false
   },
   {
@@ -2514,6 +2533,13 @@
    "desc": "Main color: Ivory / off-white.  \nDress: Luxurious off-the-shoulder corseted gown with a structured ivory satin bodice, delicate gold embroidery, decorative corset lacing, and layered ruffles. The fitted bodice flows into a gathered, asymmetrical skirt with cascading fabric panels, a high front slit, and a long flowing train.  \nSilhouette: Hourglass shape with a tightly fitted waist, structured corset, and voluminous layered skirt.  \nLength: Full-length gown reaching the floor with an extended train.  \nSleeves: Detached oversized off-the-shoulder puff sleeves made from sheer ivory fabric, gathered at the upper arms and wrists.  \nFootwear: Pointed ivory high heels with delicate gold detailing. White lace thigh-high stockings with intricate floral patterns.  \nAccessories: Pearl choker, layered delicate gold chains, dangling pearl and gold earrings, fine gold body chains, and decorative gold clasps throughout the corset and skirt.  \nHairstyle: Very long, voluminous hair in loose, soft curls, with delicate metallic ornaments woven into the sides.",
    "img": "images/i1795925060815.jpg",
    "fav": false
+  },
+  {
+   "id": "i1795928137397",
+   "cat": "c1791882466077",
+   "desc": "Main color: Taupe, warm brown, dark chocolate and charcoal. Outfit: Oversized taupe-brown double-breasted long coat with broad lapels and large dark buttons, worn over a dark chocolate ribbed turtleneck sweater and a brown plaid pleated miniskirt. Silhouette: Relaxed oversized outerwear contrasted with a fitted high-neck sweater, a short structured skirt and long fitted socks. Length: Long coat extending to the ankles, miniskirt ending at the upper thighs, and thigh-high socks reaching above the knees. Sleeves: Long, oversized coat sleeves with gathered cuffs and voluminous fabric. Footwear: Black chunky platform loafers with glossy leather finish, double straps and block heels. Accessories: Black leather belt with a silver buckle, small black shoulder bag with metal hardware, takeaway coffee cup, dark hair clip and subtle earrings. Hairstyle: Very long hair styled in loose natural waves, with soft face-framing strands and a small black hair clip on one side.",
+   "img": "images/i1795928137397.jpg",
+   "fav": false
   }
  ],
  "looks": [
@@ -2603,6 +2629,16 @@
    "desc": "enjin (gachiakuta), handsome adult man, tall, lean muscular build, spiky swept-back sandy blond hair, sharp golden eyes, thick eyebrows, defined jawline, high cheekbones, straight nose, attractive masculine face, half-lidded eyes, confident seductive smirk, black hoop earrings, tattoos on neck and hands, black nail polish, rings, effortlessly sexy, charismatic, cocky expression"
   }
  ],
- "trash": [],
+ "trash": [
+  {
+   "id": "i1792672103708",
+   "cat": "c1791882466077",
+   "desc": "Main color: Taupe, warm brown, dark chocolate and charcoal. Outfit: Oversized taupe-brown double-breasted long coat with broad lapels and large dark buttons, worn over a dark chocolate ribbed turtleneck sweater and a brown plaid pleated miniskirt. Silhouette: Relaxed oversized outerwear contrasted with a fitted high-neck sweater, a short structured skirt and long fitted socks. Length: Long coat extending to the ankles, miniskirt ending at the upper thighs, and thigh-high socks reaching above the knees. Sleeves: Long, oversized coat sleeves with gathered cuffs and voluminous fabric. Footwear: Black chunky platform loafers with glossy leather finish, double straps and block heels. Accessories: Black leather belt with a silver buckle, small black shoulder bag with metal hardware, takeaway coffee cup, dark hair clip and subtle earrings. Hairstyle: Very long hair styled in loose natural waves, with soft face-framing strands and a small black hair clip on one side.",
+   "img": "images/i1792672103708.jpg",
+   "fav": false,
+   "deletedAt": 1795928150169,
+   "deletedCatName": "Сорабелла · so so casual"
+  }
+ ],
  "drafts": []
 }
