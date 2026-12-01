@@ -528,13 +528,13 @@
     "showCoverText": true,
     "coverFit": "crop",
     "titleSize": 67,
-    "titleY": 12,
+    "titleY": 50,
     "titleInk": "#ffffff",
     "titleAlign": "center",
     "coverShade": 17,
     "showTop": false,
     "showBottom": true,
-    "coverImage": "images/mag-c1795931503349-1795933550021.png"
+    "coverImage": "images/mag-c1795931503349-1796123336363.png"
    }
   },
   {
@@ -552,7 +552,25 @@
     "coverShade": 23,
     "showTop": false,
     "showBottom": true,
-    "coverImage": "images/mag-c1795932498927-1795933554419.png"
+    "coverImage": "images/mag-c1795932498927-1796123341026.png"
+   }
+  },
+  {
+   "id": "c1796123058763",
+   "name": "PUMA",
+   "char": "ch1795931068428",
+   "magazine": {
+    "coverType": "upload",
+    "showCoverText": true,
+    "coverFit": "crop",
+    "titleSize": 145,
+    "titleY": 76,
+    "titleInk": "#ffffff",
+    "titleAlign": "center",
+    "coverShade": 37,
+    "showTop": false,
+    "showBottom": true,
+    "coverImage": "images/mag-c1796123058763-1796123345439.png"
    }
   }
  ],
@@ -3065,6 +3083,27 @@
    "cat": "c1795932498927",
    "desc": "",
    "img": "images/i1795933023778.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1796123173842",
+   "cat": "c1796123058763",
+   "desc": "",
+   "img": "images/i1796123173842.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1796123173843",
+   "cat": "c1796123058763",
+   "desc": "",
+   "img": "images/i1796123173843.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1796123173844",
+   "cat": "c1796123058763",
+   "desc": "",
+   "img": "images/i1796123173844.jpg",
    "fav": false
   }
  ],
