@@ -378,9 +378,9 @@ function chips(){
 
 /* темы */
 const PALS=[['pud','Серо-розовая · Classic'],['got','Midnight Pearl'],['cherry','Black Cherry']],JOURNAL_PALS=[['paper','Оригинальная журнальная бумага'],['theme','В цветах темы']],PAL_SWATCHES={pud:['#2b292d','#3a373c','#f29cb8','#f0e7eb'],got:['#18191b','#252629','#c8c0b4','#f1eee8'],cherry:['#191719','#262124','#c16c83','#f4e3e5']},STYS=[['cl','Классика'],['mag','Журнал']];
-let TH={pal:'pud',sty:'cl',journal:'paper',ch:{}};
-try{const t=JSON.parse(localStorage.getItem('wth')||'null');if(t)TH=Object.assign(TH,t);TH.ch=TH.ch||{}}catch(e){}
-function applyTh(){const selected=(V!=='chars'&&charId&&TH.ch[charId])||TH.pal,p=PALS.some(x=>x[0]===selected)?selected:'pud';document.body.dataset.pal=p;document.body.dataset.sty=TH.sty;document.body.dataset.journal=TH.journal==='theme'?'theme':'paper';const m=document.querySelector('meta[name=theme-color]');if(m)m.content=getComputedStyle(document.body).getPropertyValue('--bg').trim()||'#2b292d'}
+let TH={pal:'pud',sty:'cl',journal:'theme',ch:{}};
+try{const t=JSON.parse(localStorage.getItem('wth')||'null');if(t)TH=Object.assign(TH,t);TH.ch=TH.ch||{};if(!TH.journalExplicit)TH.journal='theme'}catch(e){}
+function applyTh(){const selected=(V!=='chars'&&charId&&TH.ch[charId])||TH.pal,p=PALS.some(x=>x[0]===selected)?selected:'pud';document.documentElement.dataset.pal=p;document.body.dataset.pal=p;document.body.dataset.sty=TH.sty;document.body.dataset.journal=TH.journal==='theme'?'theme':'paper';const m=document.querySelector('meta[name=theme-color]');if(m)m.content=getComputedStyle(document.body).getPropertyValue('--bg').trim()||'#2b292d'}
 function saveTh(){try{localStorage.setItem('wth',JSON.stringify(TH))}catch(e){}applyTh()}
 function openTh(){
   const b=(on,fn,t)=>`<button class="${on?'':'ghost'}" onclick="${fn}">${t}</button>`;
@@ -389,7 +389,7 @@ function openTh(){
   if(V!=='chars'&&charId){const c=TH.ch[charId]||'';h+=`<div class="note" style="margin:14px 0 0">Цвета только для «${esc(charName(charId))}»</div>`+b(!c,`setTh('ch','')`,'Как на всём сайте')+PALS.map(p=>palette(p,c===p[0],'ch')).join('')}
   $('thBody').innerHTML=h+'</div>';if(!dTh.open)dTh.showModal()
 }
-function setTh(k,v){if(k==='ch'){if(v)TH.ch[charId]=v;else delete TH.ch[charId]}else TH[k]=v;saveTh();openTh()}
+function setTh(k,v){if(k==='ch'){if(v)TH.ch[charId]=v;else delete TH.ch[charId]}else if(k==='pal'){TH.pal=v;TH.ch={}}else if(k==='journal'){TH.journal=v;TH.journalExplicit=true}else TH[k]=v;saveTh();openTh()}
 const SIZES=[['s','Компактные','как раньше'],['m','Средние','под пропорции фото'],['l','Крупные','']];
 function openSz(){$('szList').innerHTML=SIZES.map(z=>`<button class="${SZ===z[0]?'':'ghost'}" onclick="setSz('${z[0]}')">${z[1]}${z[2]?' · '+z[2]:''}</button>`).join('');dSz.showModal()}
 function setSz(k){SZ=k;document.body.dataset.sz=k;try{localStorage.setItem('wds',k)}catch(e){}dSz.close()}
@@ -673,32 +673,7 @@ async function pull(silent){
 wdInit();
 </script>
 
-<!-- Wardrobe 2.0: gallery upgrade. Paste before 
-<style id="wardrobe-palettes-v29">
-/* One palette token system for regular views, editorial homepage and optional reader pages. */
-body[data-pal="got"]{--bg:#18191b;--card:#252629;--tx:#f1eee8;--mut:#b5b2ae;--ac:#c8c0b4;--ac2:#34363a;--bd:#42454a;--on:#18191b;color-scheme:dark}
-body[data-pal="cherry"]{--bg:#191719;--card:#262124;--tx:#f4e3e5;--mut:#bca9af;--ac:#df91a5;--ac2:#423039;--bd:#51404a;--on:#191719;color-scheme:dark}
-body.we-active{--we-paper:var(--bg);--we-ink:var(--tx);--we-muted:var(--mut);--we-line:var(--bd);--we-accent:var(--ac);--we-panel:var(--card);--we-button:var(--ac);--we-button-text:var(--on);background:var(--bg)}
-:root[data-theme=dark] body.we-active,body.we-active[data-pal=got],body.we-active[data-pal=cherry]{--we-paper:var(--bg);--we-ink:var(--tx);--we-muted:var(--mut);--we-line:var(--bd);--we-accent:var(--ac);--we-panel:var(--card);--we-button:var(--ac);--we-button-text:var(--on)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) body.we-active{--we-paper:var(--bg);--we-ink:var(--tx);--we-muted:var(--mut);--we-line:var(--bd);--we-accent:var(--ac);--we-panel:var(--card);--we-button:var(--ac);--we-button-text:var(--on)}}
-#thBody .wd-palette{display:grid;grid-template-columns:84px minmax(0,1fr) 18px;gap:12px;align-items:center;text-align:left;background:var(--card);color:var(--tx);border:1px solid var(--bd);padding:11px 12px;border-radius:10px;min-height:51px}
-#thBody .wd-palette.selected{border-color:var(--ac);background:var(--ac2)}.wd-swatches{display:flex;overflow:hidden;border:1px solid var(--bd);border-radius:4px;height:24px}.wd-swatches i{flex:1;display:block}.wd-palette>span:last-child{color:var(--ac)}
-/* Reader's original cream paper remains unchanged unless the alternate mode is selected. */
-body[data-journal="theme"] #det.w27-reading{--w273-paper:var(--card);background:var(--bg)}
-body[data-journal="theme"] #det.w27-reading .db{--tx:inherit;--mut:inherit;--ac:inherit;--bd:inherit;--card:inherit;--ac2:inherit;--on:inherit;background:var(--w273-paper)!important;color:var(--tx);box-shadow:none!important}
-body[data-journal="theme"] #det.w27-reading .dp{background:#fff!important}
-body[data-journal="theme"] #det.w27-reading #vImg{mix-blend-mode:normal}
-body[data-journal="theme"] #det.w27-reading .w272-article{color:var(--tx)}
-body[data-journal="theme"] #det.w27-reading .w272-field,body[data-journal="theme"] #det.w27-reading .w272-empty{color:var(--ac)}
-body[data-journal="theme"] #det.w27-reading .w27-reader-head{border-color:var(--bd)}
-body[data-journal="theme"] #det.w27-reading .db button,body[data-journal="theme"] #det.w27-reading .w273-footer button{background:transparent!important;color:var(--ac);border-color:var(--bd)}
-body[data-journal="theme"] #det.w27-reading .w273-footer{background:var(--card);color:var(--mut);border-color:var(--bd)}
-body[data-journal="theme"] #det.w27-reading.w272-editing #vDesc{background:var(--ac2);color:var(--tx);border-color:var(--bd)}
-body[data-pal=got],body[data-pal=cherry]{--w272-ribbon:linear-gradient(90deg,transparent 35%,var(--ac) 36%,var(--ac) 64%,transparent 65%)}
-body[data-pal=got] dialog::-webkit-scrollbar-thumb,body[data-pal=got] #det .db::-webkit-scrollbar-thumb,body[data-pal=cherry] dialog::-webkit-scrollbar-thumb,body[data-pal=cherry] #det .db::-webkit-scrollbar-thumb{background:var(--ac);border:4px solid transparent;background-clip:padding-box}
-</style>
-
-</body>, after the existing script. -->
+<!-- Wardrobe 2.0: gallery upgrade. -->
 <style>
 /* Maintain the existing theme, and retain the original star. */
 body[data-sz="s"]{--ar:3/4;--pbg:#fff;--tw:112px;--gw:116px}
@@ -1072,5 +1047,41 @@ body.we-active::before{display:none}.we-active .wrap{max-width:1180px;padding-in
 @media(prefers-reduced-motion:reduce){.we-editorial button{transition:none}}
 </style>
 
+<style id="wardrobe-palettes-v29">
+/* One palette token system for regular views, editorial homepage and optional reader pages. */
+body[data-pal="got"]{--bg:#18191b;--card:#252629;--tx:#f1eee8;--mut:#b5b2ae;--ac:#c8c0b4;--ac2:#34363a;--bd:#42454a;--on:#18191b;color-scheme:dark}
+body[data-pal="cherry"]{--bg:#191719;--card:#262124;--tx:#f4e3e5;--mut:#bca9af;--ac:#df91a5;--ac2:#423039;--bd:#51404a;--on:#191719;color-scheme:dark}
+body.we-active{--we-paper:var(--bg);--we-ink:var(--tx);--we-muted:var(--mut);--we-line:var(--bd);--we-accent:var(--ac);--we-panel:var(--card);--we-button:var(--ac);--we-button-text:var(--on);background:var(--bg)}
+:root[data-theme=dark] body.we-active,body.we-active[data-pal=got],body.we-active[data-pal=cherry]{--we-paper:var(--bg);--we-ink:var(--tx);--we-muted:var(--mut);--we-line:var(--bd);--we-accent:var(--ac);--we-panel:var(--card);--we-button:var(--ac);--we-button-text:var(--on)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) body.we-active{--we-paper:var(--bg);--we-ink:var(--tx);--we-muted:var(--mut);--we-line:var(--bd);--we-accent:var(--ac);--we-panel:var(--card);--we-button:var(--ac);--we-button-text:var(--on)}}
+#thBody .wd-palette{display:grid;grid-template-columns:84px minmax(0,1fr) 18px;gap:12px;align-items:center;text-align:left;background:var(--card);color:var(--tx);border:1px solid var(--bd);padding:11px 12px;border-radius:10px;min-height:51px}
+#thBody .wd-palette.selected{border-color:var(--ac);background:var(--ac2)}.wd-swatches{display:flex;overflow:hidden;border:1px solid var(--bd);border-radius:4px;height:24px}.wd-swatches i{flex:1;display:block}.wd-palette>span:last-child{color:var(--ac)}
+/* Reader's original cream paper remains unchanged unless the alternate mode is selected. */
+body[data-journal="theme"] #det.w27-reading{--w273-paper:var(--card);background:var(--bg)}
+body[data-journal="theme"] #det.w27-reading .db{--tx:inherit;--mut:inherit;--ac:inherit;--bd:inherit;--card:inherit;--ac2:inherit;--on:inherit;background:var(--w273-paper)!important;color:var(--tx);box-shadow:none!important}
+body[data-journal="theme"] #det.w27-reading .dp{background:#fff!important}
+body[data-journal="theme"] #det.w27-reading #vImg{mix-blend-mode:normal}
+body[data-journal="theme"] #det.w27-reading .w272-article{color:var(--tx)}
+body[data-journal="theme"] #det.w27-reading .w272-field,body[data-journal="theme"] #det.w27-reading .w272-empty{color:var(--ac)}
+body[data-journal="theme"] #det.w27-reading .w27-reader-head{border-color:var(--bd)}
+body[data-journal="theme"] #det.w27-reading .db button,body[data-journal="theme"] #det.w27-reading .w273-footer button{background:transparent!important;color:var(--ac);border-color:var(--bd)}
+body[data-journal="theme"] #det.w27-reading .w273-footer{background:var(--card);color:var(--mut);border-color:var(--bd)}
+body[data-journal="theme"] #det.w27-reading.w272-editing #vDesc{background:var(--ac2);color:var(--tx);border-color:var(--bd)}
+body[data-pal=got],body[data-pal=cherry]{--w272-ribbon:linear-gradient(90deg,transparent 35%,var(--ac) 36%,var(--ac) 64%,transparent 65%)}
+body[data-pal=got] dialog::-webkit-scrollbar-thumb,body[data-pal=got] #det .db::-webkit-scrollbar-thumb,body[data-pal=cherry] dialog::-webkit-scrollbar-thumb,body[data-pal=cherry] #det .db::-webkit-scrollbar-thumb{background:var(--ac);border:4px solid transparent;background-clip:padding-box}
+
+/* Root and body use the same palette, including scrollbars, overlays and browser chrome. */
+:root[data-pal="got"],body[data-pal="got"]{--bg:#18191b;--card:#252629;--tx:#f1eee8;--mut:#b5b2ae;--ac:#c8c0b4;--ac2:#34363a;--bd:#42454a;--on:#18191b;color-scheme:dark}
+:root[data-pal="cherry"],body[data-pal="cherry"]{--bg:#191719;--card:#262124;--tx:#f4e3e5;--mut:#bca9af;--ac:#df91a5;--ac2:#423039;--bd:#51404a;--on:#191719;color-scheme:dark}
+:root[data-pal="got"],:root[data-pal="cherry"]{background:var(--bg);--w272-ribbon:linear-gradient(90deg,transparent 35%,var(--ac) 36%,var(--ac) 64%,transparent 65%);scrollbar-color:var(--ac) transparent}
+:root[data-pal="got"]::-webkit-scrollbar-thumb,:root[data-pal="cherry"]::-webkit-scrollbar-thumb{background:var(--ac);border:4px solid transparent;background-clip:padding-box}
+body[data-pal="got"] dialog,body[data-pal="cherry"] dialog,body[data-pal="got"] #det .db,body[data-pal="cherry"] #det .db{scrollbar-color:var(--ac) transparent}
+body[data-pal="got"] .dp .ov,body[data-pal="cherry"] .dp .ov{color:var(--ac);background:var(--card)}
+body[data-pal="got"] .w27-cover:not([data-fit="crop"]),body[data-pal="cherry"] .w27-cover:not([data-fit="crop"]){background:var(--card)}
+body[data-journal="theme"] #det.w27-reading .dp .ov.r,body[data-journal="theme"] #det.w27-reading .dp #wdZoomBtn{background:var(--card);color:var(--ac);border-color:var(--bd)}
+body[data-journal="theme"] #det.w27-reading .w27-reader-nav button{color:var(--ac);border-color:var(--bd)}
+body[data-journal="theme"] #det.w27-reading .w272-edit-toggle{color:var(--ac);border-color:var(--bd)}
+body[data-journal="theme"] #det.w27-reading .w272-rail{background:linear-gradient(90deg,transparent 35%,var(--ac) 36%,var(--ac) 64%,transparent 65%)}
+</style>
 </body>
 </html>
