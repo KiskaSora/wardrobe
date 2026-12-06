@@ -583,6 +583,11 @@
    "id": "c1796549130072",
    "name": "CAS",
    "char": "ch1796210683711"
+  },
+  {
+   "id": "c1796561587441",
+   "name": "VITRAIL D'AMOUR",
+   "char": "ch1791815482305"
   }
  ],
  "items": [
@@ -3612,6 +3617,90 @@
    "cat": "c1791882466077",
    "desc": "Main color: Cherry red / vanilla ivory / chocolate brown.\n\nDress: Fitted cherry-red camisole with thin spaghetti straps, a sweetheart neckline trimmed with delicate matching lace, and softly gathered fabric around the waist. High-waisted ivory satin mini skirt with two small front flap pockets decorated with embroidered red cherries.\n\nSilhouette: Fitted hourglass bodice, defined waist, and straight fitted mini skirt.\n\nLength: Upper-thigh-length mini skirt.\n\nSleeves: Sleeveless, thin spaghetti straps.\n\nLegwear: Semi-sheer ivory tights decorated with scattered miniature red cherry motifs.\n\nFootwear: Glossy cherry-red patent leather Mary Jane heels with pointed toes and delicate straps.\n\nAccessories: Cherry-shaped earrings, dark red satin hair bow, structured chocolate-brown leather handbag with golden detailing.\n\nHairstyle: Loose romantic cascading curls with one side pinned back by a red ribbon.\n\nMakeup: Soft cherry-pink eyeshadow, rosy blush, glossy cherry-red lips.",
    "img": "images/i1796555778213.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1796561998725",
+   "cat": "c1796561587441",
+   "desc": "",
+   "img": "images/i1796561998725.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1796561998726",
+   "cat": "c1796561587441",
+   "desc": "",
+   "img": "images/i1796561998726.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1796561998727",
+   "cat": "c1796561587441",
+   "desc": "",
+   "img": "images/i1796561998727.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1796561998728",
+   "cat": "c1796561587441",
+   "desc": "",
+   "img": "images/i1796561998728.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1796561998729",
+   "cat": "c1796561587441",
+   "desc": "",
+   "img": "images/i1796561998729.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1796561998730",
+   "cat": "c1796561587441",
+   "desc": "",
+   "img": "images/i1796561998730.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1796561998731",
+   "cat": "c1796561587441",
+   "desc": "",
+   "img": "images/i1796561998731.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1796561998732",
+   "cat": "c1796561587441",
+   "desc": "",
+   "img": "images/i1796561998732.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1796561998733",
+   "cat": "c1796561587441",
+   "desc": "",
+   "img": "images/i1796561998733.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1796561998734",
+   "cat": "c1796561587441",
+   "desc": "",
+   "img": "images/i1796561998734.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1796561998735",
+   "cat": "c1796561587441",
+   "desc": "",
+   "img": "images/i1796561998735.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1796561998736",
+   "cat": "c1796561587441",
+   "desc": "",
+   "img": "images/i1796561998736.jpg",
    "fav": false
   }
  ],
