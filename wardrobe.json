@@ -587,7 +587,20 @@
   {
    "id": "c1796561587441",
    "name": "VITRAIL D'AMOUR",
-   "char": "ch1791815482305"
+   "char": "ch1791815482305",
+   "magazine": {
+    "coverType": "upload",
+    "showCoverText": true,
+    "coverFit": "crop",
+    "titleSize": 106,
+    "titleY": 12,
+    "titleInk": "#ffffff",
+    "titleAlign": "center",
+    "coverShade": 33,
+    "showTop": false,
+    "showBottom": true,
+    "coverImage": "images/mag-c1796561587441-1796562475497.png"
+   }
   }
  ],
  "items": [
