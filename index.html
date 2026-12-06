@@ -983,7 +983,7 @@ html,dialog,#det .db{scrollbar-width:thin;scrollbar-color:#d6a0b7 transparent}
  // Wardrobe 2.8 — The Fashion Edit (read-only presentation of existing catalog)
  let editorial='home',lastSurprise=null;
  const nav=document.querySelector('nav'), homeNav=button('Главная',()=>showEditorial('home'));
- homeNav.id='nEditorial';homeNav.innerHTML='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8v10h-6v-7H9v7H3z"/></svg>Главная';nav.prepend(homeNav);
+ homeNav.id='nEditorial';homeNav.classList.remove('ghost');homeNav.innerHTML='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8v10h-6v-7H9v7H3z"/></svg>Главная';nav.prepend(homeNav);
  const owner=i=>S.cats.find(c=>c.id===i.cat)?.char;
  const validItems=()=>S.items.filter(i=>S.chars.some(ch=>ch.id===owner(i)));
  const dateId=i=>Number(String(i.id).replace(/^[a-z]+/i,''))||0;
@@ -1020,7 +1020,8 @@ html,dialog,#det .db{scrollbar-width:thin;scrollbar-color:#d6a0b7 transparent}
   const collection=el('section','we-panel we-library');collection.append(el('span','we-kicker','YOUR PRIVATE ARCHIVE'),el('h2','','Журнальная полка'),el('p','',cats.length+' коллекций · '+items.length+' образов'),action('Все журналы →',()=>showEditorial('journals')),action('♡  Избранное · '+items.filter(i=>i.fav).length,()=>showEditorial('favorites')));panels.append(models,mood,collection);root.append(panels);
   const footer=el('div','we-footer');footer.append(el('span','we-kicker','FASHION IS A FORM OF STORYTELLING'),el('span','','✧'));root.append(footer)
  }
- const editRender=render;render=function(){editRender();$('main').classList.remove('we-main');document.body.classList.toggle('we-active',!!editorial);homeNav.classList.toggle('on',!!editorial&&editorial==='home');if(editorial)drawEditorial()};
+ const navText=(id,label)=>{const b=$(id);const node=[...b.childNodes].find(n=>n.nodeType===3&&n.textContent.trim());if(node)node.textContent=label;else b.append(document.createTextNode(label))};
+ const editRender=render;render=function(){editRender();$('main').classList.remove('we-main');document.body.classList.toggle('we-active',!!editorial);homeNav.classList.toggle('on',!!editorial&&editorial==='home');navText('nShelf',editorial?'Журналы':'Шкаф');navText('nFav',editorial?'Избранное':'Любимое');if(editorial)drawEditorial()};
  // On editorial screens, the existing shelf/favorites buttons become global shortcuts.
  $('nShelf').onclick=()=>editorial?showEditorial('journals'):go('shelf');
  $('nFav').onclick=()=>editorial?showEditorial('favorites'):go('fav');
