@@ -605,7 +605,20 @@
   {
    "id": "c1796632831567",
    "name": "The Veiled Princess",
-   "char": "ch1791815482305"
+   "char": "ch1791815482305",
+   "magazine": {
+    "coverType": "upload",
+    "showCoverText": true,
+    "coverFit": "crop",
+    "titleSize": 115,
+    "titleY": 49,
+    "titleInk": "#ffffff",
+    "titleAlign": "center",
+    "coverShade": 13,
+    "showTop": false,
+    "showBottom": true,
+    "coverImage": "images/mag-c1796632831567-1796634561093.png"
+   }
   }
  ],
  "items": [
