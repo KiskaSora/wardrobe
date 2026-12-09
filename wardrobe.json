@@ -625,6 +625,24 @@
     "showBottom": true,
     "coverImage": "images/mag-c1796632831567-1796634561093.png"
    }
+  },
+  {
+   "id": "c1796821536865",
+   "name": "SIRENA",
+   "char": "ch1791815482305",
+   "magazine": {
+    "coverType": "upload",
+    "showCoverText": true,
+    "coverFit": "crop",
+    "titleSize": 145,
+    "titleY": 84,
+    "titleInk": "#ffffff",
+    "titleAlign": "center",
+    "coverShade": 20,
+    "showTop": false,
+    "showBottom": true,
+    "coverImage": "images/mag-c1796821536865-1796821984124.png"
+   }
   }
  ],
  "items": [
@@ -4204,6 +4222,111 @@
    "img": "images/i1796783764241.jpg",
    "fav": false,
    "naiPrompt": "fitted pearl-ivory ribbed-knit minidress, straight strapless neckline, fine vertical knitting, subtle horizontal fabric folds, upper-thigh-length dress, 1.4::asymmetrical jeweled skirt panel, oversized faceted iridescent gemstones, pale pink mint lavender champagne and ice-blue crystals, silver diamond-shaped gemstone lattice::, floor-length pearl-ivory winter coat, smooth softly lustrous fabric, elongated open-front coat panels, sweeping coat train, oversized fluffy white fur shawl collar, long fitted ivory sleeves, broad fluffy white fur cuffs, thick opaque ivory fuzzy tights, densely textured soft legwear, fitted iridescent pearl-white gloves, pink and silver reflective highlights, elongated glove fingertips, pearl-ivory mid-calf winter boots, fluffy fur-lined boot openings, softly gathered boot shafts, pointed almond-shaped toes, silver butterfly boot ornaments, iridescent pastel gemstones, broad silver crystal-encrusted waist belt, ornate oval crystal buckle, miniature rectangular gemstone handbag, short metallic handle, polished silver bag frame, multicolored faceted crystals, diamond-shaped gemstone lattice, separate ivory ribbed-knit standing collar, silver filigree drop earrings, silver botanical hair ornament, dangling crystal hair decorations, center-parted hair, elaborate curled side bun, loose cascading waves, softly swept front sections, curled face-framing tendrils, iridescent champagne and lavender shimmer eyeshadow, elongated eyeliner, luminous cool pink blush, glossy deep rose lipstick"
+  },
+  {
+   "id": "i1796821945596",
+   "cat": "c1796821536865",
+   "desc": "",
+   "img": "images/i1796821945596.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1796821945597",
+   "cat": "c1796821536865",
+   "desc": "",
+   "img": "images/i1796821945597.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1796821945598",
+   "cat": "c1796821536865",
+   "desc": "",
+   "img": "images/i1796821945598.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1796821945599",
+   "cat": "c1796821536865",
+   "desc": "",
+   "img": "images/i1796821945599.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1796821945600",
+   "cat": "c1796821536865",
+   "desc": "",
+   "img": "images/i1796821945600.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1796821945601",
+   "cat": "c1796821536865",
+   "desc": "",
+   "img": "images/i1796821945601.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1796821945602",
+   "cat": "c1796821536865",
+   "desc": "",
+   "img": "images/i1796821945602.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1796821945603",
+   "cat": "c1796821536865",
+   "desc": "",
+   "img": "images/i1796821945603.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1796821945604",
+   "cat": "c1796821536865",
+   "desc": "",
+   "img": "images/i1796821945604.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1796821945605",
+   "cat": "c1796821536865",
+   "desc": "",
+   "img": "images/i1796821945605.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1796821945606",
+   "cat": "c1796821536865",
+   "desc": "",
+   "img": "images/i1796821945606.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1796821945607",
+   "cat": "c1796821536865",
+   "desc": "",
+   "img": "images/i1796821945607.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1796821945608",
+   "cat": "c1796821536865",
+   "desc": "",
+   "img": "images/i1796821945608.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1796821945609",
+   "cat": "c1796821536865",
+   "desc": "",
+   "img": "images/i1796821945609.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1796821945610",
+   "cat": "c1796821536865",
+   "desc": "",
+   "img": "images/i1796821945610.jpg",
+   "fav": false
   }
  ],
  "looks": [
