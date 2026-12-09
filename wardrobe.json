@@ -647,7 +647,20 @@
   {
    "id": "c1796825010913",
    "name": "THE BELOVED OF MISCHIEF",
-   "char": "ch1791815482305"
+   "char": "ch1791815482305",
+   "magazine": {
+    "coverType": "upload",
+    "showCoverText": true,
+    "coverFit": "crop",
+    "titleSize": 68,
+    "titleY": 84,
+    "titleInk": "#ffffff",
+    "titleAlign": "center",
+    "coverShade": 21,
+    "showTop": false,
+    "showBottom": true,
+    "coverImage": "images/mag-c1796825010913-1796826154207.png"
+   }
   }
  ],
  "items": [
