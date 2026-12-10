@@ -141,6 +141,6 @@ function afterRender(){
 }
 const detail=el('div','la-row la-detail');document.querySelector('#det .db')?.append(detail);
 function afterPaint(){detail.replaceChildren();const i=api.current();if(!i)return;const k='item:'+i.id;detail.append(btn('↻ Живая карточка',()=>openCard(k)),btn('✧ Оформление',()=>edit(k)),btn('＋ В витрину',()=>addTo(k)));const dp=document.querySelector('#det .dp');if(dp){/* Avoid transforming the reader's navigation and zoom controls. */dp.dataset.laDetail=k}}
-return {decorate,afterRender,afterPaint,exhibits:()=>data.exhibits.map(e=>({...e,entries:[...e.entries]})),title};
+return {decorate,edit,afterRender,afterPaint,exhibits:()=>data.exhibits.map(e=>({...e,entries:[...e.entries]})),title};
 };
 })();
