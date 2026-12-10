@@ -695,7 +695,20 @@
   {
    "id": "c1796893741574",
    "name": "JAPAN",
-   "char": "ch1796634962828"
+   "char": "ch1796634962828",
+   "magazine": {
+    "coverType": "upload",
+    "showCoverText": true,
+    "coverFit": "crop",
+    "titleSize": 145,
+    "titleY": 77,
+    "titleInk": "#ffffff",
+    "titleAlign": "center",
+    "coverShade": 2,
+    "showTop": false,
+    "showBottom": true,
+    "coverImage": "images/mag-c1796893741574-1796894026976.png"
+   }
   }
  ],
  "items": [
