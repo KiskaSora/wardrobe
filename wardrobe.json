@@ -713,7 +713,20 @@
   {
    "id": "c1796894130473",
    "name": "PRIVATE HOURS",
-   "char": "ch1796634962828"
+   "char": "ch1796634962828",
+   "magazine": {
+    "coverType": "upload",
+    "showCoverText": true,
+    "coverFit": "crop",
+    "titleSize": 78,
+    "titleY": 84,
+    "titleInk": "#ffffff",
+    "titleAlign": "center",
+    "coverShade": 35,
+    "showTop": false,
+    "showBottom": true,
+    "coverImage": "images/mag-c1796894130473-1796898039693.png"
+   }
   }
  ],
  "items": [
@@ -4845,6 +4858,69 @@
    "cat": "c1796893741574",
    "desc": "",
    "img": "images/i1796893919029.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1796897991053",
+   "cat": "c1796894130473",
+   "desc": "",
+   "img": "images/i1796897991053.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1796897991054",
+   "cat": "c1796894130473",
+   "desc": "",
+   "img": "images/i1796897991054.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1796897991055",
+   "cat": "c1796894130473",
+   "desc": "",
+   "img": "images/i1796897991055.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1796897991056",
+   "cat": "c1796894130473",
+   "desc": "",
+   "img": "images/i1796897991056.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1796897991057",
+   "cat": "c1796894130473",
+   "desc": "",
+   "img": "images/i1796897991057.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1796897991058",
+   "cat": "c1796894130473",
+   "desc": "",
+   "img": "images/i1796897991058.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1796897991059",
+   "cat": "c1796894130473",
+   "desc": "",
+   "img": "images/i1796897991059.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1796897991060",
+   "cat": "c1796894130473",
+   "desc": "",
+   "img": "images/i1796897991060.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1796897991061",
+   "cat": "c1796894130473",
+   "desc": "",
+   "img": "images/i1796897991061.jpg",
    "fav": false
   }
  ],
