@@ -727,6 +727,24 @@
     "showBottom": true,
     "coverImage": "images/mag-c1796894130473-1796898039693.png"
    }
+  },
+  {
+   "id": "c1796898367219",
+   "name": "FERAL",
+   "char": "ch1796634962828",
+   "magazine": {
+    "coverType": "upload",
+    "showCoverText": true,
+    "coverFit": "crop",
+    "titleSize": 145,
+    "titleY": 84,
+    "titleInk": "#ffffff",
+    "titleAlign": "center",
+    "coverShade": 35,
+    "showTop": false,
+    "showBottom": true,
+    "coverImage": "images/mag-c1796898367219-1796898451801.png"
+   }
   }
  ],
  "items": [
@@ -4921,6 +4939,62 @@
    "cat": "c1796894130473",
    "desc": "",
    "img": "images/i1796897991061.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1796898384818",
+   "cat": "c1796898367219",
+   "desc": "",
+   "img": "images/i1796898384818.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1796898384819",
+   "cat": "c1796898367219",
+   "desc": "",
+   "img": "images/i1796898384819.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1796898384820",
+   "cat": "c1796898367219",
+   "desc": "",
+   "img": "images/i1796898384820.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1796898384821",
+   "cat": "c1796898367219",
+   "desc": "",
+   "img": "images/i1796898384821.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1796898384822",
+   "cat": "c1796898367219",
+   "desc": "",
+   "img": "images/i1796898384822.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1796898384823",
+   "cat": "c1796898367219",
+   "desc": "",
+   "img": "images/i1796898384823.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1796898384824",
+   "cat": "c1796898367219",
+   "desc": "",
+   "img": "images/i1796898384824.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1796898384825",
+   "cat": "c1796898367219",
+   "desc": "",
+   "img": "images/i1796898384825.jpg",
    "fav": false
   }
  ],
