@@ -745,6 +745,24 @@
     "showBottom": true,
     "coverImage": "images/mag-c1796898367219-1796898451801.png"
    }
+  },
+  {
+   "id": "c1796899232318",
+   "name": "DIVINE BLOOD",
+   "char": "ch1796634962828",
+   "magazine": {
+    "coverType": "upload",
+    "showCoverText": true,
+    "coverFit": "crop",
+    "titleSize": 87,
+    "titleY": 84,
+    "titleInk": "#ffffff",
+    "titleAlign": "center",
+    "coverShade": 29,
+    "showTop": false,
+    "showBottom": true,
+    "coverImage": "images/mag-c1796899232318-1796899283109.png"
+   }
   }
  ],
  "items": [
@@ -5044,6 +5062,62 @@
    "cat": "c1796898367219",
    "desc": "",
    "img": "images/i1796898731977.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1796899254829",
+   "cat": "c1796899232318",
+   "desc": "",
+   "img": "images/i1796899254829.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1796899254830",
+   "cat": "c1796899232318",
+   "desc": "",
+   "img": "images/i1796899254830.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1796899254831",
+   "cat": "c1796899232318",
+   "desc": "",
+   "img": "images/i1796899254831.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1796899254832",
+   "cat": "c1796899232318",
+   "desc": "",
+   "img": "images/i1796899254832.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1796899254833",
+   "cat": "c1796899232318",
+   "desc": "",
+   "img": "images/i1796899254833.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1796899254834",
+   "cat": "c1796899232318",
+   "desc": "",
+   "img": "images/i1796899254834.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1796899254835",
+   "cat": "c1796899232318",
+   "desc": "",
+   "img": "images/i1796899254835.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1796899254836",
+   "cat": "c1796899232318",
+   "desc": "",
+   "img": "images/i1796899254836.jpg",
    "fav": false
   }
  ],
