@@ -1,4 +1,4 @@
-/* Wardrobe — Living Archive 3.2.1: continuous optical motion */
+/* Wardrobe — Living Archive 3.2.2: edge-safe optical motion */
 (function(){
 'use strict';
 window.initLivingArchive=function(api){
@@ -39,7 +39,9 @@ function advanceLight(current,target,dt){
 function moveLight(node,p){
  const {x,y,light,tilt}=p,set=(key,v)=>node.style.setProperty(key,v);
  set('--la-x',x*100+'%');set('--la-y',y*100+'%');
- set('--la-x2',(50+(x-.5)*140)+'%');set('--la-y2',(50-(y-.5)*90)+'%');
+ // Oversized non-repeating gradients must remain within their positioning area.
+ const bounded=v=>Math.max(4,Math.min(96,v));
+ set('--la-x2',bounded(50+(x-.5)*92)+'%');set('--la-y2',bounded(50-(y-.5)*90)+'%');
  set('--la-angle',(112+(x-.5)*48+(y-.5)*22)+'deg');set('--la-phase',((x-y)*42)+'px');
  set('--la-light',String(light));set('--la-rx',((.5-y)*10*tilt)+'deg');set('--la-ry',((x-.5)*12*tilt)+'deg');
 }
