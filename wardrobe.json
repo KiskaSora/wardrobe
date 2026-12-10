@@ -52,7 +52,7 @@
    "id": "ch1796634962828",
    "name": "universe man",
    "desc": "",
-   "img": ""
+   "img": "images/ch1796634962828_1796891971006.jpg"
   }
  ],
  "cats": [
@@ -655,6 +655,11 @@
     "showBottom": true,
     "coverImage": "images/mag-c1796825010913-1796826154207.png"
    }
+  },
+  {
+   "id": "c1796891984092",
+   "name": "TOKYO OFF DUTY",
+   "char": "ch1796634962828"
   }
  ],
  "items": [
@@ -4583,6 +4588,27 @@
    "cat": "c1796825010913",
    "desc": "",
    "img": "images/i1796890310936.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1796891998349",
+   "cat": "c1796891984092",
+   "desc": "",
+   "img": "images/i1796891998349.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1796891998350",
+   "cat": "c1796891984092",
+   "desc": "",
+   "img": "images/i1796891998350.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1796891998351",
+   "cat": "c1796891984092",
+   "desc": "",
+   "img": "images/i1796891998351.jpg",
    "fav": false
   }
  ],
