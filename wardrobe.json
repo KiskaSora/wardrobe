@@ -659,7 +659,20 @@
   {
    "id": "c1796891984092",
    "name": "TOKYO OFF DUTY",
-   "char": "ch1796634962828"
+   "char": "ch1796634962828",
+   "magazine": {
+    "coverType": "upload",
+    "showCoverText": true,
+    "coverFit": "crop",
+    "titleSize": 78,
+    "titleY": 84,
+    "titleInk": "#ffffff",
+    "titleAlign": "center",
+    "coverShade": 4,
+    "showTop": false,
+    "showBottom": true,
+    "coverImage": "images/mag-c1796891984092-1796892557203.png"
+   }
   }
  ],
  "items": [
@@ -4609,6 +4622,69 @@
    "cat": "c1796891984092",
    "desc": "",
    "img": "images/i1796891998351.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1796892514659",
+   "cat": "c1796891984092",
+   "desc": "",
+   "img": "images/i1796892514659.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1796892514660",
+   "cat": "c1796891984092",
+   "desc": "",
+   "img": "images/i1796892514660.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1796892514661",
+   "cat": "c1796891984092",
+   "desc": "",
+   "img": "images/i1796892514661.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1796892514662",
+   "cat": "c1796891984092",
+   "desc": "",
+   "img": "images/i1796892514662.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1796892514663",
+   "cat": "c1796891984092",
+   "desc": "",
+   "img": "images/i1796892514663.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1796892514664",
+   "cat": "c1796891984092",
+   "desc": "",
+   "img": "images/i1796892514664.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1796892514665",
+   "cat": "c1796891984092",
+   "desc": "",
+   "img": "images/i1796892514665.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1796892514666",
+   "cat": "c1796891984092",
+   "desc": "",
+   "img": "images/i1796892514666.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1796892514667",
+   "cat": "c1796891984092",
+   "desc": "",
+   "img": "images/i1796892514667.jpg",
    "fav": false
   }
  ],
