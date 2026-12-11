@@ -1059,7 +1059,7 @@ html,dialog,#det .db{scrollbar-width:thin;scrollbar-color:#d6a0b7 transparent}
 @media(max-width:899px){#det.w27-reading{display:block;padding:10px 10px calc(66px + env(safe-area-inset-bottom,0px));overflow-y:auto}#det.w27-reading .dp{height:64dvh;min-height:230px;border-radius:6px 6px 0 0!important}#det.w27-reading .db{width:100%;max-width:none;height:auto;max-height:none;overflow:visible;margin:0;border-radius:0 0 6px 6px!important;padding:20px}#det.w27-reading .w273-footer{position:fixed;left:10px;right:10px;bottom:env(safe-area-inset-bottom,0px);border-radius:6px 6px 0 0;grid-template-columns:1fr auto;gap:5px;padding:8px}.w273-footer>.w273-caption{display:none}.w273-footer .w273-pages{gap:6px}.w273-footer button{padding:7px 8px}}
 
 </style>
-<script src="living-archive.js?v=3.5"></script>
+<script src="living-archive.js?v=3.6"></script>
 <script src="phantom-vinyl.js?v=2.1"></script>
 <script>
 (()=>{'use strict';
@@ -1119,9 +1119,53 @@ html,dialog,#det .db{scrollbar-width:thin;scrollbar-color:#d6a0b7 transparent}
  function issueCard(c){const b=el('button','we-issue');b.type='button';b.onclick=()=>openIssue(c);b.append(cover(c));const caption=el('div','we-issue-meta');caption.append(el('strong','',issue(c).title||c.name),el('small','',charName(c.char)+' · '+outfits(c).length+' обр.'));b.append(caption);return b}
  const overviewNumber=new Intl.NumberFormat('ru');
  const shortDate=new Intl.DateTimeFormat('ru',{day:'numeric',month:'short'});
+ function overviewImage(src,className,eager=false){
+  const frame=el('span',className);
+  if(!src)return frame;
+  const image=photo(src,'wd-overview-photo');
+  const backdrop=photo(src,'wd-overview-backdrop');
+  backdrop.setAttribute('aria-hidden','true');
+  if(eager)image.loading=backdrop.loading='eager';
+  image.onerror=()=>{frame.replaceChildren()};
+  frame.append(backdrop,image);
+  return frame;
+ }
+
  function drawOverview(root,items,cats){
   root.classList.add('wd-overview');
+  const categories=new Map(cats.map(c=>[c.id,c]));
+  const latest=items.slice().reverse().sort((a,b)=>dateId(b)-dateId(a));
+  const featured=latest.find(i=>i.img);
+  const recentItems=latest.filter(i=>i!==featured).slice(0,5);
+
   const summary=el('section','wd-overview-summary');
+  const title=el('div','wd-overview-title');
+  title.append(el('h2','','Мой гардероб'));
+  const actions=el('div','wd-overview-actions');
+  if(featured){
+   const collection=categories.get(featured.cat);
+   const preview=el('div','wd-overview-preview');
+   preview.append(el('span','wd-overview-label','Свежий образ'),el('h3','',featured.name||collection.name));
+   const subtitle=featured.name?charName(collection.char)+' · '+collection.name:charName(collection.char);
+   preview.append(el('p','',subtitle));
+   title.append(preview);
+   actions.append(button('Смотреть образ',()=>openEditorialItem(featured),true));
+   const coverButton=button('',()=>openEditorialItem(featured));
+   coverButton.className='wd-overview-cover';
+   coverButton.setAttribute('aria-label','Открыть '+(featured.name||collection.name));
+   coverButton.append(overviewImage(featured.img,'wd-overview-cover-frame',true));
+   summary.classList.add('wd-overview-with-cover');
+   summary.append(coverButton);
+  }
+  if(items.length)actions.append(button('Случайный наряд',()=>{
+   const other=items.filter(i=>i.id!==lastSurprise);
+   const pool=other.length?other:items;
+   const outfit=pool[Math.floor(Math.random()*pool.length)];
+   lastSurprise=outfit.id;
+   openEditorialItem(outfit);
+  }));
+  title.append(actions);
+
   const totals=el('dl','wd-overview-totals');
   const counts=[
    ['Наряды',items.length],
@@ -1134,23 +1178,44 @@ html,dialog,#det .db{scrollbar-width:thin;scrollbar-color:#d6a0b7 transparent}
    stat.append(el('dt','',label),el('dd','',overviewNumber.format(value)));
    totals.append(stat);
   }
-  const title=el('div','wd-overview-title');
-  title.append(el('h2','','Мой гардероб'));
-  if(items.length)title.append(button('Случайный наряд',()=>{
-   const other=items.filter(i=>i.id!==lastSurprise);
-   const pool=other.length?other:items;
-   const outfit=pool[Math.floor(Math.random()*pool.length)];
-   lastSurprise=outfit.id;
-   openEditorialItem(outfit);
-  }));
-  summary.append(title,totals);
+  summary.prepend(title);
+  summary.append(totals);
   root.append(summary);
 
-  const columns=el('div','wd-overview-columns');
-  const breakdown=el('section','wd-overview-panel');
-  breakdown.append(el('h2','','Наряды по персонажам'));
+  const recent=el('section','wd-overview-panel wd-overview-new');
+  const recentHeading=el('div','wd-overview-section-head');
+  recentHeading.append(el('h2','','Последние добавления'));
+  const now=Date.now();
+  const weekCount=items.filter(i=>dateId(i)<=now&&isNew(i)).length;
+  if(weekCount)recentHeading.append(el('span','wd-overview-week',overviewNumber.format(weekCount)+' за 7 дней'));
+  recent.append(recentHeading);
+  if(recentItems.length){
+   const list=el('ul','wd-overview-recent');
+   for(const i of recentItems){
+    const c=categories.get(i.cat);
+    const row=el('li');
+    const entry=button('',()=>openEditorialItem(i));
+    entry.className='wd-overview-entry';
+    const text=el('span','wd-overview-entry-label');
+    text.append(el('strong','',i.name||c.name),el('small','',charName(c.char)));
+    const timestamp=dateId(i);
+    if(timestamp>=1e12&&timestamp<1e13){
+     const date=new Date(timestamp);
+     const time=el('time','',shortDate.format(date));
+     time.dateTime=date.toISOString();
+     text.append(time);
+    }
+    entry.append(overviewImage(i.img,'wd-overview-thumb'),text);
+    row.append(entry);
+    list.append(row);
+   }
+   recent.append(list);
+  }else if(!featured)recent.append(el('p','we-empty','Добавленные наряды появятся здесь.'));
+  if(recentItems.length||!featured)root.append(recent);
+
+  const breakdown=el('details','wd-overview-panel wd-overview-distribution');
+  breakdown.append(el('summary','','Наряды по персонажам'));
   const byCharacter=new Map(S.chars.map(c=>[c.id,0]));
-  const categories=new Map(cats.map(c=>[c.id,c]));
   for(const i of items){
    const id=categories.get(i.cat).char;
    byCharacter.set(id,byCharacter.get(id)+1);
@@ -1170,36 +1235,7 @@ html,dialog,#det .db{scrollbar-width:thin;scrollbar-color:#d6a0b7 transparent}
    }
    breakdown.append(list);
   }else breakdown.append(el('p','we-empty','Персонажей пока нет.'));
-
-  const recent=el('section','wd-overview-panel');
-  recent.append(el('h2','','Последние добавления'));
-  const latest=items.slice().reverse().sort((a,b)=>dateId(b)-dateId(a)).slice(0,5);
-  if(latest.length){
-   const list=el('ul','wd-overview-recent');
-   for(const i of latest){
-    const c=categories.get(i.cat);
-    const row=el('li');
-    const entry=button('',()=>openEditorialItem(i));
-    entry.className='wd-overview-entry';
-    const thumb=el('span','wd-overview-thumb');
-    if(i.img)thumb.append(photo(i.img));
-    const text=el('span','wd-overview-entry-label');
-    text.append(el('strong','',i.name||c.name),el('small','',i.name?charName(c.char)+' · '+c.name:charName(c.char)));
-    entry.append(thumb,text);
-    const timestamp=dateId(i);
-    if(timestamp>=1e12&&timestamp<1e13){
-     const date=new Date(timestamp);
-     const time=el('time','',shortDate.format(date));
-     time.dateTime=date.toISOString();
-     entry.append(time);
-    }
-    row.append(entry);
-    list.append(row);
-   }
-   recent.append(list);
-  }else recent.append(el('p','we-empty','Добавленные наряды появятся здесь.'));
-  columns.append(breakdown,recent);
-  root.append(columns);
+  root.append(breakdown);
  }
 
  function drawEditorial(){
@@ -1353,52 +1389,121 @@ body.we-active:not(.pv-active) .we-section-head{margin-top:16px}
 }
 </style>
 <style id="wardrobe-overview">
-.wd-overview {display:grid;gap:18px;margin-block:22px}
+.wd-overview {display:grid;gap:clamp(22px,3vw,39px);margin-block:clamp(14px,2.7vw,34px)}
+body.we-active:has(.wd-overview) header {padding-inline:12px 6px}
+body.we-active:has(.wd-overview) nav {background:var(--card)}
+body.we-active:has(.wd-overview) nav button.on {background:var(--ac2);color:var(--ac)}
+
 .wd-overview-summary {
- display:grid;gap:16px;padding:clamp(16px,3vw,30px);
- background:radial-gradient(ellipse at 92% 10%,color-mix(in srgb,var(--wt-halo) 30%,transparent),transparent 72%),var(--card);
+ display:grid;grid-template-areas:"intro" "counts";gap:clamp(18px,3vw,35px);
+ padding:clamp(18px,4vw,47px);overflow:hidden;
  border:1px solid var(--bd);border-radius:var(--wt-radius);
+ background:radial-gradient(ellipse at 87% 5%,color-mix(in srgb,var(--wt-halo) 30%,transparent),transparent 65%),var(--card);
 }
-.wd-overview-title {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.wd-overview-title button {font-size:12px;padding:8px 11px}
-.wd-overview-summary h2 {font-size:clamp(38px,6vw,67px);line-height:.98;color:var(--tx)}
-.wd-overview-totals {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0}
-.wd-overview-stat {
- display:flex;flex-direction:column-reverse;gap:4px;padding:12px;
- border-block-start:1px solid var(--wt-edge);background:color-mix(in srgb,var(--bg) 72%,transparent);
+.wd-overview-with-cover {
+ grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);
+ grid-template-areas:"intro cover" "counts cover";align-items:center;
 }
-.wd-overview-stat dt {font-size:12px;color:var(--mut);overflow-wrap:anywhere}
-.wd-overview-stat dd {margin:0;color:var(--ac);font:700 clamp(38px,6.6vw,64px)/.93 "Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums tabular-nums}
-.wd-overview-columns {display:grid;grid-template-columns:1fr 1.12fr;gap:16px;align-items:start}
-.wd-overview-panel {
- min-width:0;padding:clamp(13px,2.4vw,27px);background:var(--card);
- border:1px solid var(--bd);border-radius:var(--wt-radius);
+.wd-overview-title {grid-area:intro;display:grid;gap:clamp(13px,2.4vw,25px);min-width:0}
+.wd-overview-title h2 {
+ color:var(--tx);font:700 clamp(46px,6.9vw,95px)/.79 "Cormorant Garamond",Georgia,serif;
+ letter-spacing:-.052em;
 }
-.wd-overview-panel h2 {font-size:clamp(25px,3.8vw,40px);line-height:1.04;color:var(--tx);margin-block-end:13px}
-.wd-overview-panel ul {list-style:none;padding:0;margin:0;display:grid;gap:9px}
+.wd-overview-preview {
+ padding-inline-start:13px;border-inline-start:1px solid var(--ac);
+ display:grid;gap:5px;min-width:0;overflow-wrap:anywhere;
+}
+.wd-overview-label {
+ color:var(--ac);font:700 10px/1.3 Manrope,system-ui,sans-serif;
+ letter-spacing:.13em;text-transform:uppercase;
+}
+.wd-overview-preview h3 {
+ margin:0;color:var(--tx);font:600 clamp(21px,3.8vw,40px)/1.01 "Cormorant Garamond",Georgia,serif;
+}
+.wd-overview-preview p {margin:0;color:var(--mut);font-size:12px}
+.wd-overview-actions {display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.wd-overview-actions:empty {display:none}
+.wd-overview-actions button {max-width:100%;padding:8px 11px;font-size:12px;text-align:left;overflow-wrap:anywhere}
+.wd-overview-actions button.ghost {border:1px solid var(--bd);background:transparent;color:var(--tx)}
+.wd-overview-actions button:hover {border-color:var(--ac)}
+.wd-overview button.wd-overview-cover {
+ grid-area:cover;display:block;padding:0;min-width:0;width:100%;overflow:hidden;
+ border:1px solid var(--bd);border-radius:calc(var(--wt-radius) * .75);background:var(--ac2);
+}
+.wd-overview-cover-frame,.wd-overview-thumb {display:block;position:relative;overflow:hidden;background:var(--ac2);isolation:isolate}
+.wd-overview-cover-frame {height:clamp(290px,32vw,435px)}
+.wd-overview-photo,.wd-overview-backdrop {position:absolute;inset:0;width:100%;height:100%;display:block}
+.wd-overview-photo {object-fit:contain;z-index:1}
+.wd-overview-backdrop {object-fit:cover;filter:blur(27px) saturate(.72);transform:scale(1.13);opacity:.52}
+.wd-overview-cover-frame::after,.wd-overview-thumb::after {
+ content:"";position:absolute;inset:0;border:1px solid color-mix(in srgb,var(--wt-edge) 50%,transparent);
+ pointer-events:none;z-index:2;
+}
+.wd-overview-totals {
+ grid-area:counts;align-self:end;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+ margin:0;padding-block-start:13px;border-block-start:1px solid var(--bd);
+}
+.wd-overview-stat {display:flex;flex-direction:column-reverse;gap:4px;padding-inline:8px;min-width:0}
+.wd-overview-stat:first-child {padding-inline-start:0}
+.wd-overview-stat+.wd-overview-stat {border-inline-start:1px solid var(--bd)}
+.wd-overview-stat dt {font-size:clamp(10px,1.2vw,12px);color:var(--mut)}
+.wd-overview-stat dd {
+ margin:0;color:var(--ac);font:700 clamp(30px,5vw,51px)/.9 "Cormorant Garamond",Georgia,serif;
+ font-variant-numeric:lining-nums tabular-nums;
+}
+.wd-overview-panel {min-width:0}
+.wd-overview-section-head {
+ display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;
+ padding-block-end:10px;border-block-end:1px solid var(--bd);margin-block-end:13px;
+}
+.wd-overview-panel h2 {margin:0;color:var(--tx);font-size:clamp(25px,4vw,43px);line-height:1}
+.wd-overview-week {color:var(--ac);font-size:11px;font-weight:700;white-space:nowrap}
+.wd-overview-panel ul {list-style:none;padding:0;margin:0}
+.wd-overview-recent {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(8px,1.6vw,19px)}
+.wd-overview-recent li {min-width:0}
+.wd-overview button.wd-overview-entry {
+ display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:0;min-width:0;width:100%;height:100%;
+ padding:0;text-align:start;border:1px solid var(--bd);border-radius:calc(var(--wt-radius) * .65);
+ background:var(--card);color:var(--tx);overflow:hidden;
+}
+.wd-overview button.wd-overview-entry:hover,.wd-overview button.wd-overview-entry:focus-visible {border-color:var(--ac)}
+.wd-overview-thumb {aspect-ratio:3/3.65}
+.wd-overview-thumb .wd-overview-backdrop {filter:blur(15px) saturate(.75)}
+.wd-overview-entry-label {display:grid;gap:3px;min-width:0;padding:9px 10px 11px;overflow-wrap:anywhere}
+.wd-overview-entry-label strong {font:700 clamp(15px,2vw,21px)/1.02 "Cormorant Garamond",Georgia,serif}
+.wd-overview-entry-label small,.wd-overview-entry time {font:500 10px/1.2 Manrope,system-ui,sans-serif;color:var(--mut)}
+.wd-overview-distribution {background:var(--card);border-block:1px solid var(--bd);padding:0 12px}
+.wd-overview-distribution summary {cursor:pointer;padding:12px 0;color:var(--tx);font:700 23px/1 "Cormorant Garamond",Georgia,serif}
+.wd-overview-distribution summary:focus-visible {outline:2px solid var(--ac)}
+.wd-overview-panel .wd-overview-breakdown {
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 25px;padding:4px 0 15px;
+}
 .wd-overview-person {display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:4px 10px;font-size:13px}
 .wd-overview-person>span {overflow-wrap:anywhere}
 .wd-overview-person strong {color:var(--ac);font-variant-numeric:tabular-nums}
-.wd-overview-track {grid-column:1/-1;background:var(--ac2);height:5px;border-radius:4px;overflow:hidden}
+.wd-overview-track {grid-column:1/-1;background:var(--ac2);height:4px;border-radius:4px;overflow:hidden}
 .wd-overview-track span {display:block;height:100%;background:var(--ac);border-radius:inherit}
-.wd-overview button.wd-overview-entry {
- width:100%;display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:9px;
- text-align:left;padding:5px 8px 5px 5px;border:1px solid var(--bd);border-radius:8px;
- background:var(--bg);color:var(--tx);line-height:1.25;
-}
-.wd-overview-entry:hover,.wd-overview-entry:focus-visible {border-color:var(--ac)}
-.wd-overview-thumb {width:46px;height:53px;overflow:hidden;border-radius:5px;background:var(--ac2)}
-.wd-overview-thumb img {display:block;width:100%;height:100%;object-fit:contain}
-.wd-overview-entry-label {display:grid;min-width:0;gap:3px;overflow-wrap:anywhere;font-size:13px}
-.wd-overview-entry-label small,.wd-overview-entry time {font:400 11px/1.2 Manrope,system-ui,sans-serif;color:var(--mut)}
-.wd-overview-entry time {text-align:right;white-space:nowrap}
-.wd-overview button.wd-overview-pinned {justify-self:start;max-width:100%;text-align:left;overflow-wrap:anywhere}
 @media(max-width:680px){
- .wd-overview {gap:11px;margin-block:12px}
- .wd-overview-columns {grid-template-columns:1fr;gap:11px}
- .wd-overview-columns>section:last-child {grid-row:1}
- .wd-overview-totals {grid-template-columns:repeat(2,minmax(0,1fr))}
- .wd-overview-stat {padding:8px}
+ body.we-active:has(.wd-overview) nav button {
+  min-height:40px;padding-inline:1px;font-size:clamp(9px,2.6vw,11px);letter-spacing:0;
+ }
+ .wd-overview-summary {gap:14px;padding:14px}
+ .wd-overview-with-cover {grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "cover" "counts"}
+ .wd-overview-title {gap:12px}
+ .wd-overview-title h2 {font-size:clamp(37px,11vw,59px);line-height:.9}
+ .wd-overview-preview {padding-inline-start:9px}
+ .wd-overview-actions button {min-height:36px}
+ .wd-overview-cover-frame {height:clamp(225px,66vw,315px)}
+ .wd-overview-stat {padding-inline:5px}
+ .wd-overview-stat dd {font-size:clamp(24px,8.5vw,34px)}
+ .wd-overview-totals {padding-block-start:9px}
+ .wd-overview-recent {
+  grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(128px,43%);
+  overflow-x:auto;scroll-snap-type:x proximity;padding-block-end:5px;
+  scrollbar-width:thin;scrollbar-color:var(--bd) transparent;
+ }
+ .wd-overview-recent li {scroll-snap-align:start}
+ .wd-overview-panel .wd-overview-breakdown {grid-template-columns:1fr}
 }
 </style>
 <script src="wardrobe-themes.js?v=3"></script>

@@ -161,7 +161,7 @@ function afterRender(){
   if(pinned){
    const link=btn('Витрина · '+pinned.name,()=>{active=pinned.id;openShowcase()});
    link.classList.add('wd-overview-pinned');
-   overview.querySelector('.wd-overview-summary')?.append(link);
+   (overview.querySelector('.wd-overview-actions')||overview.querySelector('.wd-overview-summary'))?.append(link);
   }
   return;
  }
