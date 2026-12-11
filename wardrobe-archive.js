@@ -17,7 +17,8 @@
     if (dialog.open) return;
     const frame = document.createElement('iframe');
     const url = new URL('archive.html', location.href);
-    url.searchParams.set('v', '1');
+    url.searchParams.set('v', '2');
+    url.searchParams.set('theme', 'arc');
     url.hash = hash || (character ? '/h/' + encodeURIComponent(character) : '/');
     frame.title = 'Оригинальный архив гардероба';
     frame.src = url;
