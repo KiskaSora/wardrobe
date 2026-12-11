@@ -193,23 +193,18 @@
     const theme = document.body.dataset.pal;
     if (theme !== 'oly' && theme !== 'arc') return;
     const main = $('main');
-    const editorialHome = main.querySelector('.we-hero');
-    if (V === 'chars' && (editorialHome || !document.body.classList.contains('we-active'))) {
+    if (V === 'chars' && !document.body.classList.contains('we-active')) {
       const cards = S.chars.map(c => ({
         id:c.id, name:c.name, img:c.img, meta:shelves(catsOf(c.id).length) + ' · ' + outfits(itemsOf(c.id).length),
         open:() => enterChar(c.id)
       }));
       if (!cards.length) return;
       const stage = theme === 'oly' ? olympus('Выбор героя', cards, 'heroes:oly') : archiveHeroes(cards);
-      if (editorialHome) editorialHome.before(stage);
-      else {
-        const grid = main.querySelector('.cgr');
-        if (grid) {
-          grid.before(stage);
-          for (const card of grid.querySelectorAll('.ch')) card.hidden = true;
-        }
-        else main.append(stage);
-      }
+      const grid = main.querySelector('.cgr');
+      if (grid) {
+        grid.before(stage);
+        for (const card of grid.querySelectorAll('.ch')) card.hidden = true;
+      } else main.append(stage);
     }
     if (V !== 'shelf' || selOn || filterOn()) return;
     const cards = catsOf(charId).map(c => {

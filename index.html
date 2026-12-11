@@ -1059,7 +1059,7 @@ html,dialog,#det .db{scrollbar-width:thin;scrollbar-color:#d6a0b7 transparent}
 @media(max-width:899px){#det.w27-reading{display:block;padding:10px 10px calc(66px + env(safe-area-inset-bottom,0px));overflow-y:auto}#det.w27-reading .dp{height:64dvh;min-height:230px;border-radius:6px 6px 0 0!important}#det.w27-reading .db{width:100%;max-width:none;height:auto;max-height:none;overflow:visible;margin:0;border-radius:0 0 6px 6px!important;padding:20px}#det.w27-reading .w273-footer{position:fixed;left:10px;right:10px;bottom:env(safe-area-inset-bottom,0px);border-radius:6px 6px 0 0;grid-template-columns:1fr auto;gap:5px;padding:8px}.w273-footer>.w273-caption{display:none}.w273-footer .w273-pages{gap:6px}.w273-footer button{padding:7px 8px}}
 
 </style>
-<script src="living-archive.js?v=3.4"></script>
+<script src="living-archive.js?v=3.5"></script>
 <script src="phantom-vinyl.js?v=2.1"></script>
 <script>
 (()=>{'use strict';
@@ -1105,7 +1105,7 @@ html,dialog,#det .db{scrollbar-width:thin;scrollbar-color:#d6a0b7 transparent}
  const nav=document.querySelector('nav'), homeNav=button('Главная',()=>showEditorial('home'));
  homeNav.id='nEditorial';homeNav.classList.remove('ghost');homeNav.innerHTML='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8v10h-6v-7H9v7H3z"/></svg>Главная';nav.prepend(homeNav);
  const owner=i=>S.cats.find(c=>c.id===i.cat)?.char;
- const validItems=()=>S.items.filter(i=>S.chars.some(ch=>ch.id===owner(i)));
+ const catalogCategories=()=>{const ids=new Set(S.chars.map(c=>c.id));return S.cats.filter(c=>ids.has(c.char))};
  const dateId=i=>Number(String(i.id).replace(/^[a-z]+/i,''))||0;
  const sortedCats=()=>S.cats.filter(c=>S.chars.some(ch=>ch.id===c.char)).slice().sort((a,b)=>Math.max(dateId(b),...outfits(b).map(dateId))-Math.max(dateId(a),...outfits(a).map(dateId)));
  const photo=(src,cls='',alt='')=>{const im=el('img',cls);im.src=src;im.alt=alt;im.loading='lazy';return im};
@@ -1114,31 +1114,132 @@ html,dialog,#det .db{scrollbar-width:thin;scrollbar-color:#d6a0b7 transparent}
  const priorGo=go;go=function(v,c){editorial=null;priorGo(v,c)};
  const priorEnter=enterChar;enterChar=function(id){editorial=null;priorEnter(id)};
  function openEditorialItem(i){if(!i||!owner(i))return;charId=owner(i);clearF();V='chars';openItem(i.id)}
- function surprise(pool=validItems()){if(!pool.length){toast('Подходящих нарядов пока нет');return}const other=pool.filter(i=>i.id!==lastSurprise),p=other.length?other:pool;const i=p[Math.floor(Math.random()*p.length)];lastSurprise=i.id;openEditorialItem(i)}
  function openIssue(c){if(!c)return;editorial=null;charId=c.char;clearF();modes[charId]='magazine';try{localStorage.setItem(key,JSON.stringify(modes))}catch(_){}go('cat',c.id)}
- const moods=[['Романтика',/romantic|coquette|lace|romance|романт|кружев/i],['Готика',/goth|vampire|noir|dark romantic|готик|вампир/i],['Повседневность',/casual|everyday|streetwear|daily|повседнев/i],['Роскошь',/couture|luxur|elegant|evening gown|роскош|вечерн/i],['Сказка',/fantasy|fairy|princess|magical|сказ|фе[яй]/i],['Бунтарство',/punk|emo|grunge|metalhead|панк|гранж/i]];
- const moodPool=re=>validItems().filter(i=>re.test([i.desc,i.naiPrompt,catName(i.cat),...(Array.isArray(i.tags)?i.tags:[])].join(' ')));
- function heading(title,sub,callback){const h=el('div','we-section-head');const l=el('div');l.append(el('span','we-kicker',sub),el('h2','',title));h.append(l);if(callback)h.append(action('Смотреть все →',callback));return h}
+ const heading=(title,sub)=>{const h=el('div','we-section-head'),text=el('div');text.append(el('span','we-kicker',sub),el('h2','',title));h.append(text);return h};
  function issueCard(c){const b=el('button','we-issue');b.type='button';b.onclick=()=>openIssue(c);b.append(cover(c));const caption=el('div','we-issue-meta');caption.append(el('strong','',issue(c).title||c.name),el('small','',charName(c.char)+' · '+outfits(c).length+' обр.'));b.append(caption);return b}
- function modelCard(ch){const b=el('button','we-model');b.type='button';b.onclick=()=>enterChar(ch.id);if(ch.img)b.append(photo(ch.img));else b.append(el('span','we-initial',ch.name?.[0]||'✦'));b.append(el('strong','',ch.name),el('small','',itemsOf(ch.id).length+' образов'));return b}
+ const overviewNumber=new Intl.NumberFormat('ru');
+ const shortDate=new Intl.DateTimeFormat('ru',{day:'numeric',month:'short'});
+ function drawOverview(root,items,cats){
+  root.classList.add('wd-overview');
+  const summary=el('section','wd-overview-summary');
+  const totals=el('dl','wd-overview-totals');
+  const counts=[
+   ['Наряды',items.length],
+   ['Коллекции',cats.length],
+   ['Персонажи',S.chars.length],
+   ['Избранное',items.filter(i=>i.fav).length]
+  ];
+  for(const [label,value] of counts){
+   const stat=el('div','wd-overview-stat');
+   stat.append(el('dt','',label),el('dd','',overviewNumber.format(value)));
+   totals.append(stat);
+  }
+  const title=el('div','wd-overview-title');
+  title.append(el('h2','','Мой гардероб'));
+  if(items.length)title.append(button('Случайный наряд',()=>{
+   const other=items.filter(i=>i.id!==lastSurprise);
+   const pool=other.length?other:items;
+   const outfit=pool[Math.floor(Math.random()*pool.length)];
+   lastSurprise=outfit.id;
+   openEditorialItem(outfit);
+  }));
+  summary.append(title,totals);
+  root.append(summary);
+
+  const columns=el('div','wd-overview-columns');
+  const breakdown=el('section','wd-overview-panel');
+  breakdown.append(el('h2','','Наряды по персонажам'));
+  const byCharacter=new Map(S.chars.map(c=>[c.id,0]));
+  const categories=new Map(cats.map(c=>[c.id,c]));
+  for(const i of items){
+   const id=categories.get(i.cat).char;
+   byCharacter.set(id,byCharacter.get(id)+1);
+  }
+  const ranked=S.chars.map(c=>({name:c.name,count:byCharacter.get(c.id)})).sort((a,b)=>b.count-a.count);
+  if(ranked.length){
+   const list=el('ul','wd-overview-breakdown');
+   for(const {name,count} of ranked){
+    const row=el('li','wd-overview-person');
+    const bar=el('div','wd-overview-track');
+    const fill=el('span');
+    fill.style.width=(items.length?100*count/items.length:0)+'%';
+    bar.setAttribute('aria-hidden','true');
+    bar.append(fill);
+    row.append(el('span','',name),el('strong','',overviewNumber.format(count)),bar);
+    list.append(row);
+   }
+   breakdown.append(list);
+  }else breakdown.append(el('p','we-empty','Персонажей пока нет.'));
+
+  const recent=el('section','wd-overview-panel');
+  recent.append(el('h2','','Последние добавления'));
+  const latest=items.slice().reverse().sort((a,b)=>dateId(b)-dateId(a)).slice(0,5);
+  if(latest.length){
+   const list=el('ul','wd-overview-recent');
+   for(const i of latest){
+    const c=categories.get(i.cat);
+    const row=el('li');
+    const entry=button('',()=>openEditorialItem(i));
+    entry.className='wd-overview-entry';
+    const thumb=el('span','wd-overview-thumb');
+    if(i.img)thumb.append(photo(i.img));
+    const text=el('span','wd-overview-entry-label');
+    text.append(el('strong','',i.name||c.name),el('small','',i.name?charName(c.char)+' · '+c.name:charName(c.char)));
+    entry.append(thumb,text);
+    const timestamp=dateId(i);
+    if(timestamp>=1e12&&timestamp<1e13){
+     const date=new Date(timestamp);
+     const time=el('time','',shortDate.format(date));
+     time.dateTime=date.toISOString();
+     entry.append(time);
+    }
+    row.append(entry);
+    list.append(row);
+   }
+   recent.append(list);
+  }else recent.append(el('p','we-empty','Добавленные наряды появятся здесь.'));
+  columns.append(breakdown,recent);
+  root.append(columns);
+ }
+
  function drawEditorial(){
-  const m=$('main');m.classList.add('we-main');m.replaceChildren();$('title').textContent='Wardrobe';$('bar').hidden=true;$('nChars').classList.remove('on');$('nShelf').hidden=$('nFav').hidden=false;$('nShelf').classList.toggle('on',editorial==='journals');$('nFav').classList.toggle('on',editorial==='favorites');homeNav.classList.toggle('on',editorial==='home');
-  const root=el('section','we-editorial');m.append(root);
-  const mast=el('div','we-mast');mast.append(el('span','we-kicker','PRIVATE FASHION ARCHIVE'),el('h2','','WARDROBE'),el('span','we-edition','THE FASHION EDIT  ·  '+new Date().toLocaleDateString('ru',{month:'long',year:'numeric'})));root.append(mast);
-  const items=validItems(),cats=sortedCats(),today=new Date(),day=Date.UTC(today.getFullYear(),today.getMonth(),today.getDate())/86400000;
-  if(editorial==='journals'||editorial==='favorites'){const isFav=editorial==='favorites';root.append(heading(isFav?'Избранное':'Журнальный киоск',isFav?'PRIVATE FAVORITES':'ALL ISSUES'),action('← На главную',()=>showEditorial('home')));const grid=el('div','we-grid');if(isFav){for(const i of items.filter(i=>i.fav)){const b=el('button','we-fav');b.type='button';b.onclick=()=>openEditorialItem(i);if(i.img)b.append(photo(i.img));b.append(el('strong','',catName(i.cat)),el('small','',charName(owner(i))));grid.append(b)}}else cats.forEach(c=>grid.append(issueCard(c)));root.append(grid);if(!grid.children.length)root.append(el('p','we-empty',isFav?'Любимые наряды появятся здесь.':'Выпусков пока нет.'));return}
-  const muses=S.chars.filter(c=>itemsOf(c.id).some(i=>i.img)||c.img);
-  const muse=muses.length?muses[day%muses.length]:null,looks=muse?itemsOf(muse.id).filter(i=>i.img):[],look=looks.length?looks[day%looks.length]:null;
-  const hero=el('div','we-hero'), art=el('div','we-art');if(look?.img||muse?.img){const src=muse?.img||look.img;const im=photo(src,'we-hero-img',muse.name);im.loading='eager';art.append(im)}else art.append(el('span','we-initial','✧'));
-  const story=el('div','we-story');story.append(el('span','we-kicker','THE COVER STORY'),el('h2','','Muse of the Day'),el('div','we-rule','✧'),el('h3','',muse?.name||'Твоя история'),el('p','',look?catName(look.cat):'Личный архив моды и вдохновения'));
-  if(muse)story.append(action('Портфолио →',()=>enterChar(muse.id)));if(look){const daily=el('button','we-daily');daily.type='button';daily.onclick=()=>openEditorialItem(look);if(look.img)daily.append(photo(look.img));const copy=el('span','we-daily-copy');copy.append(el('small','','ОБРАЗ ДНЯ'),el('strong','',catName(look.cat)),el('span','','Смотреть →'));daily.append(copy);story.append(daily)}
-  const quick=el('div','we-quick');quick.append(action('⚄  Случайный образ',()=>surprise(),true),action('✧  Выбрать по настроению',()=>root.querySelector('.we-moods')?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'})),action('◇  Из глубин архива',()=>{const p=items.slice().sort((a,b)=>dateId(a)-dateId(b));surprise(p.slice(0,Math.max(1,Math.ceil(p.length/4))))}));hero.append(art,story,quick);root.append(hero);
-  root.append(heading('Свежие выпуски','THE COLLECTIONS',()=>showEditorial('journals')));const shelf=el('div','we-shelf');cats.slice(0,8).forEach(c=>shelf.append(issueCard(c)));if(!shelf.children.length)shelf.append(el('p','we-empty','Создай первую коллекцию в гардеробе.'));root.append(shelf);
-  const panels=el('div','we-panels');
-  const models=el('section','we-panel');models.append(el('span','we-kicker','THE MODELS'),el('h2','','Наши музы'));const faces=el('div','we-faces');S.chars.forEach(c=>faces.append(modelCard(c)));models.append(faces,action('Все персонажи →',()=>go('chars')));
-  const mood=el('section','we-panel we-moods');mood.append(el('span','we-kicker','STYLE MOOD'),el('h2','','Какой сегодня вайб?'));const chips=el('div','we-mood-chips');for(const [label,re] of moods){const p=moodPool(re);const b=el('button','we-mood-card');b.type='button';b.onclick=()=>surprise(moodPool(re));b.disabled=!p.length;b.title=p.length+' образов';const sample=p.find(i=>i.img);if(sample)b.append(photo(sample.img));b.append(el('span','',label));chips.append(b)}mood.append(chips);
-  const collection=el('section','we-panel we-library');collection.append(el('span','we-kicker','YOUR PRIVATE ARCHIVE'),el('h2','','Журнальная полка'));const stack=el('div','we-stack');cats.slice(0,3).forEach(c=>{const b=el('button','we-stack-cover');b.type='button';b.setAttribute('aria-label','Открыть '+c.name);b.onclick=()=>openIssue(c);b.append(cover(c));stack.append(b)});collection.append(stack,el('p','',cats.length+' коллекций · '+items.length+' образов'),action('Все журналы →',()=>showEditorial('journals')),action('♡  Избранное · '+items.filter(i=>i.fav).length,()=>showEditorial('favorites')));panels.append(models,mood,collection);root.append(panels);
-  const footer=el('div','we-footer');footer.append(el('span','we-kicker','FASHION IS A FORM OF STORYTELLING'),el('span','','✧'));root.append(footer)
+  const m=$('main');
+  m.classList.add('we-main');
+  m.replaceChildren();
+  $('title').textContent=editorial==='home'?'Главная':'Wardrobe';
+  $('bar').hidden=true;
+  $('nChars').classList.remove('on');
+  $('nShelf').hidden=$('nFav').hidden=false;
+  $('nShelf').classList.toggle('on',editorial==='journals');
+  $('nFav').classList.toggle('on',editorial==='favorites');
+  homeNav.classList.toggle('on',editorial==='home');
+  const root=el('section','we-editorial');
+  m.append(root);
+  const cats=catalogCategories();
+  const ids=new Set(cats.map(c=>c.id));
+  const items=S.items.filter(i=>ids.has(i.cat));
+  if(editorial==='home'){
+   drawOverview(root,items,cats);
+   return;
+  }
+  const mast=el('div','we-mast');
+  mast.append(el('span','we-kicker','PRIVATE FASHION ARCHIVE'),el('h2','','WARDROBE'),el('span','we-edition','THE FASHION EDIT  ·  '+new Date().toLocaleDateString('ru',{month:'long',year:'numeric'})));
+  root.append(mast);
+  const isFav=editorial==='favorites';
+  root.append(heading(isFav?'Избранное':'Журнальный киоск',isFav?'PRIVATE FAVORITES':'ALL ISSUES'),action('← На главную',()=>showEditorial('home')));
+  const grid=el('div','we-grid');
+  if(isFav){
+   for(const i of items.filter(i=>i.fav)){
+    const card=el('button','we-fav');
+    card.type='button';
+    card.onclick=()=>openEditorialItem(i);
+    if(i.img)card.append(photo(i.img));
+    card.append(el('strong','',catName(i.cat)),el('small','',charName(owner(i))));
+    grid.append(card);
+   }
+  }else sortedCats().forEach(c=>grid.append(issueCard(c)));
+  root.append(grid);
+  if(!grid.children.length)root.append(el('p','we-empty',isFav?'Любимые наряды появятся здесь.':'Выпусков пока нет.'));
  }
  const navText=(id,label)=>{const b=$(id);const node=[...b.childNodes].find(n=>n.nodeType===3&&n.textContent.trim());if(node)node.textContent=label;else b.append(document.createTextNode(label))};
  const editRender=render;render=function(){editRender();$('main').classList.remove('we-main');document.body.classList.toggle('we-active',!!editorial);homeNav.classList.toggle('on',!!editorial&&editorial==='home');navText('nShelf',editorial?'Журналы':'Шкаф');navText('nFav',editorial?'Избранное':'Любимое');if(editorial&&editorial!=='showcase'&&editorial!=='vinyl')drawEditorial()};
@@ -1251,6 +1352,55 @@ body.we-active:not(.pv-active) .we-mast{padding:6px 0 9px;margin-bottom:12px}
 body.we-active:not(.pv-active) .we-section-head{margin-top:16px}
 }
 </style>
-<script src="wardrobe-themes.js?v=2"></script>
+<style id="wardrobe-overview">
+.wd-overview {display:grid;gap:18px;margin-block:22px}
+.wd-overview-summary {
+ display:grid;gap:16px;padding:clamp(16px,3vw,30px);
+ background:radial-gradient(ellipse at 92% 10%,color-mix(in srgb,var(--wt-halo) 30%,transparent),transparent 72%),var(--card);
+ border:1px solid var(--bd);border-radius:var(--wt-radius);
+}
+.wd-overview-title {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.wd-overview-title button {font-size:12px;padding:8px 11px}
+.wd-overview-summary h2 {font-size:clamp(38px,6vw,67px);line-height:.98;color:var(--tx)}
+.wd-overview-totals {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0}
+.wd-overview-stat {
+ display:flex;flex-direction:column-reverse;gap:4px;padding:12px;
+ border-block-start:1px solid var(--wt-edge);background:color-mix(in srgb,var(--bg) 72%,transparent);
+}
+.wd-overview-stat dt {font-size:12px;color:var(--mut);overflow-wrap:anywhere}
+.wd-overview-stat dd {margin:0;color:var(--ac);font:700 clamp(38px,6.6vw,64px)/.93 "Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums tabular-nums}
+.wd-overview-columns {display:grid;grid-template-columns:1fr 1.12fr;gap:16px;align-items:start}
+.wd-overview-panel {
+ min-width:0;padding:clamp(13px,2.4vw,27px);background:var(--card);
+ border:1px solid var(--bd);border-radius:var(--wt-radius);
+}
+.wd-overview-panel h2 {font-size:clamp(25px,3.8vw,40px);line-height:1.04;color:var(--tx);margin-block-end:13px}
+.wd-overview-panel ul {list-style:none;padding:0;margin:0;display:grid;gap:9px}
+.wd-overview-person {display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:4px 10px;font-size:13px}
+.wd-overview-person>span {overflow-wrap:anywhere}
+.wd-overview-person strong {color:var(--ac);font-variant-numeric:tabular-nums}
+.wd-overview-track {grid-column:1/-1;background:var(--ac2);height:5px;border-radius:4px;overflow:hidden}
+.wd-overview-track span {display:block;height:100%;background:var(--ac);border-radius:inherit}
+.wd-overview button.wd-overview-entry {
+ width:100%;display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:9px;
+ text-align:left;padding:5px 8px 5px 5px;border:1px solid var(--bd);border-radius:8px;
+ background:var(--bg);color:var(--tx);line-height:1.25;
+}
+.wd-overview-entry:hover,.wd-overview-entry:focus-visible {border-color:var(--ac)}
+.wd-overview-thumb {width:46px;height:53px;overflow:hidden;border-radius:5px;background:var(--ac2)}
+.wd-overview-thumb img {display:block;width:100%;height:100%;object-fit:contain}
+.wd-overview-entry-label {display:grid;min-width:0;gap:3px;overflow-wrap:anywhere;font-size:13px}
+.wd-overview-entry-label small,.wd-overview-entry time {font:400 11px/1.2 Manrope,system-ui,sans-serif;color:var(--mut)}
+.wd-overview-entry time {text-align:right;white-space:nowrap}
+.wd-overview button.wd-overview-pinned {justify-self:start;max-width:100%;text-align:left;overflow-wrap:anywhere}
+@media(max-width:680px){
+ .wd-overview {gap:11px;margin-block:12px}
+ .wd-overview-columns {grid-template-columns:1fr;gap:11px}
+ .wd-overview-columns>section:last-child {grid-row:1}
+ .wd-overview-totals {grid-template-columns:repeat(2,minmax(0,1fr))}
+ .wd-overview-stat {padding:8px}
+}
+</style>
+<script src="wardrobe-themes.js?v=3"></script>
 </body>
 </html>
