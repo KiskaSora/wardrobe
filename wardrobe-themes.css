@@ -109,12 +109,12 @@ body[data-pal] button.wd-palette {grid-template-columns:auto minmax(0,1fr) 1rem;
   padding:13px 10px 8px; overflow-wrap:anywhere;
 }
 .wt-orbit {
-  position:relative; height:clamp(320px,47vw,454px); perspective:960px;
+  position:relative; height:clamp(310px,42vw,398px); perspective:960px;
   overflow:hidden; isolation:isolate; touch-action:pan-y;
 }
 .wt-orbit-tile {
   --wt-slide:clamp(99px,17vw,195px);
-  position:absolute; left:50%; top:13px; width:clamp(150px,34vw,255px);
+  position:absolute; left:50%; top:13px; width:clamp(150px,34vw,239px);
   display:grid; gap:4px; padding:9px; color:var(--tx); border:1px solid var(--bd);
   border-radius:24px; background:var(--card); transform-origin:center;
   transform:translateX(calc(-50% + var(--step) * var(--wt-slide))) rotateY(calc(var(--step) * -19deg)) scale(.83);
@@ -123,9 +123,13 @@ body[data-pal] button.wd-palette {grid-template-columns:auto minmax(0,1fr) 1rem;
 }
 .wt-orbit-tile[data-offset="0"] {filter:none; z-index:4; transform:translateX(-50%); box-shadow:0 12px 35px #21130c80}
 .wt-orbit-tile:is([data-offset="2"],[data-offset="-2"]) {z-index:1; filter:brightness(.62)}
-.wt-orbit-tile img,.wt-library-tile img {
-  display:block; width:100%; aspect-ratio:3/4; height:auto; object-fit:contain;
-  border-radius:inherit; background:#fff;
+.wt-artwork {
+  position:relative;display:grid;place-items:center;aspect-ratio:3/4;overflow:hidden;
+  border-radius:inherit;background:var(--card);color:var(--ac);
+  font:700 clamp(38px,8vw,68px)/1 "Cormorant Garamond",Georgia,serif;
+}
+.wt-artwork img {
+  position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;
 }
 .wt-orbit-tile strong,.wt-library-tile strong {
   font:700 clamp(17px,2.6vw,27px)/1.04 "Cormorant Garamond",Georgia,serif;
@@ -211,7 +215,23 @@ body[data-pal] .la-page .la-cassette-body {border:1px solid var(--wt-edge)}
 body[data-pal] .la-page .la-exhibition[data-layout="film"] {padding:8px;background:var(--ac2)}
 body[data-pal] .la-page .la-folio-page {box-shadow:inset 3px 0 0 var(--wt-edge)}
 @media (max-width:600px) {
-  body[data-pal="oly"]:not(.pv-active) {background-attachment:scroll;background-size:auto 750px;background-repeat:no-repeat}
+  body[data-pal="oly"]:not(.pv-active) {
+    background-attachment:scroll;
+    background-size:100% 760px,auto 760px;
+    background-repeat:no-repeat;
+  }
+  body[data-pal]:not(.pv-active) header {
+    gap:4px;padding-inline:10px 6px;
+  }
+  body[data-pal]:not(.pv-active) header #title {
+    min-width:0;font-size:clamp(17px,5.3vw,26px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  body[data-pal]:not(.pv-active) header #title::before {display:none}
+  body[data-pal]:not(.pv-active) header button {
+    flex:none;min-height:36px;
+  }
+  body[data-pal]:not(.pv-active) header button.ic {width:36px;height:36px}
+  body[data-pal]:not(.pv-active) header button:not(.ic) {padding-inline:7px}
   .wt-orbit {height:268px}
   .wt-orbit-tile {width:155px}
   .wt-archive-heroes {grid-template-columns:1fr}

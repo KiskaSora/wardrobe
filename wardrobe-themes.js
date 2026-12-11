@@ -23,6 +23,13 @@
     image.onerror = () => { image.hidden = true };
     return image;
   };
+  const artwork = card => {
+    const frame = element('span', 'wt-artwork');
+    const initial = element('span', '', Array.from(card.name || '')[0] || '✦');
+    initial.setAttribute('aria-hidden', 'true');
+    frame.append(initial, portrait(card.img));
+    return frame;
+  };
   const plural = new Intl.PluralRules('ru');
   const count = (n, forms) => n + ' ' + forms[plural.select(n)];
   const outfits = n => count(n, {one:'образ', few:'образа', many:'образов', other:'образа'});
@@ -60,7 +67,7 @@
     const tiles = cards.map((card, index) => {
       const tile = button('', () => positions.get(key) === index ? card.open() : select(index), 'wt-orbit-tile');
       tile.setAttribute('aria-label', card.name + ', ' + card.meta);
-      tile.append(portrait(card.img), element('strong', '', card.name), element('small', '', card.meta));
+      tile.append(artwork(card), element('strong', '', card.name), element('small', '', card.meta));
       return tile;
     });
     display.append(...tiles);
@@ -154,7 +161,7 @@
     switcher.append(...controls);
     grid.append(...cards.map(card => {
       const tile = button('', card.open, 'wt-library-tile');
-      tile.append(portrait(card.img), element('strong', '', card.name), element('small', '', card.meta));
+      tile.append(artwork(card), element('strong', '', card.name), element('small', '', card.meta));
       return tile;
     }));
     stage.append(element('h2', 'wt-stage-title', 'Коллекции'), switcher, grid);
