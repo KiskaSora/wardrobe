@@ -688,7 +688,7 @@ async function push(){
       let img=c.img||'';
       if(img.startsWith('data:image/jpeg')){img='images/'+c.id+(c.v?'_'+c.v:'')+'.jpg';toast('Загружаю обложку '+c.name+'…');await put(img,c.img.split(',')[1],'Cover '+c.id);cpaths[c.id]=img}
       else if(img.startsWith('data:'))img='';
-      out.chars.push({id:c.id,name:c.name,desc:c.desc||'',img});
+      out.chars.push({id:c.id,name:c.name,desc:c.desc||'',img,...(c.vibe?{vibe:c.vibe}:{}),...(c.role?{role:c.role}:{}),...(c.acc?{acc:c.acc}:{})});
     }
     for(const i of [...S.items,...(S.trash||[]),...(S.drafts||[])]){
       let img=i.img||'';
@@ -1513,6 +1513,6 @@ body.we-active:has(.wd-overview) nav button.on {background:var(--ac2);color:var(
 }
 </style>
 <script src="wardrobe-themes.js?v=5"></script>
-<script src="wardrobe-archive.js?v=1"></script>
+<script src="wardrobe-archive.js?v=2"></script>
 </body>
 </html>
