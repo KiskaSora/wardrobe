@@ -161,7 +161,7 @@ body[data-sty="mag"] .hd h2{font-size:19px;text-transform:uppercase;letter-spaci
 body[data-sty="mag"] .hd h2::before{display:none}
 body[data-sty="mag"] .ch span{text-transform:uppercase;letter-spacing:1px;font-size:17px}
 </style>
-<link rel="stylesheet" href="wardrobe-themes.css?v=4">
+<link rel="stylesheet" href="wardrobe-themes.css?v=5">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -421,6 +421,12 @@ function openTh(focus){
   if(focus)$('thBody').querySelector(`[data-choice="${focus}"]`)?.focus({preventScroll:true});
 }
 function setTh(k,v){
+  if(v==='arc'&&(k==='pal'||k==='ch')){
+    if(k==='ch'){TH.ch[charId]=v;saveTh()}
+    dTh.close();
+    window.openWardrobeArchive(k==='ch'?charId:null);
+    return;
+  }
   if(k==='ch'){if(v)TH.ch[charId]=v;else delete TH.ch[charId]}
   else if(k==='journal'){TH.journal=v;TH.journalExplicit=true}
   else TH[k]=v;
@@ -688,7 +694,7 @@ async function push(){
       let img=i.img||'';
       if(img.startsWith('data:image/jpeg')){img='images/'+i.id+(i.v?'_'+i.v:'')+'.jpg';toast(`Загружаю фото ${++n}…`);await put(img,i.img.split(',')[1],'Add '+i.id);paths[i.id]=img}
       else if(img.startsWith('data:'))img='';
-      const record={id:i.id,cat:i.cat,desc:i.desc||'',img,fav:!!i.fav,...(i.name?{name:i.name}:{}),...(Array.isArray(i.tags)&&i.tags.length?{tags:i.tags}:{}),...(i.naiPrompt?{naiPrompt:i.naiPrompt}:{})};
+      const record={id:i.id,cat:i.cat,desc:i.desc||'',img,fav:!!i.fav,...(i.name?{name:i.name}:{}),...(Array.isArray(i.tags)&&i.tags.length?{tags:i.tags}:{}),...(i.naiPrompt||i.nai?{naiPrompt:i.naiPrompt||i.nai}:{})};
       if((S.trash||[]).includes(i))out.trash.push({...record,deletedAt:i.deletedAt||0,deletedCatName:i.deletedCatName||''});else if((S.drafts||[]).includes(i))out.drafts.push(record);else out.items.push(record);
     }
     await put('wardrobe.json',b64(JSON.stringify(out,null,1)),'Update wardrobe');
@@ -697,7 +703,7 @@ async function push(){
     S.chars.forEach(c=>{if(cpaths[c.id]){c.img=cpaths[c.id];delete c.v}});
     let gone=0;/* Wardrobe 2.6: automatic destructive file cleanup disabled for safety. */
     lastPush=Date.now();try{localStorage.setItem('wdp',lastPush)}catch(e){}
-    mark(false);await save();render();toast('Всё сохранено на GitHub'+(gone?' · убрано лишних файлов: '+gone:''))
+    mark(false);await save();render();toast('Всё сохранено на GitHub'+(gone?' · убрано лишних файлов: '+gone:''));return true
   }catch(e){toast('Ошибка GitHub: '+e.message)}finally{document.body.inert=false}
 }
 async function pull(silent){
@@ -706,10 +712,10 @@ async function pull(silent){
     let d;
     if(G.u&&G.r&&G.t){const r=await fetch(api('wardrobe.json'),{headers:hd()});if(!r.ok)throw new Error('файл не найден');d=JSON.parse(decodeURIComponent(escape(atob((await r.json()).content.replace(/\n/g,'')))))}
     else{const r=await fetch('wardrobe.json?t='+Date.now());if(!r.ok)throw new Error('файл не найден');d=await r.json()}
-    S=d;const a=migrate(),b=clean();mark(a||b);await save();render();if(silent!==true)toast('Обновлено')
+    S=d;const a=migrate(),b=clean();mark(a||b);await save();render();if(silent!==true)toast('Обновлено');return true
   }catch(e){if(silent!==true)toast('Ошибка: '+e.message)}
 }
-wdInit();
+const wardrobeReady=wdInit();
 </script>
 
 <!-- Wardrobe 2.0: gallery upgrade. -->
@@ -1506,6 +1512,7 @@ body.we-active:has(.wd-overview) nav button.on {background:var(--ac2);color:var(
  .wd-overview-panel .wd-overview-breakdown {grid-template-columns:1fr}
 }
 </style>
-<script src="wardrobe-themes.js?v=4"></script>
+<script src="wardrobe-themes.js?v=5"></script>
+<script src="wardrobe-archive.js?v=1"></script>
 </body>
 </html>
