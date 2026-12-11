@@ -113,15 +113,28 @@
     return stage;
   }
 
+  function setArchiveLayout(layout) {
+    archiveLayout = layout;
+    try { localStorage.setItem('wdArchiveLayout', layout) } catch (error) {}
+  }
+
   function archiveHeroes(cards) {
     const stage = element('section', 'wt-archive-heroes');
     const art = element('div', 'wt-archive-art');
-    const list = element('div', 'wt-archive-list');
-    const title = element('h2', '', 'Выбор героя');
+    art.setAttribute('aria-hidden', 'true');
+    const menu = element('div', 'wt-archive-list');
     const names = element('div', 'wt-archive-names');
+    const caption = element('div', 'wt-archive-caption');
     const name = element('h3');
     const meta = element('p');
-    const enter = button('Войти в гардероб', () => cards[positions.get('heroes:arc')].open());
+    const actions = element('div', 'wt-archive-entrances');
+    for (const [mode, label] of [['books','Книжная полка'], ['board','Доска улик']]) {
+      actions.append(button(label, () => {
+        setArchiveLayout(mode);
+        cards[positions.get('heroes:arc')].open();
+      }));
+    }
+
     function select(index) {
       positions.set('heroes:arc', index);
       const card = cards[index];
@@ -134,10 +147,12 @@
       meta.textContent = card.meta;
       for (const [i, node] of entries.entries()) node.setAttribute('aria-pressed', String(i === index));
     }
+
     const entries = cards.map((card, index) => button(card.name, () => select(index)));
     names.append(...entries);
-    list.append(title, names, name, meta, enter);
-    stage.append(art, list);
+    menu.append(names);
+    caption.append(name, meta, actions);
+    stage.append(art, element('h2', 'wt-archive-heading', 'Выбор героя'), menu, caption);
     select(Math.min(positions.get('heroes:arc') || 0, cards.length - 1));
     return stage;
   }
@@ -145,27 +160,152 @@
   function archiveShelves(cards) {
     const stage = element('section', 'wt-stage wt-library');
     const switcher = element('div', 'wt-library-switch');
-    const grid = element('div', 'wt-library-grid');
-    const views = [['books','Книжная полка'], ['board','Доска улик']];
-    const controls = views.map(([id,label]) => button(label, () => {
-      archiveLayout = id;
-      try { localStorage.setItem('wdArchiveLayout', id) } catch (error) {}
-      update();
+    const controls = element('div', 'wt-archive-controls');
+    const viewport = element('div', 'wt-archive-viewport');
+    const open = button('', () => cards[index].open(), 'wt-archive-open');
+    const previous = button('‹', () => focusCard(index - 1, true));
+    const next = button('›', () => focusCard(index + 1, true));
+    const wholeBoard = button('Вся доска', () => {
+      if (overview) {
+        focusCard(index, false);
+        return;
+      }
+      overview = true;
+      const width = canvas.offsetWidth;
+      const height = canvas.offsetHeight;
+      const scale = Math.min(viewport.clientWidth / width, viewport.clientHeight / height, 1);
+      const left = (viewport.clientWidth - width * scale) / 2;
+      const top = (viewport.clientHeight - height * scale) / 2;
+      viewport.scrollTo(0, 0);
+      viewport.classList.add('wt-board-overview');
+      canvas.style.transform = `translate(${left}px,${top}px) scale(${scale})`;
+      wholeBoard.textContent = 'Приблизить';
+      wholeBoard.setAttribute('aria-pressed', 'true');
+    });
+    previous.setAttribute('aria-label', 'Предыдущая коллекция');
+    next.setAttribute('aria-label', 'Следующая коллекция');
+    controls.append(previous, open, next, wholeBoard);
+
+    const modes = [['books','Книжная полка'], ['board','Доска улик']];
+    const modeButtons = modes.map(([mode,label]) => button(label, () => {
+      setArchiveLayout(mode);
+      draw();
     }));
-    function update() {
-      grid.dataset.layout = archiveLayout;
-      for (const [i, control] of controls.entries()) {
-        control.setAttribute('aria-pressed', String(views[i][0] === archiveLayout));
+    switcher.append(...modeButtons);
+    const title = element('h2', 'wt-stage-title', 'Гардероб ' + charName(charId));
+    stage.append(title, element('p', 'wt-archive-shelf-count', shelves(cards.length) + ' · ' + outfits(itemsOf(charId).length)), switcher, controls, viewport);
+
+    const key = 'archive-shelves:' + charId;
+    let index = Math.min(positions.get(key) || 0, cards.length - 1);
+    let canvas, tiles, overview;
+
+    function focusCard(selected, animate) {
+      overview = false;
+      viewport.classList.remove('wt-board-overview');
+      canvas.style.transform = '';
+      wholeBoard.textContent = 'Вся доска';
+      wholeBoard.setAttribute('aria-pressed', 'false');
+      index = (selected + cards.length) % cards.length;
+      positions.set(key, index);
+      tiles.forEach((tile, i) => tile.setAttribute('aria-current', String(i === index)));
+      open.textContent = 'Открыть · ' + cards[index].name;
+      const tile = tiles[index];
+      requestAnimationFrame(() => {
+        if (!tile.isConnected || tile !== tiles[index] || overview) return;
+        viewport.scrollTo({
+          left:tile.offsetLeft + (tile.offsetWidth - viewport.clientWidth) / 2,
+          top:tile.offsetTop + (tile.offsetHeight - viewport.clientHeight) / 2,
+          behavior:animate && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'instant'
+        });
+      });
+    }
+
+    function drawBoard() {
+      const columns = Math.min(5, Math.ceil(Math.sqrt(cards.length * 1.65)));
+      const points = cards.map((_, i) => {
+        const row = Math.floor(i / columns);
+        const column = row % 2 ? columns - 1 - i % columns : i % columns;
+        return [118 + column * 213, 74 + row * 306 + [0,51,19,64][column % 4]];
+      });
+      canvas.style.width = (Math.max(...points.map(([x]) => x)) + 121) + 'px';
+      canvas.style.height = (Math.max(...points.map(([,y]) => y)) + 264) + 'px';
+      for (const [i, [x, y]] of points.entries()) {
+        const scrap = element('span', 'wt-case-scrap');
+        scrap.setAttribute('aria-hidden', 'true');
+        scrap.style.left = (x - 99) + 'px';
+        scrap.style.top = (i % 2 ? y - 93 : y + 137) + 'px';
+        canvas.append(scrap);
+        if (i) {
+          const [a, b] = points[i - 1];
+          const thread = element('span', 'wt-case-thread');
+          thread.setAttribute('aria-hidden', 'true');
+          thread.style.left = a + 'px';
+          thread.style.top = b + 'px';
+          thread.style.width = Math.hypot(x - a, y - b) + 'px';
+          thread.style.transform = `rotate(${Math.atan2(y - b, x - a)}rad)`;
+          canvas.append(thread);
+        }
+        tiles[i].style.left = (x - 77) + 'px';
+        tiles[i].style.top = (y - 10) + 'px';
+        tiles[i].style.setProperty('--tilt', [-4,3,-2,5][i % 4] + 'deg');
       }
     }
-    switcher.append(...controls);
-    grid.append(...cards.map(card => {
-      const tile = button('', card.open, 'wt-library-tile');
-      tile.append(artwork(card), element('strong', '', card.name), element('small', '', card.meta));
-      return tile;
-    }));
-    stage.append(element('h2', 'wt-stage-title', 'Коллекции'), switcher, grid);
-    update();
+
+    function draw() {
+      const board = archiveLayout === 'board';
+      viewport.dataset.layout = archiveLayout;
+      wholeBoard.hidden = !board || cards.length < 2;
+      previous.disabled = next.disabled = cards.length < 2;
+      modes.forEach(([mode], i) => modeButtons[i].setAttribute('aria-pressed', String(mode === archiveLayout)));
+      canvas = element('div', board ? 'wt-case-board' : 'wt-bookcase');
+      tiles = cards.map((card, i) => {
+        const tile = button('', () => {
+          if (i === index && !overview) card.open();
+          else focusCard(i, true);
+        }, board ? 'wt-case-photo' : 'wt-book');
+        tile.setAttribute('aria-label', card.name + ', ' + card.meta);
+        tile.append(artwork(card));
+        if (!board)tile.append(element('span', 'wt-book-spine', card.name));
+        const caption = element('span', 'wt-shelf-caption');
+        caption.append(element('strong', '', card.name), element('small', '', card.meta));
+        tile.append(caption);
+        return tile;
+      });
+      if (board)drawBoard();
+      canvas.append(...tiles);
+      viewport.replaceChildren(canvas);
+      focusCard(index, false);
+    }
+
+    stage.addEventListener('keydown', event => {
+      if (!['ArrowLeft','ArrowRight'].includes(event.key)) return;
+      event.preventDefault();
+      event.stopPropagation();
+      focusCard(index + (event.key === 'ArrowLeft' ? -1 : 1), true);
+    });
+    let drag;
+    let moved = false;
+    viewport.addEventListener('pointerdown', event => {
+      if (event.pointerType === 'touch' || event.button !== 0 || overview) return;
+      drag = [event.clientX, event.clientY, viewport.scrollLeft, viewport.scrollTop];
+      moved = false;
+    });
+    viewport.addEventListener('pointermove', event => {
+      if (!drag) return;
+      const [x,y,left,top] = drag;
+      if (!moved && Math.hypot(event.clientX - x,event.clientY - y) < 6) return;
+      if (!moved)viewport.setPointerCapture(event.pointerId);
+      moved = true;
+      viewport.scrollTo(left + x - event.clientX, top + y - event.clientY);
+    });
+    viewport.addEventListener('pointerup', () => { drag = undefined });
+    viewport.addEventListener('pointercancel', () => { drag = undefined; moved = false });
+    viewport.addEventListener('click', event => {
+      if (!moved) return;
+      event.stopPropagation();
+      moved = false;
+    }, true);
+    draw();
     return stage;
   }
 
@@ -199,6 +339,7 @@
         open:() => enterChar(c.id)
       }));
       if (!cards.length) return;
+      if (theme === 'arc') $('title').textContent = 'Архив';
       const stage = theme === 'oly' ? olympus('Выбор героя', cards, 'heroes:oly') : archiveHeroes(cards);
       const grid = main.querySelector('.cgr');
       if (grid) {
@@ -215,7 +356,7 @@
     });
     if (!cards.length) return;
     const stage = theme === 'oly' ? olympus('Коллекции', cards, 'shelves:' + charId) : archiveShelves(cards);
-    const anchor = main.querySelector('.cd') || main.querySelector('.cb');
+    const anchor = theme === 'arc' ? main.querySelector('.cb') : main.querySelector('.cd') || main.querySelector('.cb');
     if (anchor) anchor.after(stage);
     else main.prepend(stage);
   }
