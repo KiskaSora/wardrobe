@@ -161,6 +161,7 @@ body[data-sty="mag"] .hd h2{font-size:19px;text-transform:uppercase;letter-spaci
 body[data-sty="mag"] .hd h2::before{display:none}
 body[data-sty="mag"] .ch span{text-transform:uppercase;letter-spacing:1px;font-size:17px}
 </style>
+<link rel="stylesheet" href="wardrobe-themes.css?v=1">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -377,29 +378,67 @@ function chips(){
 }
 
 /* темы */
-const PALS=[['pud','Серо-розовая · Classic'],['got','Midnight Pearl'],['cherry','Black Cherry']],JOURNAL_PALS=[['paper','Оригинальная журнальная бумага'],['theme','В цветах темы']],PAL_SWATCHES={pud:['#2b292d','#3a373c','#f29cb8','#f0e7eb'],got:['#18191b','#252629','#c8c0b4','#f1eee8'],cherry:['#191719','#262124','#c16c83','#f4e3e5']},STYS=[['cl','Классика'],['mag','Журнал']];
+const PALS=[
+  ['pud','Серо-розовая · Classic',['#f6edef','#fff8fa','#a03c64','#382931'],'Пудровые страницы и мягкие рамки'],
+  ['got','Midnight Pearl',['#15191e','#232a32','#d9cdb5','#f4f0e9'],'Холодный графит и жемчужные края'],
+  ['cherry','Black Cherry',['#20151c','#302129','#efa8ba','#faedf0'],'Вишнёвый бархат и розовая фольга'],
+  ['oly','Олимп',['#432b20','#5c3c2c','#f5d69f','#fff8ec'],'Храм, витражное стекло и карусель'],
+  ['arc','Архив',['#201a14','#33281e','#eed09b','#f4e8d2'],'Натюрморты, книжная полка и доска улик']
+];
+const JOURNAL_PALS=[['paper','Оригинальная журнальная бумага'],['theme','В цветах темы']];
+const STYS=[['cl','Классика'],['mag','Журнал']];
+const validPalette=id=>PALS.some(([key])=>key===id);
 let TH={pal:'pud',sty:'cl',journal:'theme',ch:{}};
-try{const t=JSON.parse(localStorage.getItem('wth')||'null');if(t)TH=Object.assign(TH,t);TH.ch=TH.ch||{};if(!TH.journalExplicit)TH.journal='theme'}catch(e){}
-function applyTh(){const selected=(V!=='chars'&&charId&&TH.ch[charId])||TH.pal,p=PALS.some(x=>x[0]===selected)?selected:'pud';document.documentElement.dataset.pal=p;document.body.dataset.pal=p;document.body.dataset.sty=TH.sty;document.body.dataset.journal=TH.journal==='theme'?'theme':'paper';const m=document.querySelector('meta[name=theme-color]');if(m)m.content=getComputedStyle(document.body).getPropertyValue('--bg').trim()||'#2b292d'}
-function saveTh(){try{localStorage.setItem('wth',JSON.stringify(TH))}catch(e){}applyTh()}
-function openTh(){
-  const b=(on,fn,t)=>`<button class="${on?'':'ghost'}" onclick="${fn}">${t}</button>`;
-  const palette=(p,on,k)=>`<button class="wd-palette${on?' selected':''}" aria-pressed="${on}" onclick="setTh('${k}','${p[0]}')"><span class="wd-swatches">${PAL_SWATCHES[p[0]].map(c=>`<i style="background:${c}"></i>`).join('')}</span><span>${p[1]}</span><span aria-hidden="true">${on?'✓':''}</span></button>`;
-  let h='<div class="ml"><div class="note" style="margin:10px 0 0">Цвета для всего сайта</div>'+PALS.map(p=>palette(p,TH.pal===p[0],'pal')).join('')+'<div class="note" style="margin:14px 0 0">Стиль интерфейса</div>'+STYS.map(p=>b(TH.sty===p[0],`setTh('sty','${p[0]}')`,p[1])).join('')+'<div class="note" style="margin:14px 0 0">Страницы журналов</div>'+JOURNAL_PALS.map(p=>b(TH.journal===p[0],`setTh('journal','${p[0]}')`,p[1])).join('');
-  if(V!=='chars'&&charId){const c=TH.ch[charId]||'';h+=`<div class="note" style="margin:14px 0 0">Цвета только для «${esc(charName(charId))}»</div>`+b(!c,`setTh('ch','')`,'Как на всём сайте')+PALS.map(p=>palette(p,c===p[0],'ch')).join('')}
-  $('thBody').innerHTML=h+'</div>';if(!dTh.open)dTh.showModal()
+try{
+  const saved=JSON.parse(localStorage.getItem('wth')||'null');
+  if(saved)TH=Object.assign(TH,saved);
+  TH.ch=TH.ch||{};
+  if(!TH.journalExplicit)TH.journal='theme';
+}catch(e){}
+function applyTh(override){
+  const selected=override||(V!=='chars'&&charId&&TH.ch[charId])||TH.pal;
+  const p=validPalette(selected)?selected:'pud';
+  document.documentElement.dataset.pal=p;
+  document.body.dataset.pal=p;
+  document.body.dataset.sty=TH.sty;
+  document.body.dataset.journal=TH.journal==='theme'?'theme':'paper';
+  const m=document.querySelector('meta[name=theme-color]');
+  if(m)m.content=getComputedStyle(document.body).getPropertyValue('--bg').trim();
 }
-function setTh(k,v){if(k==='ch'){if(v)TH.ch[charId]=v;else delete TH.ch[charId]}else if(k==='pal'){TH.pal=v;TH.ch={}}else if(k==='journal'){TH.journal=v;TH.journalExplicit=true}else TH[k]=v;saveTh();openTh()}
+function saveTh(){try{localStorage.setItem('wth',JSON.stringify(TH))}catch(e){}}
+function openTh(focus){
+  const b=(on,fn,t)=>`<button class="${on?'':'ghost'}" aria-pressed="${on}" onclick="${fn}">${t}</button>`;
+  const palette=([id,name,colors,note],on,k)=>`<button class="wd-palette${on?' selected':''}" data-choice="${k}-${id}" aria-pressed="${on}" onclick="setTh('${k}','${id}')"><span class="wd-swatches" aria-hidden="true">${colors.map(c=>`<i style="background:${c}"></i>`).join('')}</span><span><strong>${name}</strong><small>${note}</small></span><span aria-hidden="true">${on?'✓':''}</span></button>`;
+  let h='<div class="ml"><div class="note">Тема гардероба</div>'+PALS.map(p=>palette(p,TH.pal===p[0],'pal')).join('');
+  h+='<div class="note">Стиль интерфейса</div>'+STYS.map(p=>b(TH.sty===p[0],`setTh('sty','${p[0]}')`,p[1])).join('');
+  h+='<div class="note">Страницы журналов</div>'+JOURNAL_PALS.map(p=>b(TH.journal===p[0],`setTh('journal','${p[0]}')`,p[1])).join('');
+  if(V!=='chars'&&charId){
+    const c=TH.ch[charId]||'';
+    h+=`<div class="note">Тема для «${esc(charName(charId))}»</div>`+b(!c,"setTh('ch','')",'Как на всём сайте')+PALS.map(p=>palette(p,c===p[0],'ch')).join('');
+  }
+  $('thBody').innerHTML=h+'</div>';
+  if(!dTh.open)dTh.showModal();
+  if(focus)$('thBody').querySelector(`[data-choice="${focus}"]`)?.focus({preventScroll:true});
+}
+function setTh(k,v){
+  if(k==='ch'){if(v)TH.ch[charId]=v;else delete TH.ch[charId]}
+  else if(k==='journal'){TH.journal=v;TH.journalExplicit=true}
+  else TH[k]=v;
+  saveTh();
+  render();
+  openTh(k+'-'+v);
+}
 const SIZES=[['s','Компактные','как раньше'],['m','Средние','под пропорции фото'],['l','Крупные','']];
 function openSz(){$('szList').innerHTML=SIZES.map(z=>`<button class="${SZ===z[0]?'':'ghost'}" onclick="setSz('${z[0]}')">${z[1]}${z[2]?' · '+z[2]:''}</button>`).join('');dSz.showModal()}
 function setSz(k){SZ=k;document.body.dataset.sz=k;try{localStorage.setItem('wds',k)}catch(e){}dSz.close()}
 const charTile=c=>{const n=itemsOf(c.id).length;const l=[...(c.name||'?')][0].toUpperCase();
   return `<div class="ch" onclick="enterChar('${c.id}')"><div class="cv">${c.img?`<img src="${c.img}" alt="" loading="lazy" onerror="retry(this)">`:`<b>${esc(l)}</b>`}</div><span>${esc(c.name)}</span><small>${n} ${n===1?'вещь':'вещей'}</small></div>`};
 function render(){
-  mode();applyTh();
+  mode();
   document.body.classList.toggle('so',selOn);$('sb').hidden=!selOn;$('sbn').textContent=sel.size;
   if(V!=='chars'&&V!=='looks'&&!S.chars.find(c=>c.id===charId)){V='chars';charId=null}
   if(V==='cat'&&!S.cats.find(c=>c.id===catId&&c.char===charId))V='shelf';
+  applyTh();
   const home=V==='chars';
   $('nChars').classList.toggle('on',home);
   $('nShelf').hidden=$('nFav').hidden=home||!charId;$('nLooks').classList.toggle('on',V==='looks');
@@ -1212,5 +1251,6 @@ body.we-active:not(.pv-active) .we-mast{padding:6px 0 9px;margin-bottom:12px}
 body.we-active:not(.pv-active) .we-section-head{margin-top:16px}
 }
 </style>
+<script src="wardrobe-themes.js?v=1"></script>
 </body>
 </html>
