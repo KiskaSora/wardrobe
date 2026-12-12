@@ -31,7 +31,7 @@
     window.wardrobeLeaveVinyl?.();
     frame=document.createElement('iframe');
     const url=new URL('archive.html',location.href);
-    url.searchParams.set('v','6');url.searchParams.set('theme',theme);
+    url.searchParams.set('v','7');url.searchParams.set('theme',theme);
     url.hash=initialHash||themeState.hashFor(from);
     frame.title='Гардероб · '+choices().find(t=>t.id===theme).name;
     frame.src=url;
@@ -94,6 +94,15 @@
     nativePalette:currentPalette,
     snapshot: () => ({state:structuredClone(S), dirty}),
     canEdit: () => can(),
+    localOnly:()=>wdBeta,
+    async saveHeroArt(id,art){
+      if(!dialog.open||!can()||wdSyncBusy)return false;
+      const next=structuredClone(S),character=next.chars.find(c=>c.id===id);
+      if(!character)return false;
+      if(art){if(typeof art.img!=='string'||!art.img||!['cover','contain'].includes(art.fit))return false;character.archiveArt=structuredClone(art)}
+      else delete character.archiveArt;
+      try{await persistWardrobe(WardrobeSync.normalize(next),true);S=next;mark(true);return true}catch(e){toast('Фон не сохранён: '+e.message);return false}
+    },
     saveCatalog(next) {
       if (!dialog.open) return Promise.resolve(false);
       const state = structuredClone(next);
