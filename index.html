@@ -162,6 +162,7 @@ body[data-sty="mag"] .hd h2::before{display:none}
 body[data-sty="mag"] .ch span{text-transform:uppercase;letter-spacing:1px;font-size:17px}
 </style>
 <link rel="stylesheet" href="wardrobe-themes.css?v=5">
+<link rel="stylesheet" href="wardrobe-theme-menu.css?v=1">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -193,7 +194,7 @@ body[data-sty="mag"] .ch span{text-transform:uppercase;letter-spacing:1px;font-s
   <h1 id="title">Мои персонажи</h1>
   <button class="ghost ic" onclick="pull()" aria-label="Обновить с GitHub"><svg class="i"><use href="#i-down"/></svg></button>
   <button class="ic ed" id="bPush" onclick="push()" aria-label="Сохранить на GitHub"><svg class="i"><use href="#i-up"/></svg></button>
-  <button class="ghost ic" onclick="openTh()" aria-label="Тема"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+  <button class="ghost ic" onclick="openTh(this)" aria-label="Тема" aria-haspopup="menu" aria-expanded="false"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
   <button class="ghost ic" onclick="openGh()" aria-label="Настройки GitHub"><svg class="i"><use href="#i-gear"/></svg></button>
  </header>
  <div id="bar" hidden>
@@ -227,7 +228,7 @@ body[data-sty="mag"] .ch span{text-transform:uppercase;letter-spacing:1px;font-s
  </div>
 </div>
 
-<dialog id="dTh"><b>Тема</b><div id="thBody"></div><div class="row"><button class="ghost" onclick="dTh.close()">Закрыть</button></div></dialog>
+<dialog id="dTh"><b>Настройки оформления</b><div id="thBody"></div><div class="row"><button class="ghost" onclick="dTh.close()">Закрыть</button></div></dialog>
 <dialog id="dSz"><b>Размер карточек</b><div class="ml" id="szList"></div><div class="row"><button class="ghost" onclick="dSz.close()">Закрыть</button></div></dialog>
 <dialog id="dMove"><b>Перенести в категорию</b><div class="ml" id="mList"></div><div class="row"><button class="ghost" onclick="dMove.close()">Отмена</button></div></dialog>
 <dialog id="dAdd"><b>Новая вещь</b>
@@ -265,6 +266,7 @@ body[data-sty="mag"] .ch span{text-transform:uppercase;letter-spacing:1px;font-s
   <input id="gTok" class="mask" type="text" name="wd-gh-key" placeholder="Токен (нужен только для сохранения)" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other">
   <p class="note">Токен хранится только в этом браузере. Без токена сайт работает в режиме просмотра: кнопки добавления и редактирования скрыты.</p>
   <div class="row"><button onclick="saveGh()">Сохранить</button><button class="ghost" onclick="dGh.close()">Закрыть</button></div>
+  <div class="row"><button class="ghost" onclick="dGh.close();openAppearance()">Настройки оформления</button></div>
   <div class="row"><button class="ghost" onclick="wdExport()">Скачать локальную копию</button><button class="ghost" onclick="wdExport(true)">Предыдущая копия</button></div>
   <p class="note">Обновление объединяет независимые изменения. При конфликте запись останавливается; локальные данные остаются на месте.</p>
   <button class="ghost ed" onclick="$('wdBackupFile').click()">Восстановить из файла…</button>
@@ -276,7 +278,8 @@ body[data-sty="mag"] .ch span{text-transform:uppercase;letter-spacing:1px;font-s
 <div id="st"></div>
 
 <script src="wardrobe-sync.js?v=1"></script>
-<script src="wardrobe-theme-state.js?v=1"></script>
+<script src="wardrobe-theme-state.js?v=2"></script>
+<script src="wardrobe-theme-menu.js?v=1"></script>
 <script>
 const $=id=>document.getElementById(id);
 const ICON=n=>`<svg class="i"><use href="#i-${n}"/></svg>`;
@@ -415,10 +418,11 @@ function applyTh(override){
   if(m)m.content=getComputedStyle(document.body).getPropertyValue('--bg').trim();
 }
 function saveTh(){try{localStorage.setItem('wth',JSON.stringify(TH))}catch(e){}}
-function openTh(focus){
+function openTh(trigger){WardrobeThemeMenu.toggle(trigger,WardrobeThemes.choices(TH),id=>window.selectWardrobeTheme(id))}
+function openAppearance(focus){
   const b=(on,fn,t)=>`<button class="${on?'':'ghost'}" aria-pressed="${on}" onclick="${fn}">${t}</button>`;
   const palette=([id,name,colors,note],on,k)=>`<button class="wd-palette${on?' selected':''}" data-choice="${k}-${id}" aria-pressed="${on}" onclick="setTh('${k}','${id}')"><span class="wd-swatches" aria-hidden="true">${colors.map(c=>`<i style="background:${c}"></i>`).join('')}</span><span><strong>${name}</strong><small>${note}</small></span><span aria-hidden="true">${on?'✓':''}</span></button>`;
-  let h='<div class="ml"><div class="note">Тема гардероба</div>'+PALS.map(p=>palette(p,WardrobeThemes.active(TH)===p[0],'pal')).join('');
+  let h='<div class="ml">';
   h+='<div class="note">Стиль интерфейса</div>'+STYS.map(p=>b(TH.sty===p[0],`setTh('sty','${p[0]}')`,p[1])).join('');
   h+='<div class="note">Страницы журналов</div>'+JOURNAL_PALS.map(p=>b(TH.journal===p[0],`setTh('journal','${p[0]}')`,p[1])).join('');
   if(V!=='chars'&&charId){
@@ -440,7 +444,7 @@ function setTh(k,v){
   else TH[k]=v;
   saveTh();
   render();
-  openTh(k+'-'+v);
+  openAppearance(k+'-'+v);
 }
 const SIZES=[['s','Компактные','как раньше'],['m','Средние','под пропорции фото'],['l','Крупные','']];
 function openSz(){$('szList').innerHTML=SIZES.map(z=>`<button class="${SZ===z[0]?'':'ghost'}" onclick="setSz('${z[0]}')">${z[1]}${z[2]?' · '+z[2]:''}</button>`).join('');dSz.showModal()}
@@ -1572,6 +1576,6 @@ body.we-active:has(.wd-overview) nav button.on {background:var(--ac2);color:var(
 }
 </style>
 <script src="wardrobe-themes.js?v=6"></script>
-<script src="wardrobe-archive.js?v=5"></script>
+<script src="wardrobe-archive.js?v=6"></script>
 </body>
 </html>
