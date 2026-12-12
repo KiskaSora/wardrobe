@@ -766,6 +766,8 @@ body.sky[data-vibe=noir] .it .ph{filter:grayscale(.85);transition:filter .4s}bod
 .thm button.on{background:#fff;color:#17120d}
 .thm i{width:14px;height:14px;border-radius:50%;flex:none}
 </style>
+<link rel="stylesheet" href="wardrobe-theme-menu.css?v=1">
+<script src="wardrobe-theme-menu.js?v=1"></script>
 </head>
 <body class="select">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -800,7 +802,7 @@ body.sky[data-vibe=noir] .it .ph{filter:grayscale(.85);transition:filter .4s}bod
   <button class="nv" data-go="shelf" onclick="go('shelf')"><span class="t">Полки<small>shelves</small></span><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></span></button>
   <button class="nv" data-go="find" onclick="clearF();go('find')"><span class="t">Образы<small>all looks</small></span><span class="ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></span></button>
   <button class="nv" data-go="fav" onclick="go('fav')"><span class="t">Любимое<small>favorites</small></span><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></span></button>
-  <div class="tools"><button class="tb thb" onclick="event.stopPropagation();thMenu(this)" title="Сменить тему"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 0 0 17z" fill="currentColor"/></svg></button><button class="tb" onclick="pull()" title="Обновить с GitHub"><svg viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M4 20h16"/></svg></button><button class="tb pushb ed" id="bPush" onclick="push()" title="Сохранить на GitHub"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg></button><button class="tb" onclick="openGh()" title="Настройки GitHub"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg></button></div>
+  <div class="tools"><button class="tb thb" onclick="event.stopPropagation();thMenu(this)" title="Сменить тему" aria-label="Тема" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 0 0 17z" fill="currentColor"/></svg></button><button class="tb" onclick="pull()" title="Обновить с GitHub"><svg viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M4 20h16"/></svg></button><button class="tb pushb ed" id="bPush" onclick="push()" title="Сохранить на GitHub"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg></button><button class="tb" onclick="openGh()" title="Настройки GitHub"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg></button></div>
 </div>
 
 <div id="view"></div>
@@ -1362,7 +1364,7 @@ const H_=id=>HERO[id]||{s:'',mood:'',ic:'<circle cx="12" cy="12" r="6"/>'};
 const SPRIG='<svg viewBox="0 0 24 24"><path d="M3 18c6-1 12-6 18-14"/><path d="M8 15c-1-2 0-4 2-5M12 12c-1-2 0-4 2-5M16 8c-1-2 0-3 1-4M9 15c2 0 4 1 5 3M13 11c2 0 4 1 5 2"/></svg>';
 const SV=p=>`<svg viewBox="0 0 24 24">${p}</svg>`;
 const T_PULL=SV('<path d="M12 4v12M7 11l5 5 5-5M4 20h16"/>'),T_PUSH=SV('<path d="M12 16V4M7 9l5-5 5 5M4 20h16"/>'),T_GEAR=SV('<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/>');
-const tools=()=>`<div class="tools"><button class="tb thb" onclick="event.stopPropagation();thMenu(this)" title="Сменить тему">${T_THEME}</button><button class="tb" onclick="pull()" title="Обновить с GitHub">${T_PULL}</button><button class="tb pushb ed" onclick="push()" title="Сохранить на GitHub">${T_PUSH}</button><button class="tb" onclick="openGh()" title="Настройки GitHub">${T_GEAR}</button></div>`;
+const tools=()=>`<div class="tools"><button class="tb thb" onclick="event.stopPropagation();thMenu(this)" title="Сменить тему" aria-label="Тема" aria-haspopup="menu" aria-expanded="false">${T_THEME}</button><button class="tb" onclick="pull()" title="Обновить с GitHub">${T_PULL}</button><button class="tb pushb ed" onclick="push()" title="Сохранить на GitHub">${T_PUSH}</button><button class="tb" onclick="openGh()" title="Настройки GitHub">${T_GEAR}</button></div>`;
 let BV='k',LIST=[],detPushed=false;try{BV=localStorage.getItem('wbv')==='w'?'w':'k'}catch(e){}
 const CAM={};
 
@@ -1605,7 +1607,7 @@ function setTheme(t){if(bridge?.selectTheme)return bridge.selectTheme(t);return 
 function applyOriginalTheme(t){
  if(!Object.prototype.hasOwnProperty.call(TH_N,t))return false;
  if(!$('det').hidden)flush();
- themeMenuCleanup?.();THM=t;WALLKEY=null;onresize=null;lastKey='';
+ WardrobeThemeMenu.close();THM=t;WALLKEY=null;onresize=null;lastKey='';
  // Sky deliberately shares original Olympus layout CSS; it never invokes the Olympus renderer.
  document.body.classList.remove('oly','sky','inner','select');
  delete document.body.dataset.vibe;document.body.style.removeProperty('--za');document.body.style.removeProperty('--zhero');
@@ -1857,22 +1859,8 @@ function sHome(){
     <div class="o-acts"><button class="lnk2" onclick="go('all')">все образы</button><button class="lnk2" onclick="openFavAll()">любимое</button><button class="lnk2 ed" onclick="openCh()">+ герой</button></div></div>`;
   onresize=null;WALLKEY=d=>{HK+=d;sHome()};
 }
-let themeMenuCleanup=null;
 function thMenu(btn){
- if(themeMenuCleanup){themeMenuCleanup();return}
- const m=document.createElement('div');m.className='thm';m.setAttribute('role','menu');m.setAttribute('aria-label','Тема гардероба');
- const options=bridge?.themeChoices?.()||[['arc','Архив','#b8975a'],['oly','Олимп','#f3d49c'],['sky','Небосвод','#8b86e0']].map(([id,name,c])=>({id,name,colors:[c],active:THM===id}));
- for(const t of options){
-   const b=document.createElement('button');b.type='button';b.className=t.active?'on':'';b.setAttribute('role','menuitemradio');b.setAttribute('aria-checked',String(t.active));
-   const dot=document.createElement('i');dot.style.background=t.colors[2]||t.colors[0];b.append(dot,document.createTextNode(t.name));
-   b.onclick=()=>{themeMenuCleanup?.();setTheme(t.id)};m.append(b);
- }
- document.body.appendChild(m);const r=btn.getBoundingClientRect();
- m.style.top=Math.max(8,Math.min(innerHeight-m.offsetHeight-8,r.bottom+8))+'px';m.style.left=Math.max(8,Math.min(innerWidth-m.offsetWidth-8,r.right-m.offsetWidth))+'px';
- const off=e=>{if(!m.contains(e.target)&&!btn.contains(e.target))themeMenuCleanup?.()};
- const key=e=>{if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();themeMenuCleanup?.();btn.focus()}};
- themeMenuCleanup=()=>{m.remove();document.removeEventListener('pointerdown',off,true);document.removeEventListener('keydown',key,true);themeMenuCleanup=null};
- document.addEventListener('pointerdown',off,true);document.addEventListener('keydown',key,true);
+ WardrobeThemeMenu.toggle(btn,bridge?.themeChoices?.()||[],setTheme);
 }
 // Use the host catalog and its IndexedDB/GitHub operations with the original display.
 function loadCatalog(){
