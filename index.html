@@ -267,6 +267,7 @@ body[data-sty="mag"] .ch span{text-transform:uppercase;letter-spacing:1px;font-s
   <div class="row"><button onclick="saveGh()">Сохранить</button><button class="ghost" onclick="dGh.close()">Закрыть</button></div>
   <div class="row"><button class="ghost" onclick="wdExport()">Скачать локальную копию</button><button class="ghost" onclick="wdExport(true)">Предыдущая копия</button></div>
   <p class="note">Обновление объединяет независимые изменения. При конфликте запись останавливается; локальные данные остаются на месте.</p>
+  <button class="ghost ed" onclick="wdReset()">Заменить локальную копию версией GitHub…</button>
 </dialog>
 <div id="sb" hidden><span>Выбрано: <b id="sbn">0</b></span><button onclick="openMoveSel()"><svg class="i"><use href="#i-move"/></svg> Перенести</button><button class="ghost" onclick="toggleSel()">Отмена</button></div>
 <dialog id="dCM"><b>Передать полку персонажу</b><div class="ml" id="cmList"></div><div class="row"><button class="ghost" onclick="dCM.close()">Отмена</button></div></dialog>
@@ -285,11 +286,20 @@ try{const s=localStorage.getItem('wd');if(s)S=JSON.parse(s);G=JSON.parse(localSt
 function toast(t){const e=$('st');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2800)}
 // Wardrobe 2.1.1: IndexedDB storage
 const WD_DB='wardrobe-cache-v211:'+location.pathname.replace(/index\.html$/,'').replace(/\/$/,'');
-let wdDb=null,wdQueue=Promise.resolve(),wdLegacy=false,wdSyncBase=null,wdSyncBusy=false;
+let wdDb=null,wdQueue=Promise.resolve(),wdLegacy=false,wdSyncBase=null,wdSyncBusy=false,wdRevision=0;
 const wdActiveKey='wd.idb.active:'+WD_DB;
 function wdOpen(){return new Promise((resolve,reject)=>{let r;try{r=indexedDB.open(WD_DB,1)}catch(e){reject(e);return}r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains('state'))r.result.createObjectStore('state')};r.onerror=()=>reject(r.error||Error('IndexedDB недоступна'));r.onblocked=()=>reject(Error('Закрой другие вкладки гардероба и обнови страницу'));r.onsuccess=()=>{const db=r.result;db.onversionchange=()=>db.close();resolve(db)}})}
 function wdRead(key='catalog'){return new Promise((resolve,reject)=>{const tx=wdDb.transaction('state','readonly'),r=tx.objectStore('state').get(key);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);tx.onabort=()=>reject(tx.error||Error('Чтение отменено'))})}
-function wdWrite(record,key='catalog'){return new Promise((resolve,reject)=>{const tx=wdDb.transaction('state','readwrite');tx.objectStore('state').put(record,key);tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error||Error('Ошибка записи'));tx.onabort=()=>reject(tx.error||Error('Запись отменена'))})}
+function wdWrite(record,key='catalog'){return new Promise((resolve,reject)=>{
+ const tx=wdDb.transaction('state','readwrite'),store=tx.objectStore('state'),read=store.get('catalog');let nextRev=null,problem=null;
+ read.onsuccess=()=>{
+   const current=Number(read.result?.revision)||0;
+   if(current!==wdRevision){problem=Error('Каталог изменён в другой вкладке. Скачай локальную копию и обнови страницу.');tx.abort();return}
+   if(key==='catalog'){nextRev=current+1;store.put({...record,revision:nextRev},key)}else store.put(record,key);
+ };
+ tx.oncomplete=()=>{if(nextRev!==null)wdRevision=nextRev;resolve()};
+ tx.onerror=()=>reject(problem||tx.error||Error('Ошибка записи'));tx.onabort=()=>reject(problem||tx.error||Error('Запись отменена'));
+})}
 function persistWardrobe(state,changed){
  const record={state:structuredClone(state),dirty:!!changed,lastPush,base:wdSyncBase};
  const write=async()=>{if(wdLegacy){localStorage.setItem('wd',JSON.stringify(record.state));localStorage.setItem('wdd',record.dirty?'1':'0');return}if(!wdDb)throw Error('Хранилище ещё не готово');await wdWrite(record);try{localStorage.setItem(wdActiveKey,'1');localStorage.removeItem('wd')}catch(_){} };
@@ -300,7 +310,7 @@ async function wdInit(){
  document.body.inert=true;
  try{
   let saved;try{wdDb=await wdOpen();saved=await wdRead()}catch(e){let active=false;try{active=localStorage.getItem(wdActiveKey)==='1'}catch(_){}if(active)throw e;wdLegacy=true;wdDb=null;toast('IndexedDB недоступна: используется старое хранилище')}
-  if(saved){if(!saved.state||!Array.isArray(saved.state.items)||!Array.isArray(saved.state.cats))throw Error('Некорректная локальная копия');S=saved.state;dirty=!!saved.dirty;lastPush=+saved.lastPush||0;wdSyncBase=saved.base||null}
+  if(saved){if(!saved.state||!Array.isArray(saved.state.items)||!Array.isArray(saved.state.cats))throw Error('Некорректная локальная копия');S=saved.state;dirty=!!saved.dirty;lastPush=+saved.lastPush||0;wdSyncBase=saved.base||null;wdRevision=Number(saved.revision)||0}
   S=WardrobeSync.normalize(S);mark(dirty);const ok=await save();render();if(ok&&!dirty&&(!wdSyncBase||wdSyncBase.repo!==wdRepoKey()||Date.now()-lastPush>600000))await pull(true);
   document.body.inert=false;
  }catch(e){document.body.inert=false;const blocker=document.createElement('div');blocker.setAttribute('role','alert');blocker.style.cssText='position:fixed;inset:0;z-index:9999;background:var(--bg);color:var(--tx);display:grid;place-content:center;padding:30px;text-align:center';const msg=document.createElement('p');msg.textContent='Локальный гардероб не удалось открыть. Чтобы не потерять несохранённые данные, редактирование остановлено: '+e.message;const retry=document.createElement('button');retry.textContent='Попробовать снова';retry.onclick=()=>location.reload();blocker.append(msg,retry);document.body.append(blocker);for(const child of document.body.children)if(child!==blocker)child.inert=true;}
@@ -679,6 +689,11 @@ async function wdExport(previous=false){
    a.href=url;a.download='wardrobe-'+(previous?'previous-':'local-')+new Date().toISOString().replace(/[:.]/g,'-')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
  }catch(e){alert('Не удалось скачать копию: '+e.message)}
 }
+async function wdReset(){
+ if(!can())return toast('Сначала настрой доступ к GitHub');
+ if(!confirm('Заменить локальный каталог версией GitHub? Несохранённые изменения будут сохранены в предыдущей локальной копии, но исчезнут из активного каталога. Это действие не изменит GitHub.'))return;
+ dGh.close();await pull(false,true);
+}
 async function saveGh(){
  const next={u:$('gUser').value.trim(),r:$('gRepo').value.trim(),t:$('gTok').value.trim()};
  if(dirty&&WardrobeSync.repoKey(G)&&WardrobeSync.repoKey(G)!==WardrobeSync.repoKey(next)){alert('Есть локальные изменения. Смена репозитория остановлена.');return}
@@ -704,7 +719,7 @@ async function push(){
    const remote=await client.read();
    const base=wdBaseFor(remote.state);
    const merged=dirty?WardrobeSync.reconcile(base,snapshot,remote.state):remote.state;
-   await wdBackup(snapshot);
+   if(dirty)await wdBackup(snapshot);
    const out=await client.upload(merged,label=>toast('Загружаю: '+label));
    if(!WardrobeSync.equal(WardrobeSync.normalize(S),snapshot))throw Error('Каталог изменился во время загрузки. Повтори сохранение.');
    if(!WardrobeSync.equal(out,remote.state))await client.writeCatalog(out,remote.sha);
@@ -720,7 +735,7 @@ async function push(){
  }catch(e){alert('Сохранение остановлено: '+e.message+'\nЛокальные данные не удалены. Резервную копию можно скачать в настройках GitHub.');return false}
  finally{wdSyncBusy=false;document.body.inert=false}
 }
-async function pull(silent){
+async function pull(silent,replace=false){
  if(wdSyncBusy)return false;
  if(!$('det').hidden)flush();
  const wasInert=document.body.inert;
@@ -730,7 +745,7 @@ async function pull(silent){
    const snapshot=WardrobeSync.normalize(S),wasDirty=dirty;
    const remote=await wdRemote();
    const base=wdBaseFor(remote.state);
-   const merged=wasDirty?WardrobeSync.reconcile(base,snapshot,remote.state):remote.state;
+   const merged=wasDirty&&!replace?WardrobeSync.reconcile(base,snapshot,remote.state):remote.state;
    if(!WardrobeSync.equal(WardrobeSync.normalize(S),snapshot)||dirty!==wasDirty)throw Error('Каталог изменился во время обновления. Повтори обновление.');
    if(wasDirty)await wdBackup(snapshot);
    if(!WardrobeSync.equal(WardrobeSync.normalize(S),snapshot)||dirty!==wasDirty)throw Error('Каталог изменился во время обновления. Повтори обновление.');
@@ -1541,6 +1556,6 @@ body.we-active:has(.wd-overview) nav button.on {background:var(--ac2);color:var(
 }
 </style>
 <script src="wardrobe-themes.js?v=5"></script>
-<script src="wardrobe-archive.js?v=2"></script>
+<script src="wardrobe-archive.js?v=3"></script>
 </body>
 </html>
