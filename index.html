@@ -264,8 +264,9 @@ body[data-sty="mag"] .ch span{text-transform:uppercase;letter-spacing:1px;font-s
   <input id="gUser" placeholder="Твой логин GitHub" autocomplete="off" data-lpignore="true" data-form-type="other">
   <input id="gRepo" placeholder="Название репозитория" autocomplete="off" data-lpignore="true" data-form-type="other">
   <input id="gTok" class="mask" type="text" name="wd-gh-key" placeholder="Токен (нужен только для сохранения)" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other">
-  <p class="note">Токен хранится только в этом браузере. Без токена сайт работает в режиме просмотра: кнопки добавления и редактирования скрыты.</p>
-  <div class="row"><button onclick="saveGh()">Сохранить</button><button class="ghost" onclick="dGh.close()">Закрыть</button></div>
+  <p id="wdBetaNote" class="note" hidden>Тестовая версия: редактирование доступно без токена. Изменения хранятся только в этом браузере и не отправляются в основной репозиторий. Перед сменой сайта скачай резервную копию.</p>
+  <p id="wdGitNote" class="note">Токен хранится только в этом браузере. Без токена сайт работает в режиме просмотра: кнопки добавления и редактирования скрыты.</p>
+  <div class="row"><button id="wdSaveGh" onclick="saveGh()">Сохранить</button><button class="ghost" onclick="dGh.close()">Закрыть</button></div>
   <div class="row"><button class="ghost" onclick="dGh.close();openAppearance()">Настройки оформления</button></div>
   <div class="row"><button class="ghost" onclick="wdExport()">Скачать локальную копию</button><button class="ghost" onclick="wdExport(true)">Предыдущая копия</button></div>
   <p class="note">Обновление объединяет независимые изменения. При конфликте запись останавливается; локальные данные остаются на месте.</p>
@@ -354,7 +355,8 @@ function hideBan(cid,n){try{localStorage.setItem(nbKey(cid),String(n))}catch(e){
 const tile=i=>{const on=selOn&&sel.has(i.id);return `<div class="t${on?' sel':''}" onclick="${selOn?`pick('${i.id}',this)`:`openItem('${i.id}')`}"><div class="p"><img src="${i.img}" alt="" loading="lazy" onerror="retry(this)">${isNew(i)&&!selOn?'<div class="nw">NEW</div>':''}${i.fav&&!selOn?`<div class="hb">${ICON('heart')}</div>`:''}${selOn?`<div class="ck">${on?ICON('check'):''}</div>`:''}</div><span>${esc(i.desc||'Без описания')}</span></div>`};
 const selBtn=()=>`<button class="ghost ed" onclick="toggleSel()">${ICON('check')} ${selOn?'Отменить выбор':'Выбрать'}</button>`;
 const addTile=c=>`<button class="addt ed" onclick="openAdd('${c}')" aria-label="Добавить вещь">${ICON('plus')}</button>`;
-const can=()=>!!(G.u&&G.r&&G.t);
+const wdBeta=/\.workers\.dev$/i.test(location.hostname);
+const can=()=>wdBeta||!!(G.u&&G.r&&G.t);
 function mode(){document.body.classList.toggle('ro',!can())}
 function go(v,c){
   selOn=false;sel.clear();
@@ -671,8 +673,8 @@ function toPng(src){return new Promise((ok,no)=>{const im=new Image();im.crossOr
 async function copyImg(){try{const b=await toPng($('vImg').src);await navigator.clipboard.write([new ClipboardItem({'image/png':b})]);toast('Картинка скопирована')}catch(e){toast('Не вышло, зажми картинку и выбери «Копировать»')}}
 async function saveImg(){try{const b=await toPng($('vImg').src);const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='outfit-'+openId+'.png';a.click()}catch(e){toast('Не вышло, зажми картинку и выбери «Сохранить»')}}
 
-function openGh(){$('gUser').value=G.u||'';$('gRepo').value=G.r||'';$('gTok').value=G.t||'';dGh.showModal()}
-function wdRepoKey(){return can()?WardrobeSync.repoKey(G):''}
+function openGh(){$('gUser').value=wdBeta?'':G.u||'';$('gRepo').value=wdBeta?'':G.r||'';$('gTok').value=wdBeta?'':G.t||'';for(const id of ['gUser','gRepo','gTok'])$(id).hidden=wdBeta;$('wdBetaNote').hidden=!wdBeta;$('wdGitNote').hidden=wdBeta;$('wdSaveGh').hidden=wdBeta;dGh.showModal()}
+function wdRepoKey(){return !wdBeta&&can()?WardrobeSync.repoKey(G):''}
 function wdBaseFor(remote){
  if(!wdSyncBase)return null;
  if(wdSyncBase.repo===wdRepoKey())return wdSyncBase.state;
@@ -722,6 +724,7 @@ async function wdReset(){
  dGh.close();await pull(false,true);
 }
 async function saveGh(){
+ if(wdBeta)return;
  const next={u:$('gUser').value.trim(),r:$('gRepo').value.trim(),t:$('gTok').value.trim()};
  if(dirty&&WardrobeSync.repoKey(G)&&WardrobeSync.repoKey(G)!==WardrobeSync.repoKey(next)){alert('Есть локальные изменения. Смена репозитория остановлена.');return}
  G=next;try{localStorage.setItem('wdg',JSON.stringify(G))}catch(e){}
@@ -729,12 +732,13 @@ async function saveGh(){
  if(!dirty)await pull(true);
 }
 async function wdRemote(){
- if(can())return WardrobeSync.transport(G).read();
+ if(!wdBeta&&can())return WardrobeSync.transport(G).read();
  const r=await fetch('wardrobe.json?t='+Date.now(),{cache:'no-store'});
  if(!r.ok)throw Error('Каталог недоступен: HTTP '+r.status);
  return {sha:null,state:WardrobeSync.normalize(await r.json())};
 }
 async function push(){
+ if(wdBeta){if(wdSyncBusy)return false;if(!$('det').hidden)flush();const ok=await save();if(ok)toast('Бета: сохранено только в этом браузере');return ok}
  if(!can()){openGh();return toast('Сначала заполни настройки GitHub')}
  if(wdSyncBusy||document.body.inert)return false;
  if(!$('det').hidden)flush();
@@ -1588,6 +1592,6 @@ body.we-active:has(.wd-overview) nav button.on {background:var(--ac2);color:var(
 }
 </style>
 <script src="wardrobe-themes.js?v=6"></script>
-<script src="wardrobe-archive.js?v=7"></script>
+<script src="wardrobe-archive.js?v=8"></script>
 </body>
 </html>
