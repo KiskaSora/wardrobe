@@ -5,6 +5,8 @@ on:
       - 'wardrobe-sync.js'
       - 'wardrobe-import.js'
       - 'wardrobe-theme-state.js'
+      - 'wardrobe-theme-menu.js'
+      - 'wardrobe-theme-menu.css'
       - 'wardrobe-themes.js'
       - 'phantom-vinyl.js'
       - 'index.html'
