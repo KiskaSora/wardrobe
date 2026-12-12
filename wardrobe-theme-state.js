@@ -7,14 +7,12 @@ const themes=[
  ['cherry','Black Cherry',['#20151c','#302129','#efa8ba','#faedf0'],'Вишнёвый бархат и розовая фольга'],
  ['arc','Архив',['#201a14','#33281e','#eed09b','#f4e8d2'],'Оригинальная книжная полка и доска улик'],
  ['oly','Олимп',['#432b20','#5c3c2c','#f5d69f','#fff8ec'],'Оригинальная панорамная карусель'],
- ['sky','Небосвод',['#171b38','#30305e','#a09afa','#f4efff'],'Оригинальный звёздный коллаж'],
- ['amber','Янтарная классика',['#432b20','#5c3c2c','#f5d69f','#fff8ec'],'Тёплая палитра обычного гардероба'],
- ['ink','Тёмный пергамент',['#201a14','#33281e','#eed09b','#f4e8d2'],'Архивные цвета обычного гардероба']
+ ['sky','Небосвод',['#171b38','#30305e','#a09afa','#f4efff'],'Оригинальный звёздный коллаж']
 ];
 const original=id=>['arc','oly','sky'].includes(id);
 const native=id=>themes.some(t=>t[0]===id)&&!original(id);
-const color=id=>id==='oly'?'amber':id==='arc'?'ink':id==='sky'?'got':native(id)?id:'';
-const css=id=>id==='amber'?'oly':id==='ink'?'arc':native(id)?id:'pud';
+const color=id=>native(id)?id:['oly','arc','sky','amber','ink'].includes(id)?'pud':'';
+const css=id=>native(id)?id:'pud';
 function migrate(saved={}){
  const t={...saved,ch:{...saved.ch}};
  t.pal=color(saved.pal)||'pud';
@@ -40,6 +38,7 @@ function hashFor(route={}){
  else if(route.view==='all')h=route.favAll?'#/favall':'#/all';
  return h;
 }
-const api={themes,original,native,color,css,migrate,active,select,hashFor};
+const choices=t=>themes.map(([id,name,colors,note])=>({id,name,colors,note,active:active(t)===id}));
+const api={themes,original,native,color,css,migrate,active,select,hashFor,choices};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.WardrobeThemes=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
