@@ -11,7 +11,7 @@
   function setArchiveUrl(theme) {
     const url=new URL(location.href);
     if(themeState.original(theme)){url.searchParams.set('view','archive');url.searchParams.set('theme',theme)}
-    else {url.searchParams.delete('view');url.searchParams.delete('theme')}
+    else {url.searchParams.delete('view');url.searchParams.delete('theme');if(url.hash.startsWith('#/'))url.hash=''}
     history.replaceState(history.state,'',url);
   }
   const route=()=>window.wardrobeHostRoute?.()||{view:V,charId,catId,query:F.q};
@@ -25,7 +25,7 @@
     try{if(frame?.contentWindow?.wardrobeApplyTheme){frame.contentWindow.wardrobeApplyTheme(theme);pendingTheme=null}}catch(e){toast('Не удалось переключить оформление: '+e.message)}
   }
   function openOriginal(theme,initialHash){
-    if(dialog.open){applyInFrame(theme);return}
+    if(dialog.open){if(frame)frame.title='Гардероб · '+choices().find(t=>t.id===theme).name;applyInFrame(theme);return}
     const from=route();
     if(!$('det').hidden)flush();
     window.wardrobeLeaveVinyl?.();
@@ -66,6 +66,7 @@
 
   window.wardrobeArchive = {
     themeChoices:choices,
+    syncRoute(hash){if(!dialog.open||!themeState.original(TH.view)||typeof hash!=='string'||!hash.startsWith('#/'))return;const url=new URL(location.href);if(url.hash!==hash){url.hash=hash;history.replaceState(history.state,'',url)}},
     selectTheme:id=>window.selectWardrobeTheme(id),
     currentTheme:()=>themeState.active(TH),
     nativePalette:currentPalette,
