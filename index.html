@@ -1362,7 +1362,7 @@ html,dialog,#det .db{scrollbar-width:thin;scrollbar-color:#d6a0b7 transparent}
   if(!grid.children.length)root.append(el('p','we-empty',isFav?'Любимые наряды появятся здесь.':'Выпусков пока нет.'));
  }
  const navText=(id,label)=>{const b=$(id);const node=[...b.childNodes].find(n=>n.nodeType===3&&n.textContent.trim());if(node)node.textContent=label;else b.append(document.createTextNode(label))};
- const editRender=render;render=function(){editRender();$('main').classList.remove('we-main');document.body.classList.toggle('we-active',!!editorial);homeNav.classList.toggle('on',!!editorial&&editorial==='home');navText('nShelf',editorial?'Журналы':'Шкаф');navText('nFav',editorial?'Избранное':'Любимое');if(editorial&&editorial!=='showcase'&&editorial!=='vinyl')drawEditorial()};
+ const editRender=render;render=function(){editRender();$('main').classList.remove('we-main');document.body.classList.toggle('we-active',!!editorial);homeNav.classList.toggle('on',!!editorial&&editorial==='home');navText('nShelf','Шкаф');navText('nFav','Любимое');if(editorial&&editorial!=='showcase'&&editorial!=='vinyl')drawEditorial()};
  // On editorial screens, the existing shelf/favorites buttons become global shortcuts.
  $('nShelf').onclick=()=>editorial||!charId?showEditorial('journals'):go('shelf');
  $('nFav').onclick=()=>editorial||!charId?showEditorial('favorites'):go('fav');
@@ -1592,6 +1592,6 @@ body.we-active:has(.wd-overview) nav button.on {background:var(--ac2);color:var(
 }
 </style>
 <script src="wardrobe-themes.js?v=6"></script>
-<script src="wardrobe-archive.js?v=8"></script>
+<script src="wardrobe-archive.js?v=9"></script>
 </body>
 </html>
