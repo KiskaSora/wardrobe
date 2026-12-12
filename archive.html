@@ -1882,8 +1882,7 @@ if(bridge){
   };
   pull=async()=>{
     if(!$('det').hidden)flush();
-    if(dirty&&!confirm('Обновить с GitHub и заменить несохранённые изменения?'))return;
-    if(await bridge.pull()){loadCatalog();toast('Обновлено')}
+    if(await bridge.pull()){loadCatalog();toast(dirty?'Обновлено · локальные правки сохранены':'Обновлено')}
     else toast('Не удалось обновить с GitHub');
   };
   document.addEventListener('keydown',event=>{
