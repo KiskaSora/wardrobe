@@ -45,8 +45,8 @@
       if (!dialog.open) return Promise.resolve(false);
       const state = structuredClone(next);
       for (const outfit of state.items) {
-        if (outfit.nai) outfit.naiPrompt = outfit.nai;
-        else delete outfit.naiPrompt;
+        if (Object.prototype.hasOwnProperty.call(outfit,'nai')) outfit.naiPrompt = outfit.nai;
+        delete outfit.nai;
       }
       for (const collection of state.cats) {
         if (!collection.img?.startsWith('data:image/jpeg;')) continue;
@@ -60,9 +60,14 @@
         const title = collection ? charName(collection.char) + ' · ' + collection.name : 'Категория удалена';
         (state.trash ||= []).push({...outfit, deletedAt:Date.now(), deletedCatName:title});
       }
-      S = state;
-      mark(true);
-      return save();
+      try {
+        S = WardrobeSync.normalize(state);
+        mark(true);
+        return save();
+      } catch (e) {
+        toast('Архив не сохранён: '+e.message);
+        return Promise.resolve(false);
+      }
     },
     async push() {
       if (!dialog.open || !can()) return false;
