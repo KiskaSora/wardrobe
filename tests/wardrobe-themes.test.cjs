@@ -44,15 +44,15 @@ function mockSurface(){
   close(){this.open=false;this.events.close?.()},
   contentWindow:tag==='iframe'?{wardrobeApplyTheme(id){applied.push(id)},wardrobeFlushTheme(){},wardrobeThemeRoute(){return {view:'cat',catId:'c1',charId:'h1'}}}:undefined
  });
- let applied=[],restored=[],frames=0;
+ let applied=[],restored=[],navigated=[],frames=0,showcase=true;
  const dialog=mockNode('dialog');
- const window={WardrobeThemes:themes,wardrobeHostRoute:()=>({view:'cat',catId:'c1',charId:'h1'}),wardrobeRestoreRoute:r=>restored.push(r)};
+ const window={WardrobeThemes:themes,wardrobeHostRoute:()=>({view:'cat',catId:'c1',charId:'h1'}),wardrobeRestoreRoute:r=>restored.push(r),wardrobeHostNavigate:(section,character)=>navigated.push({section,character}),wardrobeShowcaseEnabled:()=>showcase,wardrobeSetShowcase:on=>{showcase=on}};
  const TH=themes.migrate({pal:'cherry'});
  const location={href:'https://example.test/wardrobe/',hash:''};
  const history={state:null,replaceState(_,__,url){location.href=String(url);location.hash=new URL(url).hash}};
  const context={window,TH,location,history,URL,document:{body:{append(){}},createElement(tag){if(tag==='dialog')return dialog;if(tag==='iframe')frames++;return mockNode(tag)}},saveTh(){},render(){},toast(){},$:()=>({hidden:true}),wardrobeReady:new Promise(()=>{})};
  vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../wardrobe-archive.js'),'utf8'),context);
- return {window,dialog,TH,location,applied,restored,frames:()=>frames};
+ return {window,dialog,TH,location,applied,restored,navigated,frames:()=>frames};
 }
 test('original theme switching uses one surface and native theme restores category',()=>{
  const m=mockSurface();
@@ -64,4 +64,31 @@ test('original theme switching uses one surface and native theme restores catego
  assert.equal(m.window.wardrobeArchive.themeChoices().length,6);
  m.window.selectWardrobeTheme('cherry');assert.equal(m.dialog.open,false);assert.equal(m.TH.view,'wardrobe');
  assert.deepEqual(m.restored,[{view:'cat',catId:'c1',charId:'h1'}]);assert.equal(new URL(m.location.href).searchParams.has('theme'),false);
+});
+
+test('Archive can open shared pages without losing the selected theme',()=>{
+ const m=mockSurface();m.window.selectWardrobeTheme('arc');
+ m.window.wardrobeArchive.navigate('looks','h1');
+ assert.equal(m.dialog.open,false);assert.equal(m.TH.view,'arc');
+ assert.deepEqual(m.navigated,[{section:'looks',character:'h1'}]);
+ assert.equal(new URL(m.location.href).searchParams.get('section'),'shared');
+ assert.ok(m.window.wardrobeResumeOriginal('shelf'));
+ assert.equal(m.dialog.open,true);assert.equal(m.TH.view,'arc');
+ assert.equal(m.dialog.children[0].src.hash,'#/h/h1');
+});
+test('showcase settings are shared without resetting theme',()=>{
+ const m=mockSurface();m.window.selectWardrobeTheme('sky');
+ assert.equal(m.window.wardrobeArchive.showcaseEnabled(),true);
+ m.window.wardrobeArchive.setShowcase(false);
+ assert.equal(m.window.wardrobeArchive.showcaseEnabled(),false);assert.equal(m.TH.view,'sky');
+ m.window.wardrobeArchive.setShowcase(true);assert.equal(m.window.wardrobeArchive.showcaseEnabled(),true);
+});
+test('all six archive navigation destinations exist and standalone Persona 5 is not loaded',()=>{
+ const archive=fs.readFileSync(path.join(__dirname,'../archive.html'),'utf8');
+ const index=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
+ const living=fs.readFileSync(path.join(__dirname,'../living-archive.js'),'utf8');
+ assert.deepEqual([...archive.matchAll(/data-section="([^"]+)"/g)].map(m=>m[1]),['home','characters','shelf','fav','looks','showcase']);
+ assert.doesNotMatch(index,/<script[^>]+src="phantom-vinyl\.js/);
+ assert.match(living,/\['vinyl','Виниловые альбомы'\]/);
+ assert.match(index,/\$\('nShelf'\)\.hidden=\$\('nFav'\)\.hidden=false/);
 });
