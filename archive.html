@@ -768,6 +768,27 @@ body.sky[data-vibe=noir] .it .ph{filter:grayscale(.85);transition:filter .4s}bod
 </style>
 <link rel="stylesheet" href="wardrobe-theme-menu.css?v=1">
 <script src="wardrobe-theme-menu.js?v=1"></script>
+<style id="wd-archive-navigation-v1">
+/* Keep the six shared destinations visible on every screen, desktop and mobile. */
+body .wd-global-nav,body.select .wd-global-nav,body.oly .wd-global-nav{display:flex;position:fixed;left:50%;right:auto;transform:translateX(-50%);bottom:max(12px,env(safe-area-inset-bottom));z-index:35;width:min(94vw,620px);box-sizing:border-box;justify-content:space-between;gap:3px;padding:7px;border-radius:22px;border:1px solid #e8d5b94d;background:#17130feb;backdrop-filter:blur(16px);box-shadow:0 10px 32px #0005}
+body.oly .wd-global-nav{background:var(--og);border-color:var(--oe)}
+body .wd-global-nav button,body.oly .wd-global-nav button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px 3px;border-radius:14px;color:var(--ink);font:600 11px/1.2 Manrope,system-ui,sans-serif;opacity:.72;white-space:nowrap}
+body .wd-global-nav button[hidden]{display:none!important}
+body .wd-global-nav button.on{opacity:1;background:#ffffff20}
+body .wd-global-nav .ic,body.oly .wd-global-nav .ic{display:grid;place-items:center;width:25px;height:25px;border:0;background:transparent;color:inherit}
+body .wd-global-nav .ic svg{width:20px;height:20px}
+body .wd-global-nav button.on .ic{background:none;color:inherit}
+body:not(.select) #view{padding-bottom:86px}
+body.select .hs .glob{bottom:100px}
+body.select .hs .cap{bottom:96px}
+body.select .hs .pic{inset:0;transform:none;transition:opacity .55s ease;background-repeat:no-repeat;background-color:#17120d}
+body.select .hs .pic.on{transform:none}
+body.select .hs .cap .acts{display:flex;gap:12px;flex-wrap:wrap}
+#aaPreview{width:100%;aspect-ratio:16/9;background:#17120d center/cover no-repeat;border:1px solid #bca27d66;border-radius:10px}
+#dArchiveArt label{display:grid;gap:5px;margin:9px 0}
+#dArchiveArt input[type=range]{width:100%}
+@media(max-width:600px){body .wd-global-nav button,body.oly .wd-global-nav button{font-size:9px;white-space:normal}body.select .hs .cap{bottom:92px}body.select .hs .glob{bottom:75px}}
+</style>
 </head>
 <body class="select">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -807,11 +828,13 @@ body.sky[data-vibe=noir] .it .ph{filter:grayscale(.85);transition:filter .4s}bod
 
 <div id="view"></div>
 
-<div class="tab">
-  <button data-go="home" onclick="go('home')"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-4 4-6 7-6s6 2 7 6"/></svg></span>Герои</button>
-  <button data-go="shelf" onclick="go('shelf')"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></span>Полки</button>
-  <button data-go="find" onclick="clearF();go('find')"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></span>Образы</button>
-  <button data-go="fav" onclick="go('fav')"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></span>Любимое</button>
+<div class="tab wd-global-nav" aria-label="Разделы гардероба">
+  <button data-section="home" onclick="navigateSection('home')"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v10h-6v-7H9v7H3z"/></svg></span>Главная</button>
+  <button data-section="characters" onclick="navigateSection('characters')"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-4 4-6 7-6s6 2 7 6"/></svg></span>Персонажи</button>
+  <button data-section="shelf" onclick="navigateSection('shelf')"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></span>Шкаф</button>
+  <button data-section="fav" onclick="navigateSection('fav')"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></span>Любимое</button>
+  <button data-section="looks" onclick="navigateSection('looks')"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg></span>Внешности</button>
+  <button data-section="showcase" onclick="navigateSection('showcase')"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg></span>Витрина</button>
 </div>
 
 <div id="det" hidden onclick="if(event.target===this)closeDet()">
@@ -852,6 +875,16 @@ body.sky[data-vibe=noir] .it .ph{filter:grayscale(.85);transition:filter .4s}bod
   <label class="note" style="display:flex;align-items:center;gap:10px;margin-top:10px">Акцентный цвет <input type="color" id="chAcc" style="width:54px;height:34px;padding:2px;margin:0"></label>
   <div class="row"><button onclick="saveCh()">Сохранить</button><button class="ghost" onclick="dCh.close()">Отмена</button></div>
   <div class="row" id="chDelRow"><button class="ghost" onclick="delCh()"><svg class="i"><use href="#i-trash"/></svg> Удалить персонажа</button></div>
+</dialog>
+<dialog id="dArchiveArt"><b id="aaTitle">Фон Архива</b>
+ <p class="note">Загрузи отдельную картинку для экрана выбора героя. Основной портрет не изменится. Лучше горизонтальный арт 16:9.</p>
+ <input id="aaFile" type="file" accept="image/*">
+ <div id="aaPreview" class="aa-preview"></div>
+ <label class="note">Кадрирование <select id="aaFit"><option value="cover">Заполнить экран</option><option value="contain">Показать полностью</option></select></label>
+ <label class="note">Горизонтальный фокус <input id="aaX" type="range" min="0" max="100" value="50"></label>
+ <label class="note">Вертикальный фокус <input id="aaY" type="range" min="0" max="100" value="20"></label>
+ <p id="aaStatus" class="note" role="status"></p>
+ <div class="row"><button id="aaSave" onclick="saveArchiveArt()">Сохранить</button><button class="ghost" onclick="resetArchiveArt()">Сбросить фон</button><button class="ghost" onclick="document.getElementById('dArchiveArt').close()">Закрыть</button></div>
 </dialog>
 <dialog id="dGh"><b>Настройки GitHub</b>
   <input id="gUser" placeholder="Твой логин GitHub" autocomplete="off" data-lpignore="true" data-form-type="other">
@@ -1359,6 +1392,9 @@ const HERO_NO=new Set(),PROBED=new Set();
 function probeHeroes(){(S.chars||[]).forEach(c=>{if(HAS_HERO.has(c.id)||HERO_NO.has(c.id)||PROBED.has(c.id))return;PROBED.add(c.id);const im=new Image();
   im.onload=()=>{HAS_HERO.add(c.id);if($('det').hidden)render()};im.onerror=()=>HERO_NO.add(c.id);im.src='heroes/'+c.id+'.jpg'})}
 const heroImg=c=>!c?'':HAS_HERO.has(c.id)?'heroes/'+c.id+'.jpg':(c.img||'');
+const archiveImage=c=>c?.archiveArt?.img||heroImg(c);
+const archiveFocus=v=>Number.isFinite(Number(v))?Math.max(0,Math.min(100,Number(v))):50;
+const archiveArtStyle=c=>`background-image:url('${archiveImage(c)}');background-position:${archiveFocus(c.archiveArt?.x??50)}% ${archiveFocus(c.archiveArt?.y??20)}%;background-size:${c.archiveArt?.fit==='contain'?'contain':'cover'}`;
 const HERO={};
 const H_=id=>HERO[id]||{s:'',mood:'',ic:'<circle cx="12" cy="12" r="6"/>'};
 const SPRIG='<svg viewBox="0 0 24 24"><path d="M3 18c6-1 12-6 18-14"/><path d="M8 15c-1-2 0-4 2-5M12 12c-1-2 0-4 2-5M16 8c-1-2 0-3 1-4M9 15c2 0 4 1 5 3M13 11c2 0 4 1 5 2"/></svg>';
@@ -1374,7 +1410,7 @@ function setQ(v){F.q=v.trim().toLowerCase();drawGrid()}
 function clrQ(){F.q='';const q=$('q');if(q)q.value='';drawGrid()}
 function toggleCol(k){F.c.has(k)?F.c.delete(k):F.c.add(k);qsa('.tag').forEach(b=>b.classList.toggle('on',F.c.has(b.dataset.c)));drawGrid()}
 function resetF(){clearF();render()}
-function setAtmo(ch){const c=S.chars.find(x=>x.id===ch);const u=heroImg(c);$('atmo').style.backgroundImage=u?`url('${u}')`:'none'}
+function setAtmo(ch){const c=S.chars.find(x=>x.id===ch);const u=THM==='arc'?archiveImage(c):heroImg(c);$('atmo').style.backgroundImage=u?`url('${u}')`:'none'}
 
 /* ---------- routing: the hash always mirrors V / charId / catId ---------- */
 function hashFor(){switch(V){case 'shelf':return '#/h/'+charId;case 'cat':return '#/s/'+catId;case 'fav':return '#/fav/'+charId;case 'find':return '#/find/'+charId;case 'all':return favAll?'#/favall':'#/all';default:return '#/'}}
@@ -1421,7 +1457,7 @@ function render(){
   const navK=V==='cat'?'shelf':V;qsa('[data-go]').forEach(b=>b.classList.toggle('on',b.dataset.go===navK));
   if(V==='home')(sky?sHome:oly?oHome:vHeroes)();else if(V==='shelf')(sky?sChar:oly?oChar:vChar)();else vList();
   qsa('.thb').forEach(b=>b.title='Тема: '+TH_N[THM]+' · выбрать оформление');
-  mark(dirty);syncHash();lastKey=V+'|'+charId+'|'+catId+'|'+favAll;
+  refreshGlobalNavigation();mark(dirty);syncHash();lastKey=V+'|'+charId+'|'+catId+'|'+favAll;
 }
 
 /* ---------- 1. choose a hero ---------- */
@@ -1430,7 +1466,7 @@ function vHeroes(){
   if(!H.length){$('view').innerHTML=`<div class="hs"><div class="hs-empty empty" style="position:absolute;inset:0;display:grid;place-content:center">Здесь пока пусто.<button class="pbtn pri ed" style="background:var(--ink);color:var(--dark)" onclick="openCh()">+ добавить героя</button></div>${tools()}</div>`;return}
   let k=Math.max(0,H.findIndex(c=>c.id===charId));
   $('view').innerHTML=`<div class="hs">
-    ${H.map((c,i)=>`<div class="pic" data-i="${i}" style="background-image:url('${heroImg(c)}')"></div>`).join('')}
+    ${H.map((c,i)=>`<div class="pic" data-i="${i}" style="${archiveArtStyle(c)}"></div>`).join('')}
     <div class="grain grainbg"></div><div class="vig"></div>
     <div class="top"><span class="x">✕</span><b>Выбор героя</b></div>
     ${tools()}
@@ -1446,7 +1482,7 @@ function vHeroes(){
       <h1>${esc(c.name)}</h1><div class="mood">${h.mood}</div>
       <div class="st"><span>${nc} ${pl(nc,'полка','полки','полок')}</span><span>${n} ${pl(n,'образ','образа','образов')}</span></div>
       <div class="enter">Войти в гардероб</div>
-      <div class="acts l ed"><button class="lnk2" onclick="event.stopPropagation();openCh('${c.id}')">изменить героя</button></div></div>`};
+      <div class="acts l ed"><button class="lnk2" onclick="event.stopPropagation();openCh('${c.id}')">изменить героя</button><button class="lnk2" onclick="event.stopPropagation();openArchiveArt('${c.id}')">загрузить фон</button></div></div>`};
   pickH(k);
   qsa('.hs .mi').forEach(m=>m.onclick=()=>{const i=+m.dataset.i;i===k?enterChar(H[k].id):pickH(i)});
   $('cap').onclick=()=>enterChar(H[k].id);
@@ -1477,7 +1513,7 @@ function vChar(){
   const head=`<section class="top-h"><div class="sprig">${SPRIG}</div><h1>Гардероб<br>${esc(c.name)}</h1>
      <div class="tl">${H_(c.id).mood}<b>· ${N} ${pl(N,'образ','образа','образов')}</b></div>
      ${n?`<div class="seg2"><button class="${BV==='k'?'on':''}" onclick="setBV('k')">книжная полка</button><button class="${BV==='w'?'on':''}" onclick="setBV('w')">доска улик</button></div>`:''}
-     <div class="acts ed"><button class="lnk2" onclick="openCh('${c.id}')">изменить героя</button><button class="lnk2" onclick="addCat()">+ новая полка</button></div></section>`;
+     <div class="acts ed"><button class="lnk2" onclick="openCh('${c.id}')">изменить героя</button><button class="lnk2" onclick="openArchiveArt('${c.id}')">изменить фон Архива</button><button class="lnk2" onclick="addCat()">+ новая полка</button></div></section>`;
   const body=!n?`<div class="empty" style="padding:70px 0">Полок пока нет (・・ )?<button class="pbtn ed" style="color:var(--ink);border-color:var(--ink)" onclick="addCat()">+ создать полку</button></div>`:BV==='w'?wallHtml(cs):spinesHtml(cs);
   const fresh=itemsOf(charId).slice(-12).reverse();
   $('view').innerHTML=head+body+`<main>
@@ -1859,6 +1895,64 @@ function sHome(){
     <div class="o-acts"><button class="lnk2" onclick="go('all')">все образы</button><button class="lnk2" onclick="openFavAll()">любимое</button><button class="lnk2 ed" onclick="openCh()">+ герой</button></div></div>`;
   onresize=null;WALLKEY=d=>{HK+=d;sHome()};
 }
+function navigateSection(section){
+ if(section==='characters'){go('home');return}
+ if(section==='shelf'){if(charId)go('shelf');else go('all');return}
+ if(section==='fav'){if(charId&&V!=='home')go('fav');else openFavAll();return}
+ if(section==='showcase'&&bridge?.showcaseEnabled?.()===false)return;
+ bridge?.navigate?.(section,charId);
+}
+function refreshGlobalNavigation(){
+ const active=V==='home'?'characters':V==='fav'||(V==='all'&&favAll)?'fav':'shelf';
+ for(const b of qsa('.wd-global-nav [data-section]')){
+   b.classList.toggle('on',b.dataset.section===active);
+   b.hidden=b.dataset.section==='showcase'&&bridge?.showcaseEnabled?.()===false;
+ }
+}
+window.wardrobeRefreshNavigation=refreshGlobalNavigation;
+let archiveArtId=null,archiveArtDraft='',archiveArtBusy=false,archiveArtTicket=0;
+function archiveArtPreview(){
+ const p=$('aaPreview');p.style.backgroundImage=archiveArtDraft?'url("'+archiveArtDraft+'")':'none';p.style.backgroundSize=$('aaFit').value;p.style.backgroundPosition=$('aaX').value+'% '+$('aaY').value+'%';
+}
+function openArchiveArt(id){
+ if(!can())return toast('Для изменения каталога нужен доступ на редактирование');
+ const c=S.chars.find(x=>x.id===id);if(!c)return;
+ archiveArtTicket++;archiveArtBusy=false;archiveArtId=id;archiveArtDraft=c.archiveArt?.img||'';
+ $('aaTitle').textContent='Фон Архива · '+c.name;$('aaFile').value='';$('aaFit').value=c.archiveArt?.fit==='contain'?'contain':'cover';$('aaX').value=c.archiveArt?.x??50;$('aaY').value=c.archiveArt?.y??20;$('aaStatus').textContent='';$('aaSave').disabled=false;
+ archiveArtPreview();$('dArchiveArt').showModal();
+}
+async function loadArchiveArt(file){
+ if(!file||!file.type.startsWith('image/'))return;
+ const ticket=++archiveArtTicket;archiveArtBusy=true;$('aaSave').disabled=true;$('aaStatus').textContent='Подготовка изображения…';
+ const url=URL.createObjectURL(file);
+ try{
+  const im=new Image();im.src=url;await im.decode();
+  if(!im.naturalWidth||!im.naturalHeight)throw Error('Пустое изображение');
+  const scale=Math.min(1,2560/Math.max(im.naturalWidth,im.naturalHeight)),canvas=document.createElement('canvas');
+  canvas.width=Math.max(1,Math.round(im.naturalWidth*scale));canvas.height=Math.max(1,Math.round(im.naturalHeight*scale));
+  const ctx=canvas.getContext('2d');ctx.fillStyle='#17120d';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(im,0,0,canvas.width,canvas.height);
+  const data=canvas.toDataURL('image/jpeg',.94);if(ticket!==archiveArtTicket)return;
+  archiveArtDraft=data;archiveArtPreview();$('aaStatus').textContent=canvas.width+' × '+canvas.height+' · готово';
+ }catch(e){if(ticket===archiveArtTicket)$('aaStatus').textContent='Не удалось открыть: '+e.message}
+ finally{URL.revokeObjectURL(url);if(ticket===archiveArtTicket){archiveArtBusy=false;$('aaSave').disabled=false}}
+}
+async function saveArchiveArt(reset=false){
+ if(!can()||archiveArtBusy)return;
+ const c=S.chars.find(x=>x.id===archiveArtId);if(!c)return;
+ if(!reset&&!archiveArtDraft)return toast('Выбери изображение');
+ const next=structuredClone(S),target=next.chars.find(x=>x.id===archiveArtId);
+ if(reset)delete target.archiveArt;else target.archiveArt={img:archiveArtDraft,fit:$('aaFit').value,x:+$('aaX').value,y:+$('aaY').value};
+ archiveArtBusy=true;$('aaSave').disabled=true;
+ try{
+  if(!await bridge.saveCatalog(next))throw Error('Локальное сохранение не удалось');
+  S=next;mark(true);$('dArchiveArt').close();render();toast(reset?'Фон сброшен':'Фон сохранён · для публикации сохрани на GitHub');
+ }catch(e){$('aaStatus').textContent=e.message}
+ finally{archiveArtBusy=false;$('aaSave').disabled=false}
+}
+function resetArchiveArt(){if(confirm('Убрать только фон Архива? Основной портрет останется.'))saveArchiveArt(true)}
+$('aaFile').onchange=e=>loadArchiveArt(e.target.files[0]);
+for(const id of ['aaFit','aaX','aaY'])$(id).oninput=archiveArtPreview;
+$('dArchiveArt').addEventListener('close',()=>{archiveArtTicket++;archiveArtDraft='';archiveArtBusy=false});
 function thMenu(btn){
  WardrobeThemeMenu.toggle(btn,bridge?.themeChoices?.()||[],setTheme);
 }
@@ -1906,6 +2000,7 @@ if(bridge){
     row.className='ml';
     for(const [text,action] of [
       ['Выбрать тему',()=>{settings.close();const trigger=document.querySelector('.thb');if(trigger)thMenu(trigger)}],
+      [bridge.showcaseEnabled?.()===false?'Показать витрину':'Скрыть витрину',()=>{bridge.setShowcase?.(bridge.showcaseEnabled?.()===false);settings.close();refreshGlobalNavigation()}],
       ['Настройки GitHub',()=>{if(!$('det').hidden)flush();bridge.settings()}],
       ['Закрыть',()=>settings.close()]
     ]){
