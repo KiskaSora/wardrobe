@@ -1944,8 +1944,8 @@ async function saveArchiveArt(reset=false){
  if(reset)delete target.archiveArt;else target.archiveArt={img:archiveArtDraft,fit:$('aaFit').value,x:+$('aaX').value,y:+$('aaY').value};
  archiveArtBusy=true;$('aaSave').disabled=true;
  try{
-  if(!await bridge.saveCatalog(next))throw Error('Локальное сохранение не удалось');
-  S=next;mark(true);$('dArchiveArt').close();render();toast(reset?'Фон сброшен':'Фон сохранён · для публикации сохрани на GitHub');
+  if(!await bridge.saveHeroArt(archiveArtId,reset?null:target.archiveArt))throw Error('Локальное сохранение не удалось');
+  S=next;mark(true);$('dArchiveArt').close();render();toast(reset?'Фон сброшен':bridge.localOnly?.()?'Фон сохранён в этом браузере':'Фон сохранён · для публикации сохрани на GitHub');
  }catch(e){$('aaStatus').textContent=e.message}
  finally{archiveArtBusy=false;$('aaSave').disabled=false}
 }
@@ -1981,7 +1981,7 @@ if(bridge){
     if(!$('det').hidden)flush();
     if(!can()){openGh();return}
     const ok=await bridge.push();
-    if(ok){loadCatalog();toast('Всё сохранено на GitHub')}
+    if(ok){loadCatalog();toast(bridge.localOnly?.()?'Бета: сохранено в браузере':'Всё сохранено на GitHub')}
     else toast('Не удалось сохранить на GitHub');
   };
   pull=async()=>{
