@@ -267,6 +267,8 @@ body[data-sty="mag"] .ch span{text-transform:uppercase;letter-spacing:1px;font-s
   <div class="row"><button onclick="saveGh()">Сохранить</button><button class="ghost" onclick="dGh.close()">Закрыть</button></div>
   <div class="row"><button class="ghost" onclick="wdExport()">Скачать локальную копию</button><button class="ghost" onclick="wdExport(true)">Предыдущая копия</button></div>
   <p class="note">Обновление объединяет независимые изменения. При конфликте запись останавливается; локальные данные остаются на месте.</p>
+  <button class="ghost ed" onclick="$('wdBackupFile').click()">Восстановить из файла…</button>
+  <input id="wdBackupFile" type="file" accept=".json,application/json" hidden onchange="wdImport(this)">
   <button class="ghost ed" onclick="wdReset()">Заменить локальную копию версией GitHub…</button>
 </dialog>
 <div id="sb" hidden><span>Выбрано: <b id="sbn">0</b></span><button onclick="openMoveSel()"><svg class="i"><use href="#i-move"/></svg> Перенести</button><button class="ghost" onclick="toggleSel()">Отмена</button></div>
@@ -305,7 +307,7 @@ function persistWardrobe(state,changed){
  const write=async()=>{if(wdLegacy){localStorage.setItem('wd',JSON.stringify(record.state));localStorage.setItem('wdd',record.dirty?'1':'0');return}if(!wdDb)throw Error('Хранилище ещё не готово');await wdWrite(record);try{localStorage.setItem(wdActiveKey,'1');localStorage.removeItem('wd')}catch(_){} };
  const result=wdQueue.then(write);wdQueue=result.catch(()=>{});return result;
 }
-function save(){return persistWardrobe(S,dirty).then(()=>true).catch(e=>{toast('Не удалось сохранить локально: '+e.message+'. Не закрывай страницу; сохрани на GitHub.');return false})}
+function save(){return persistWardrobe(S,dirty).then(()=>true).catch(e=>{toast('Не удалось сохранить локально: '+e.message+'. Не закрывай страницу; скачай локальную копию в настройках GitHub.');return false})}
 async function wdInit(){
  document.body.inert=true;
  try{
@@ -689,6 +691,30 @@ async function wdExport(previous=false){
    a.href=url;a.download='wardrobe-'+(previous?'previous-':'local-')+new Date().toISOString().replace(/[:.]/g,'-')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
  }catch(e){alert('Не удалось скачать копию: '+e.message)}
 }
+async function wdImport(input){
+ const file=input.files[0];input.value='';if(!file||!can()||wdSyncBusy)return;
+ try{
+   const data=JSON.parse(await file.text());
+   if(data.format!=='wardrobe-backup-v1')throw Error('Это не файл резервной копии Wardrobe');
+   const state=WardrobeSync.normalize(data.state);
+   let base=null;
+   if(data.base){
+     if(typeof data.base.repo!=='string')throw Error('Неизвестный репозиторий резервной копии');
+     if(data.base.repo&&data.base.repo!==wdRepoKey())throw Error('Резервная копия относится к другому репозиторию');
+     base={repo:data.base.repo,state:WardrobeSync.normalize(data.base.state)};
+   }
+   if(!confirm('Восстановить локальную копию из файла? Текущий каталог будет сохранён как предыдущая копия. На GitHub ничего не отправится автоматически.'))return;
+   if(wdSyncBusy)return;
+   wdSyncBusy=true;dGh.close();document.body.inert=true;
+   const oldBase=wdSyncBase;
+   try{
+     await wdQueue;await wdBackup(S);
+     wdSyncBase=base;
+     try{await persistWardrobe(state,true)}catch(e){wdSyncBase=oldBase;throw e}
+     S=state;mark(true);render();toast('Копия восстановлена локально · проверь каталог перед синхронизацией');
+   }finally{wdSyncBusy=false;document.body.inert=false}
+ }catch(e){alert('Восстановление остановлено: '+e.message)}
+}
 async function wdReset(){
  if(!can())return toast('Сначала настрой доступ к GitHub');
  if(!confirm('Заменить локальный каталог версией GitHub? Несохранённые изменения будут сохранены в предыдущей локальной копии, но исчезнут из активного каталога. Это действие не изменит GitHub.'))return;
@@ -722,6 +748,8 @@ async function push(){
    if(dirty)await wdBackup(snapshot);
    const out=await client.upload(merged,label=>toast('Загружаю: '+label));
    if(!WardrobeSync.equal(WardrobeSync.normalize(S),snapshot))throw Error('Каталог изменился во время загрузки. Повтори сохранение.');
+   if(!wdLegacy&&Number((await wdRead())?.revision||0)!==wdRevision)throw Error('Каталог изменён в другой вкладке. Скачай локальную копию и обнови страницу.');
+   if(!WardrobeSync.equal(WardrobeSync.normalize(S),snapshot))throw Error('Каталог изменился во время загрузки. Повтори сохранение.');
    if(!WardrobeSync.equal(out,remote.state))await client.writeCatalog(out,remote.sha);
    wdSyncBase={repo,state:structuredClone(out)};
    lastPush=Date.now();try{localStorage.setItem('wdp',lastPush)}catch(e){}
@@ -754,6 +782,7 @@ async function pull(silent,replace=false){
    lastPush=Date.now();
    const changed=!WardrobeSync.equal(merged,remote.state);
    try{await persistWardrobe(merged,changed)}catch(e){wdSyncBase=oldBase;lastPush=oldLast;throw e}
+   if(!WardrobeSync.equal(WardrobeSync.normalize(S),snapshot)||dirty!==wasDirty){mark(true);await save();throw Error('Появились новые локальные изменения во время обновления. Они оставлены в памяти; повтори обновление.');}
    S=merged;mark(changed);render();if(silent!==true)toast(changed?'Обновлено · локальные правки сохранены':'Обновлено');return true;
  }catch(e){if(silent!==true||dirty)alert('Обновление остановлено: '+e.message+'\nЛокальные данные не удалены.');else toast('Не удалось обновить каталог: '+e.message);return false}
  finally{wdSyncBusy=false;document.body.inert=wasInert}
