@@ -760,7 +760,7 @@ body.sky[data-vibe=noir] .it .ph{filter:grayscale(.85);transition:filter .4s}bod
 .zhc .zttl{font-family:'Cinzel',serif;font-size:6cqw;letter-spacing:.1em;transform:none;top:6%;left:55%;width:44%}.zhc .ztags{top:5%;left:5%}
 @media(max-width:700px){.zhc .zttl{font-size:11cqw}}
 .zhome2{width:min(1180px,calc(100% - 24px));margin:0 auto;padding:30px 0 40px;text-align:center}
-.thm{position:fixed;z-index:60;display:flex;flex-direction:column;gap:4px;padding:6px;border-radius:18px;background:rgba(20,16,24,.92);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.thm{max-height:calc(100dvh - 16px);max-width:calc(100vw - 16px);overflow:auto;position:fixed;z-index:60;display:flex;flex-direction:column;gap:4px;padding:6px;border-radius:18px;background:rgba(20,16,24,.92);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 20px 50px rgba(0,0,0,.5)}
 .thm button{display:flex;align-items:center;gap:10px;padding:9px 14px;border-radius:12px;font:600 13.5px Manrope,sans-serif;color:#f4efe8;text-align:left;white-space:nowrap}
 .thm button:hover{background:rgba(255,255,255,.1)}
 .thm button.on{background:#fff;color:#17120d}
@@ -1200,7 +1200,7 @@ function navIds(id){
   return l;
 }
 function openItem(id){const it=S.items.find(x=>x.id===id),ch=it&&charOf(it);if(ch)charId=ch;openId=id;navL=navIds(id);$('det').hidden=false;document.body.style.overflow='hidden';paint();$('det').scrollTop=0}
-function flush(){const i=item();if(!i||!can())return;const v=$('vDesc').value.trim(),n=$('vNai').value.trim();if(v!==(i.desc||'')||n!==(i.nai||'')){i.desc=v;if(n)i.nai=n;else delete i.nai;commit()}}
+function flush(){const i=item();if(!i||!can())return;const v=$('vDesc').value.trim(),n=$('vNai').value.trim();if(v!==(i.desc||'')||n!==(i.nai||'')){i.desc=v;i.nai=n;i.naiPrompt=n;commit()}}
 function step(d){
   if(navL.length<2)return;
   flush();
@@ -1218,7 +1218,7 @@ async function copyDesc(){
 }
 function closeDet(){flush();$('det').hidden=true;document.body.style.overflow='';render()}
 $('vDesc').addEventListener('input',fit);$('vNai').addEventListener('input',fit);
-$('vNai').addEventListener('change',()=>{const i=item();if(i){const n=$('vNai').value.trim();if(n)i.nai=n;else delete i.nai;commit()}});
+$('vNai').addEventListener('change',()=>{const i=item();if(i){const n=$('vNai').value.trim();i.nai=n;i.naiPrompt=n;commit()}});
 async function copyNai(){
   const t=$('vNai').value.trim();if(!t)return toast('Промпта пока нет');
   try{await navigator.clipboard.writeText(t)}catch(e){try{const a=$('vNai');a.select();document.execCommand('copy')}catch(_){return toast('Не вышло, выдели текст и скопируй вручную')}}
@@ -1377,7 +1377,7 @@ function setAtmo(ch){const c=S.chars.find(x=>x.id===ch);const u=heroImg(c);$('at
 /* ---------- routing: the hash always mirrors V / charId / catId ---------- */
 function hashFor(){switch(V){case 'shelf':return '#/h/'+charId;case 'cat':return '#/s/'+catId;case 'fav':return '#/fav/'+charId;case 'find':return '#/find/'+charId;case 'all':return favAll?'#/favall':'#/all';default:return '#/'}}
 let PENDING=null;
-function syncHash(){if(!S.chars.length||PENDING)return;const h=hashFor()+(openId&&!$('det').hidden?'/i/'+openId:'');if(location.hash!==h)history.replaceState(null,'',h)}
+function syncHash(){if(!S.chars.length||PENDING)return;const h=hashFor()+(openId&&!$('det').hidden?'/i/'+openId:'');if(location.hash!==h)history.replaceState(null,'',h);bridge?.syncRoute?.(h)}
 function navTo(h){if(location.hash===h)route();else location.hash=h}
 function go(v,c){selOn=false;sel.clear();
   if(v==='chars'||v==='home'){clearF();v='home';favAll=false}
@@ -1418,7 +1418,7 @@ function render(){
   const gl=V==='all'||V==='home'||!c;$('barName').textContent=gl?'Гардероб':c.name;$('barSub').textContent=gl?'':(H_(c.id).s?'· '+H_(c.id).s:'');
   const navK=V==='cat'?'shelf':V;qsa('[data-go]').forEach(b=>b.classList.toggle('on',b.dataset.go===navK));
   if(V==='home')(sky?sHome:oly?oHome:vHeroes)();else if(V==='shelf')(sky?sChar:oly?oChar:vChar)();else vList();
-  qsa('.thb').forEach(b=>b.title='Тема: '+TH_N[THM]+' → '+TH_N[nextTh()]);
+  qsa('.thb').forEach(b=>b.title='Тема: '+TH_N[THM]+' · выбрать оформление');
   mark(dirty);syncHash();lastKey=V+'|'+charId+'|'+catId+'|'+favAll;
 }
 
@@ -1598,10 +1598,23 @@ addEventListener('keydown',e=>{if(!$('det').hidden||V!=='shelf'||e.target.matche
 
 
 /* ================= Olympus theme ================= */
-let THM='arc';try{const t=localStorage.getItem('wdOriginalThemeMode');THM=t==='oly'||t==='sky'?t:'arc';const requested=new URLSearchParams(location.search).get('theme');if(['arc','oly','sky'].includes(requested))THM=requested}catch(e){}
+let THM='arc';try{const requested=bridge?.currentTheme?.()||new URLSearchParams(location.search).get('theme');if(['arc','oly','sky'].includes(requested))THM=requested}catch(e){}
 const TH_N={arc:'Архив',oly:'Олимп',sky:'Небосвод'};
 function nextTh(){return THM==='arc'?'oly':THM==='oly'?'sky':'arc'}
-function setTheme(t){THM=t;try{localStorage.setItem('wdOriginalThemeMode',t)}catch(e){}lastKey='';render();scrollTo(0,0);toast('Тема «'+TH_N[t]+'»')}
+function setTheme(t){if(bridge?.selectTheme)return bridge.selectTheme(t);return applyOriginalTheme(t)}
+function applyOriginalTheme(t){
+ if(!Object.prototype.hasOwnProperty.call(TH_N,t))return false;
+ if(!$('det').hidden)flush();
+ themeMenuCleanup?.();THM=t;WALLKEY=null;onresize=null;lastKey='';
+ // Sky deliberately shares original Olympus layout CSS; it never invokes the Olympus renderer.
+ document.body.classList.remove('oly','sky','inner','select');
+ delete document.body.dataset.vibe;document.body.style.removeProperty('--za');document.body.style.removeProperty('--zhero');
+ const url=new URL(location.href);url.searchParams.set('theme',t);history.replaceState(null,'',url);
+ render();if(!$('det').hidden&&item())paint();return true;
+}
+window.wardrobeApplyTheme=applyOriginalTheme;
+window.wardrobeFlushTheme=()=>{if(!$('det').hidden)flush()};
+window.wardrobeThemeRoute=()=>({view:V,charId,catId,favAll,query:F.q});
 const T_THEME=SV('<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 0 0 17z" fill="currentColor"/>');
 function oFlow({key,kicker,title,cards,onOpen,extra}){
   const html=`<section class="o-hero"><div class="o-hello"><div class="k">${kicker}</div><h1>${title}</h1><div class="o-mea"></div>${extra||''}</div>
@@ -1844,14 +1857,23 @@ function sHome(){
     <div class="o-acts"><button class="lnk2" onclick="go('all')">все образы</button><button class="lnk2" onclick="openFavAll()">любимое</button><button class="lnk2 ed" onclick="openCh()">+ герой</button></div></div>`;
   onresize=null;WALLKEY=d=>{HK+=d;sHome()};
 }
-function thMenu(btn){const old=qs('.thm');if(old){old.remove();return}
-  const m=document.createElement('div');m.className='thm';
-  m.innerHTML=[['arc','Архив','#b8975a'],['oly','Олимп','#f3d49c'],['sky','Небосвод','#8b86e0']].map(([k,n,c])=>`<button class="${THM===k?'on':''}" data-t="${k}"><i style="background:${c}"></i>${n}</button>`).join('');
-  document.body.appendChild(m);const b=btn.getBoundingClientRect();
-  m.style.top=(b.bottom+8)+'px';m.style.left=Math.max(8,Math.min(innerWidth-m.offsetWidth-8,b.right-m.offsetWidth))+'px';
-  m.onclick=e=>{const t=e.target.closest('button');if(!t)return;m.remove();setTheme(t.dataset.t)};
-  setTimeout(()=>addEventListener('click',function off(e){if(!m.contains(e.target)){m.remove();removeEventListener('click',off,true)}},true),0)}
-
+let themeMenuCleanup=null;
+function thMenu(btn){
+ if(themeMenuCleanup){themeMenuCleanup();return}
+ const m=document.createElement('div');m.className='thm';m.setAttribute('role','menu');m.setAttribute('aria-label','Тема гардероба');
+ const options=bridge?.themeChoices?.()||[['arc','Архив','#b8975a'],['oly','Олимп','#f3d49c'],['sky','Небосвод','#8b86e0']].map(([id,name,c])=>({id,name,colors:[c],active:THM===id}));
+ for(const t of options){
+   const b=document.createElement('button');b.type='button';b.className=t.active?'on':'';b.setAttribute('role','menuitemradio');b.setAttribute('aria-checked',String(t.active));
+   const dot=document.createElement('i');dot.style.background=t.colors[2]||t.colors[0];b.append(dot,document.createTextNode(t.name));
+   b.onclick=()=>{themeMenuCleanup?.();setTheme(t.id)};m.append(b);
+ }
+ document.body.appendChild(m);const r=btn.getBoundingClientRect();
+ m.style.top=Math.max(8,Math.min(innerHeight-m.offsetHeight-8,r.bottom+8))+'px';m.style.left=Math.max(8,Math.min(innerWidth-m.offsetWidth-8,r.right-m.offsetWidth))+'px';
+ const off=e=>{if(!m.contains(e.target)&&!btn.contains(e.target))themeMenuCleanup?.()};
+ const key=e=>{if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();themeMenuCleanup?.();btn.focus()}};
+ themeMenuCleanup=()=>{m.remove();document.removeEventListener('pointerdown',off,true);document.removeEventListener('keydown',key,true);themeMenuCleanup=null};
+ document.addEventListener('pointerdown',off,true);document.addEventListener('keydown',key,true);
+}
 // Use the host catalog and its IndexedDB/GitHub operations with the original display.
 function loadCatalog(){
   ({state:S,dirty}=bridge.snapshot());
@@ -1885,9 +1907,6 @@ if(bridge){
     if(await bridge.pull()){loadCatalog();toast(dirty?'Обновлено · локальные правки сохранены':'Обновлено')}
     else toast('Не удалось обновить с GitHub');
   };
-  document.addEventListener('keydown',event=>{
-    if(event.key==='Escape'&&$('det').hidden&&!document.querySelector('dialog[open]'))returnToWardrobe();
-  });
   loadCatalog();
   // Keep the original gear button and its return link available.
   openGh=()=>{
@@ -1898,7 +1917,7 @@ if(bridge){
     const row=document.createElement('div');
     row.className='ml';
     for(const [text,action] of [
-      ['Вернуться в мой гардероб',returnToWardrobe],
+      ['Выбрать тему',()=>{settings.close();const trigger=document.querySelector('.thb');if(trigger)thMenu(trigger)}],
       ['Настройки GitHub',()=>{if(!$('det').hidden)flush();bridge.settings()}],
       ['Закрыть',()=>settings.close()]
     ]){
