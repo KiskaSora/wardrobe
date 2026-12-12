@@ -18,7 +18,7 @@
   const frameRoute=()=>{try{return frame?.contentWindow?.wardrobeThemeRoute?.()||null}catch(_){return null}};
   function currentPalette(){return themeState.native(TH.pal)?TH.pal:'pud'}
   function choices(){
-    return themeState.themes.map(([id,name,colors,note])=>({id,name,colors,note,active:themeState.active(TH)===id}));
+    return themeState.choices(TH);
   }
   function applyInFrame(theme){
     pendingTheme=theme;
@@ -31,7 +31,7 @@
     window.wardrobeLeaveVinyl?.();
     frame=document.createElement('iframe');
     const url=new URL('archive.html',location.href);
-    url.searchParams.set('v','4');url.searchParams.set('theme',theme);
+    url.searchParams.set('v','5');url.searchParams.set('theme',theme);
     url.hash=initialHash||themeState.hashFor(from);
     frame.title='Гардероб · '+choices().find(t=>t.id===theme).name;
     frame.src=url;
