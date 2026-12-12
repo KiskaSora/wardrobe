@@ -74,7 +74,17 @@ function merge(base,local,remote){
 function reconcile(base,local,remote){
   const L=normalize(local),R=normalize(remote);
   if(equal(L,R))return R;
-  if(!base)throw Error('Нет общей версии для безопасного слияния. Скачай локальную копию в настройках GitHub. Данные не перезаписаны.');
+  if(!base){
+    // Legacy dirty caches can be recovered automatically only if every remote record
+    // remains byte-equivalent and in order; no existing record may be overwritten/deleted.
+    const extra=x=>Object.fromEntries(Object.entries(x).filter(([k])=>!lists.includes(k)));
+    const additionsOnly=equal(extra(L),extra(R))&&lists.every(k=>{
+      const ids=new Set(R[k].map(x=>x.id));
+      return equal(L[k].filter(x=>ids.has(x.id)),R[k]);
+    });
+    if(additionsOnly)return L;
+    throw Error('Нет общей версии для безопасного слияния. Скачай локальную копию в настройках GitHub. Данные не перезаписаны.');
+  }
   return merge(base,L,R);
 }
 function decode(s){return new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(atob(s.replace(/\s/g,'')),c=>c.charCodeAt(0)))}
