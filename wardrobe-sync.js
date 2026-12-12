@@ -142,7 +142,7 @@ function transport(g,request=fetch){
       if(!cache.has(src)){onProgress(label);cache.set(src,asset(src))}
       return cache.get(src);
     }
-    for(const c of d.chars)if(c.img)c.img=await convert(c.img,'Портрет '+c.name);
+    for(const c of d.chars){if(c.img)c.img=await convert(c.img,'Портрет '+c.name);if(c.archiveArt?.img)c.archiveArt.img=await convert(c.archiveArt.img,'Фон Архива · '+c.name);}
     for(const c of d.cats){
       if(c.img)c.img=await convert(c.img,'Обложка '+c.name);
       if(c.magazine?.coverImage)c.magazine.coverImage=await convert(c.magazine.coverImage,'Журнал '+c.name);
