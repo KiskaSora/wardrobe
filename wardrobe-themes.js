@@ -142,7 +142,8 @@
   const renderBase = render;
   render = function () {
     renderBase();
-    themedViews();
+    // Original Olympus is rendered exclusively by the original theme surface.
+    // Amber remains a color palette; never append a second orbit to another layout.
   };
   const paintBase = paint;
   paint = function (...args) {

@@ -6,47 +6,109 @@
   dialog.setAttribute('aria-label', 'Гардероб · Архив');
   document.body.append(dialog);
 
-  function setArchiveUrl(open) {
-    const url = new URL(location.href);
-    if (open) url.searchParams.set('view', 'archive');
-    else if (url.searchParams.get('view') === 'archive') url.searchParams.delete('view');
-    history.replaceState(history.state, '', url);
+  let frame=null, pendingTheme=null, closing=false, pendingRoute=null, hostAction=null, lastOriginalCharacter=null;
+  const themeState=window.WardrobeThemes;
+  function setArchiveUrl(theme) {
+    const url=new URL(location.href);
+    if(themeState.original(theme)){url.searchParams.delete('section');url.searchParams.set('view','archive');url.searchParams.set('theme',theme)}
+    else {url.searchParams.delete('section');url.searchParams.delete('view');url.searchParams.delete('theme');if(url.hash.startsWith('#/'))url.hash=''}
+    history.replaceState(history.state,'',url);
   }
-
-  window.openWardrobeArchive = (character, hash) => {
-    if (dialog.open) return;
-    const frame = document.createElement('iframe');
-    const url = new URL('archive.html', location.href);
-    url.searchParams.set('v', '2');
-    url.searchParams.set('theme', 'arc');
-    url.hash = hash || (character ? '/h/' + encodeURIComponent(character) : '/');
-    frame.title = 'Оригинальный архив гардероба';
-    frame.src = url;
-    dialog.replaceChildren(frame);
-    setArchiveUrl(true);
-    dialog.showModal();
-    frame.focus();
-  };
-
-  dialog.addEventListener('close', () => {
-    dialog.replaceChildren();
-    setArchiveUrl(false);
-    if (TH.pal === 'arc') {
-      TH.pal = 'pud';
-      saveTh();
+  const route=()=>window.wardrobeHostRoute?.()||{view:V,charId,catId,query:F.q};
+  const frameRoute=()=>{try{return frame?.contentWindow?.wardrobeThemeRoute?.()||null}catch(_){return null}};
+  function currentPalette(){return themeState.native(TH.pal)?TH.pal:'pud'}
+  function choices(){
+    return themeState.choices(TH);
+  }
+  function applyInFrame(theme){
+    pendingTheme=theme;
+    try{if(frame?.contentWindow?.wardrobeApplyTheme){frame.contentWindow.wardrobeApplyTheme(theme);pendingTheme=null}}catch(e){toast('Не удалось переключить оформление: '+e.message)}
+  }
+  function openOriginal(theme,initialHash){
+    if(dialog.open){if(frame)frame.title='Гардероб · '+choices().find(t=>t.id===theme).name;applyInFrame(theme);return}
+    const from=route();
+    if(!$('det').hidden)flush();
+    window.wardrobeLeaveVinyl?.();
+    frame=document.createElement('iframe');
+    const url=new URL('archive.html',location.href);
+    url.searchParams.set('v','7');url.searchParams.set('theme',theme);
+    url.hash=initialHash||themeState.hashFor(from);
+    frame.title='Гардероб · '+choices().find(t=>t.id===theme).name;
+    frame.src=url;
+    frame.addEventListener('load',()=>{if(pendingTheme)applyInFrame(pendingTheme)});
+    dialog.replaceChildren(frame);dialog.showModal();
+  }
+  function nativeTheme(id,restore=true){
+    if(!themeState.native(id))return false;
+    const wasOpen=dialog.open;
+    if(wasOpen){
+      try{frame?.contentWindow?.wardrobeFlushTheme?.()}catch(e){toast('Не удалось сохранить текущий наряд: '+e.message);return false}
+      pendingRoute=restore?frameRoute():null;
     }
-    render();
+    themeState.select(TH,id);saveTh();setArchiveUrl(id);
+    if(wasOpen){closing=true;dialog.close()}
+    else render();
+    return true;
+  }
+  window.selectWardrobeTheme=(id,initialHash)=>{
+    if(!choices().some(t=>t.id===id))return false;
+    if(themeState.native(id))return nativeTheme(id);
+    themeState.select(TH,id);saveTh();setArchiveUrl(id);openOriginal(id,initialHash);return true;
+  };
+  window.openWardrobeArchive=(character,hash)=>window.selectWardrobeTheme('arc',hash||(character?'#/h/'+encodeURIComponent(character):undefined));
+  dialog.addEventListener('cancel',e=>{e.preventDefault();nativeTheme(currentPalette())});
+  dialog.addEventListener('close',()=>{
+    const restore=pendingRoute,action=hostAction;hostAction=null;pendingRoute=null;pendingTheme=null;frame=null;dialog.replaceChildren();
+    if(!closing){themeState.select(TH,currentPalette());saveTh();setArchiveUrl(TH.pal)}
+    closing=false;
+    if(action){action();return}
+    if(restore)window.wardrobeRestoreRoute?.(restore);else render();
   });
 
+  function suspendOriginal(action){
+    if(!dialog.open){action();return true}
+    try{frame?.contentWindow?.wardrobeFlushTheme?.()}catch(e){toast('Не удалось сохранить текущий наряд: '+e.message);return false}
+    const current=frameRoute();lastOriginalCharacter=current?.charId||lastOriginalCharacter;
+    // Keep the selected theme, but let the shared catalog render a common tool/page.
+    const url=new URL(location.href);url.searchParams.delete('view');url.searchParams.delete('theme');if(url.hash.startsWith('#/'))url.hash='';
+    url.searchParams.set('section','shared');history.replaceState(history.state,'',url);
+    hostAction=action;closing=true;dialog.close();return true;
+  }
+  window.wardrobeResumeOriginal=section=>{
+    if(dialog.open||!themeState.original(TH.view))return false;
+    const c=route().charId||lastOriginalCharacter;
+    const hash=section==='characters'?'#/':section==='fav'?(c?'#/fav/'+encodeURIComponent(c):'#/favall'):c?'#/h/'+encodeURIComponent(c):'#/all';
+    const url=new URL(location.href);url.searchParams.delete('section');history.replaceState(history.state,'',url);
+    window.selectWardrobeTheme(TH.view,hash);return true;
+  };
   window.wardrobeArchive = {
+    navigate(section,character){return suspendOriginal(()=>window.wardrobeHostNavigate?.(section,character))},
+    showcaseEnabled:()=>window.wardrobeShowcaseEnabled?.()!==false,
+    setShowcase:on=>window.wardrobeSetShowcase?.(on),
+    refreshNavigation(){try{frame?.contentWindow?.wardrobeRefreshNavigation?.()}catch(_){}},
+
+    themeChoices:choices,
+    syncRoute(hash){if(!dialog.open||!themeState.original(TH.view)||typeof hash!=='string'||!hash.startsWith('#/'))return;const url=new URL(location.href);if(url.hash!==hash){url.hash=hash;history.replaceState(history.state,'',url)}},
+    selectTheme:id=>window.selectWardrobeTheme(id),
+    currentTheme:()=>themeState.active(TH),
+    nativePalette:currentPalette,
     snapshot: () => ({state:structuredClone(S), dirty}),
     canEdit: () => can(),
+    localOnly:()=>wdBeta,
+    async saveHeroArt(id,art){
+      if(!dialog.open||!can()||wdSyncBusy)return false;
+      const next=structuredClone(S),character=next.chars.find(c=>c.id===id);
+      if(!character)return false;
+      if(art){if(typeof art.img!=='string'||!art.img||!['cover','contain'].includes(art.fit))return false;character.archiveArt=structuredClone(art)}
+      else delete character.archiveArt;
+      try{await persistWardrobe(WardrobeSync.normalize(next),true);S=next;mark(true);return true}catch(e){toast('Фон не сохранён: '+e.message);return false}
+    },
     saveCatalog(next) {
       if (!dialog.open) return Promise.resolve(false);
       const state = structuredClone(next);
       for (const outfit of state.items) {
-        if (outfit.nai) outfit.naiPrompt = outfit.nai;
-        else delete outfit.naiPrompt;
+        if (Object.prototype.hasOwnProperty.call(outfit,'nai')) outfit.naiPrompt = outfit.nai;
+        delete outfit.nai;
       }
       for (const collection of state.cats) {
         if (!collection.img?.startsWith('data:image/jpeg;')) continue;
@@ -60,9 +122,14 @@
         const title = collection ? charName(collection.char) + ' · ' + collection.name : 'Категория удалена';
         (state.trash ||= []).push({...outfit, deletedAt:Date.now(), deletedCatName:title});
       }
-      S = state;
-      mark(true);
-      return save();
+      try {
+        S = WardrobeSync.normalize(state);
+        mark(true);
+        return save();
+      } catch (e) {
+        toast('Архив не сохранён: '+e.message);
+        return Promise.resolve(false);
+      }
     },
     async push() {
       if (!dialog.open || !can()) return false;
@@ -72,16 +139,14 @@
       if (!dialog.open) return false;
       return pull(true);
     },
-    close: () => dialog.close(),
-    settings() {
-      dialog.close();
-      openGh();
-    }
+    close: () => nativeTheme(currentPalette()),
+    settings() {suspendOriginal(()=>openGh())}
+
   };
 
-  wardrobeReady.then(() => {
-    if (new URL(location.href).searchParams.get('view') === 'archive' || TH.pal === 'arc') {
-      window.openWardrobeArchive(null, location.hash.startsWith('#/') ? location.hash : '');
-    }
+  wardrobeReady.then(()=>{
+    const url=new URL(location.href),requested=url.searchParams.get('theme');
+    const selected=themeState.original(requested)?requested:themeState.original(TH.view)?TH.view:url.searchParams.get('view')==='archive'?'arc':null;
+    if(selected&&url.searchParams.get('section')!=='shared')window.selectWardrobeTheme(selected,location.hash.startsWith('#/')?location.hash:undefined);
   });
 })();

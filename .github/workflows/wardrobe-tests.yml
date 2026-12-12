@@ -1,0 +1,26 @@
+name: Wardrobe regression tests
+on:
+  pull_request:
+    paths:
+      - 'wardrobe-sync.js'
+      - 'wardrobe-import.js'
+      - 'wardrobe-theme-state.js'
+      - 'wardrobe-theme-menu.js'
+      - 'wardrobe-theme-menu.css'
+      - 'wardrobe-themes.js'
+      - 'phantom-vinyl.js'
+      - 'index.html'
+      - 'archive.html'
+      - 'wardrobe-archive.js'
+      - 'tests/**'
+      - '.github/workflows/wardrobe-tests.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --version
+      - run: node --test tests/*.test.cjs
