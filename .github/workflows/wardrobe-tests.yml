@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'wardrobe-sync.js'
+      - 'wardrobe-import.js'
       - 'index.html'
       - 'archive.html'
       - 'wardrobe-archive.js'
@@ -17,4 +18,4 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: node --version
-      - run: node --test tests/wardrobe-sync.test.cjs
+      - run: node --test tests/*.test.cjs
