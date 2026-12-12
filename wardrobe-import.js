@@ -5,15 +5,15 @@ const fields=['name','desc','naiPrompt'];
 const clean=s=>String(s??'').trim();
 const unstyle=s=>clean(s).replace(/^#{1,6}\s+/,'').replace(/^[-*+]\s+/,'').replace(/^(?:[>\s]+|[^\p{L}\p{N}*_:]+(?=\s))/u,'').replace(/\*\*|__|\x60/g,'').replace(/\\\s*$/,'').trim();
 function label(line){
- const text=unstyle(line);
+ const text=clean(line).replace(/\\\s*$/,'');
  const m=text.match(/^([^:：–—]+?)(?:\s*[:：–—]\s*(.*))?$/);
  if(!m)return null;
- const h=m[1].trim().replace(/\s*\((?:english|en|английский|на английском|ru|русский|на русском|optional|необязательно)\)\s*$/i,'').trim();
+ const h=unstyle(m[1]).replace(/\s*\((?:english|en|английский|на английском|ru|русский|на русском|optional|необязательно)\)\s*$/i,'').trim();
  let key='';
  if(/^(?:(?:artistic|art|creative|literary|visual|detailed|fashion|outfit|clothing|artistic outfit|artistic clothing|artistic fashion|artistic visual)\s+(?:description|prompt)|description(?:\s+of\s+(?:the\s+)?outfit)?|художественн(?:ое описание|ый промпт)|описание(?:\s+наряда)?|литературное описание)$/i.test(h))key='desc';
  else if(/^(?:(?:novel\s*ai|nai)(?:\s*[- ]?\s*prompt)?|prompt\s*(?:for\s*)?(?:novel\s*ai|nai)|промпт\s*(?:для\s*)?(?:novel\s*ai|nai|новелл[а-я]*))$/i.test(h))key='naiPrompt';
  else if(/^(?:outfit name|название наряда|название|title)$/i.test(h))key='name';
- return key?{key,value:clean(m[2])}:null;
+ return key?{key,value:clean(m[2]).replace(/^(?:\*\*|__)\s*/,'')}:null;
 }
 const separator=s=>/^\s*(?:-{3,}|_{3,}|\*{3,})\s*$/.test(s);
 const fence=s=>s.match(/^\s*(\x60{3,}|~{3,})(.*)$/);
