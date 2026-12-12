@@ -276,6 +276,7 @@ body[data-sty="mag"] .ch span{text-transform:uppercase;letter-spacing:1px;font-s
 <div id="st"></div>
 
 <script src="wardrobe-sync.js?v=1"></script>
+<script src="wardrobe-theme-state.js?v=1"></script>
 <script>
 const $=id=>document.getElementById(id);
 const ICON=n=>`<svg class="i"><use href="#i-${n}"/></svg>`;
@@ -392,26 +393,20 @@ function chips(){
 }
 
 /* темы */
-const PALS=[
-  ['pud','Серо-розовая · Classic',['#f6edef','#fff8fa','#a03c64','#382931'],'Пудровые страницы и мягкие рамки'],
-  ['got','Midnight Pearl',['#15191e','#232a32','#d9cdb5','#f4f0e9'],'Холодный графит и жемчужные края'],
-  ['cherry','Black Cherry',['#20151c','#302129','#efa8ba','#faedf0'],'Вишнёвый бархат и розовая фольга'],
-  ['oly','Олимп',['#432b20','#5c3c2c','#f5d69f','#fff8ec'],'Храм, витражное стекло и карусель'],
-  ['arc','Архив',['#201a14','#33281e','#eed09b','#f4e8d2'],'Натюрморты, книжная полка и доска улик']
-];
+const PALS=WardrobeThemes.themes;
 const JOURNAL_PALS=[['paper','Оригинальная журнальная бумага'],['theme','В цветах темы']];
 const STYS=[['cl','Классика'],['mag','Журнал']];
 const validPalette=id=>PALS.some(([key])=>key===id);
-let TH={pal:'pud',sty:'cl',journal:'theme',ch:{}};
+let TH={pal:'pud',view:'wardrobe',sty:'cl',journal:'theme',ch:{}};
 try{
   const saved=JSON.parse(localStorage.getItem('wth')||'null');
   if(saved)TH=Object.assign(TH,saved);
-  TH.ch=TH.ch||{};
+  TH=WardrobeThemes.migrate(TH);
   if(!TH.journalExplicit)TH.journal='theme';
 }catch(e){}
 function applyTh(override){
   const selected=override||(V!=='chars'&&charId&&TH.ch[charId])||TH.pal;
-  const p=validPalette(selected)?selected:'pud';
+  const p=WardrobeThemes.css(selected);
   document.documentElement.dataset.pal=p;
   document.body.dataset.pal=p;
   document.body.dataset.sty=TH.sty;
@@ -423,25 +418,24 @@ function saveTh(){try{localStorage.setItem('wth',JSON.stringify(TH))}catch(e){}}
 function openTh(focus){
   const b=(on,fn,t)=>`<button class="${on?'':'ghost'}" aria-pressed="${on}" onclick="${fn}">${t}</button>`;
   const palette=([id,name,colors,note],on,k)=>`<button class="wd-palette${on?' selected':''}" data-choice="${k}-${id}" aria-pressed="${on}" onclick="setTh('${k}','${id}')"><span class="wd-swatches" aria-hidden="true">${colors.map(c=>`<i style="background:${c}"></i>`).join('')}</span><span><strong>${name}</strong><small>${note}</small></span><span aria-hidden="true">${on?'✓':''}</span></button>`;
-  let h='<div class="ml"><div class="note">Тема гардероба</div>'+PALS.map(p=>palette(p,TH.pal===p[0],'pal')).join('');
+  let h='<div class="ml"><div class="note">Тема гардероба</div>'+PALS.map(p=>palette(p,WardrobeThemes.active(TH)===p[0],'pal')).join('');
   h+='<div class="note">Стиль интерфейса</div>'+STYS.map(p=>b(TH.sty===p[0],`setTh('sty','${p[0]}')`,p[1])).join('');
   h+='<div class="note">Страницы журналов</div>'+JOURNAL_PALS.map(p=>b(TH.journal===p[0],`setTh('journal','${p[0]}')`,p[1])).join('');
   if(V!=='chars'&&charId){
     const c=TH.ch[charId]||'';
-    h+=`<div class="note">Тема для «${esc(charName(charId))}»</div>`+b(!c,"setTh('ch','')",'Как на всём сайте')+PALS.map(p=>palette(p,c===p[0],'ch')).join('');
+    h+=`<div class="note">Цветовой акцент для «${esc(charName(charId))}»</div>`+b(!c,"setTh('ch','')",'Как на всём сайте')+PALS.filter(p=>WardrobeThemes.native(p[0])).map(p=>palette(p,c===p[0],'ch')).join('');
   }
   $('thBody').innerHTML=h+'</div>';
   if(!dTh.open)dTh.showModal();
   if(focus)$('thBody').querySelector(`[data-choice="${focus}"]`)?.focus({preventScroll:true});
 }
 function setTh(k,v){
-  if(v==='arc'&&(k==='pal'||k==='ch')){
-    if(k==='ch'){TH.ch[charId]=v;saveTh()}
-    dTh.close();
-    window.openWardrobeArchive(k==='ch'?charId:null);
+  if(k==='pal'){
+    if(dTh.open)dTh.close();
+    window.selectWardrobeTheme(v);
     return;
   }
-  if(k==='ch'){if(v)TH.ch[charId]=v;else delete TH.ch[charId]}
+  if(k==='ch'){if(!charId)return;if(v&&WardrobeThemes.native(v))TH.ch[charId]=v;else delete TH.ch[charId]}
   else if(k==='journal'){TH.journal=v;TH.journalExplicit=true}
   else TH[k]=v;
   saveTh();
@@ -1174,6 +1168,17 @@ html,dialog,#det .db{scrollbar-width:thin;scrollbar-color:#d6a0b7 transparent}
  const priorEnter=enterChar;enterChar=function(id){editorial=null;priorEnter(id)};
  function openEditorialItem(i){if(!i||!owner(i))return;charId=owner(i);clearF();V='chars';openItem(i.id)}
  function openIssue(c){if(!c)return;editorial=null;charId=c.char;clearF();modes[charId]='magazine';try{localStorage.setItem(key,JSON.stringify(modes))}catch(_){}go('cat',c.id)}
+ window.wardrobeHostRoute=()=>editorial==='favorites'?{view:'all',favAll:true}:editorial==='journals'?{view:'all'}:{view:V,charId,catId,query:F.q};
+ window.wardrobeRestoreRoute=(route)=>{
+   window.wardrobeLeaveVinyl?.();
+   const c=S.cats.find(x=>x.id===route.catId),ch=S.chars.find(x=>x.id===route.charId);
+   if(route.view==='cat'&&c){enterChar(c.char);go('cat',c.id)}
+   else if(route.view==='fav'&&ch){enterChar(ch.id);go('fav')}
+   else if(['shelf','find'].includes(route.view)&&ch){enterChar(ch.id);if(route.query){F.q=route.query;render()}}
+   else if(route.view==='all'){showEditorial(route.favAll?'favorites':'journals')}
+   else if(route.view==='looks'){go('looks')}
+   else go('chars');
+ };
  const heading=(title,sub)=>{const h=el('div','we-section-head'),text=el('div');text.append(el('span','we-kicker',sub),el('h2','',title));h.append(text);return h};
  function issueCard(c){const b=el('button','we-issue');b.type='button';b.onclick=()=>openIssue(c);b.append(cover(c));const caption=el('div','we-issue-meta');caption.append(el('strong','',issue(c).title||c.name),el('small','',charName(c.char)+' · '+outfits(c).length+' обр.'));b.append(caption);return b}
  const overviewNumber=new Intl.NumberFormat('ru');
@@ -1357,6 +1362,7 @@ html,dialog,#det .db{scrollbar-width:thin;scrollbar-color:#d6a0b7 transparent}
    if(typeof window.initPhantomVinyl==='function'){
      const vinyl=window.initPhantomVinyl({state:()=>S,catName,charName,toast,coverSource,openIssue,openItem:openEditorialItem,refresh:()=>render(),editorial:()=>editorial,showEditorial,normalLooks:()=>go('looks'),exhibits:archive.exhibits,decorate:archive.decorate,edit:archive.edit,outfitTitle:i=>archive.title('item:'+i.id)});
      const archiveRender=render;render=function(){archiveRender();$('main').classList.remove('pv-main');vinyl.afterRender()};
+     window.wardrobeLeaveVinyl=()=>vinyl.leave?.();
      vinyl.restore();
    }
    render();
@@ -1565,7 +1571,7 @@ body.we-active:has(.wd-overview) nav button.on {background:var(--ac2);color:var(
  .wd-overview-panel .wd-overview-breakdown {grid-template-columns:1fr}
 }
 </style>
-<script src="wardrobe-themes.js?v=5"></script>
-<script src="wardrobe-archive.js?v=3"></script>
+<script src="wardrobe-themes.js?v=6"></script>
+<script src="wardrobe-archive.js?v=4"></script>
 </body>
 </html>
