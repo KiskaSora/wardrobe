@@ -31,29 +31,29 @@
     window.wardrobeLeaveVinyl?.();
     frame=document.createElement('iframe');
     const url=new URL('archive.html',location.href);
-    url.searchParams.set('v','10');url.searchParams.set('theme',theme);
+    url.searchParams.set('v','11');url.searchParams.set('theme',theme);
     url.hash=initialHash||themeState.hashFor(from);
     frame.title='Гардероб · '+choices().find(t=>t.id===theme).name;
     frame.src=url;
     frame.addEventListener('load',()=>{if(pendingTheme)applyInFrame(pendingTheme)});
     dialog.replaceChildren(frame);dialog.showModal();
   }
-  function nativeTheme(id,restore=true){
+  function nativeTheme(id,restore=true,remember=true){
     if(!themeState.native(id))return false;
     const wasOpen=dialog.open;
     if(wasOpen){
       try{frame?.contentWindow?.wardrobeFlushTheme?.()}catch(e){toast('Не удалось сохранить текущий наряд: '+e.message);return false}
       pendingRoute=restore?frameRoute():null;
     }
-    themeState.select(TH,id);saveTh();setArchiveUrl(id);
+    themeState.select(TH,id);if(remember)TH.personalTheme=true;saveTh();setArchiveUrl(id);
     if(wasOpen){closing=true;dialog.close()}
     else render();
     return true;
   }
-  window.selectWardrobeTheme=(id,initialHash)=>{
+  window.selectWardrobeTheme=(id,initialHash,remember=true)=>{
     if(!choices().some(t=>t.id===id))return false;
-    if(themeState.native(id))return nativeTheme(id);
-    themeState.select(TH,id);saveTh();
+    if(themeState.native(id))return nativeTheme(id,true,remember);
+    themeState.select(TH,id);if(remember)TH.personalTheme=true;saveTh();
     if(!dialog.open&&!initialHash&&['home','looks','showcase'].includes(route().view)){
       const url=new URL(location.href);url.searchParams.delete('view');url.searchParams.delete('theme');if(url.hash.startsWith('#/'))url.hash='';
       url.searchParams.set('section','shared');history.replaceState(history.state,'',url);
@@ -85,7 +85,7 @@
     const c=route().charId||lastOriginalCharacter;
     const hash=section==='characters'?'#/':section==='fav'?(c?'#/fav/'+encodeURIComponent(c):'#/favall'):c?'#/h/'+encodeURIComponent(c):'#/all';
     const url=new URL(location.href);url.searchParams.delete('section');history.replaceState(history.state,'',url);
-    window.selectWardrobeTheme(TH.view,hash);return true;
+    window.selectWardrobeTheme(TH.view,hash,false);return true;
   };
   window.wardrobeArchive = {
     navigate(section,character){return suspendOriginal(()=>window.wardrobeHostNavigate?.(section,character))},
@@ -147,16 +147,17 @@
     },
     close: () => nativeTheme(currentPalette()),
     settings() {suspendOriginal(()=>openGh())},
-    homeSettings(){if(can())suspendOriginal(()=>{window.wardrobeHostNavigate?.('home');openHomeArt()})}
+    defaultThemeSettings(){if(can())suspendOriginal(()=>openAppearance())}
 
   };
 
   wardrobeReady.then(()=>{
     const url=new URL(location.href),requested=url.searchParams.get('theme');
-    const selected=themeState.original(requested)?requested:themeState.original(TH.view)?TH.view:url.searchParams.get('view')==='archive'?'arc':null;
-    // The published welcome cover is the entry point on the normal site URL.
-    // Explicit theme links and deep links still open their intended surface.
-    const direct=themeState.original(requested)||url.searchParams.get('view')==='archive'||(location.hash.startsWith('#/')&&location.hash!=='#/');
-    if(selected&&url.searchParams.get('section')!=='shared'&&(direct||!window.wardrobeHasPublicHome?.()))window.selectWardrobeTheme(selected,location.hash.startsWith('#/')?location.hash:'#/');
+    const explicit=themeState.valid(requested)?requested:url.searchParams.get('view')==='archive'?'arc':null;
+    const selected=window.wardrobeStartupTheme?.(explicit)||themeState.active(TH);
+    if(url.searchParams.get('section')==='shared'){
+      themeState.select(TH,selected);render();return;
+    }
+    window.selectWardrobeTheme(selected,themeState.original(selected)?(location.hash.startsWith('#/')?location.hash:'#/'):undefined,false);
   });
 })();
