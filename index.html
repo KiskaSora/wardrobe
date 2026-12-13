@@ -425,11 +425,11 @@ function applyTh(override){
 function saveTh(){try{localStorage.setItem('wth',JSON.stringify(TH))}catch(e){}}
 function openTh(trigger){WardrobeThemeMenu.toggle(trigger,WardrobeThemes.choices(TH),id=>window.selectWardrobeTheme(id))}
 window.wardrobeShowcaseEnabled=()=>TH.showcase!==false;
-window.wardrobeSetShowcase=(on)=>{TH.showcase=!!on;saveTh();if(!on&&window.wardrobeHostRoute?.().view==='showcase')window.wardrobeHostNavigate('home');else render();window.wardrobeArchive?.refreshNavigation?.();};
+window.wardrobeSetShowcase=(on)=>{TH.showcase=!!on;saveTh();render();window.wardrobeArchive?.refreshNavigation?.();};
 function openAppearance(focus){
   const b=(on,fn,t)=>`<button class="${on?'':'ghost'}" aria-pressed="${on}" onclick="${fn}">${t}</button>`;
   const palette=([id,name,colors,note],on,k)=>`<button class="wd-palette${on?' selected':''}" data-choice="${k}-${id}" aria-pressed="${on}" onclick="setTh('${k}','${id}')"><span class="wd-swatches" aria-hidden="true">${colors.map(c=>`<i style="background:${c}"></i>`).join('')}</span><span><strong>${name}</strong><small>${note}</small></span><span aria-hidden="true">${on?'✓':''}</span></button>`;
-  let h='<div class="ml"><div class="note">Разделы гардероба</div>'+b(TH.showcase!==false,"setShowcaseAppearance(true)",'Показывать витрину')+b(TH.showcase===false,"setShowcaseAppearance(false)",'Скрыть витрину');
+  let h='<div class="ml"><div class="note">Разделы гардероба</div>'+b(TH.showcase!==false,"setShowcaseAppearance(true)",'Показывать полки на главной')+b(TH.showcase===false,"setShowcaseAppearance(false)",'Скрыть полки на главной');
   h+='<div class="note">Стиль интерфейса</div>'+STYS.map(p=>b(TH.sty===p[0],`setTh('sty','${p[0]}')`,p[1])).join('');
   h+='<div class="note">Страницы журналов</div>'+JOURNAL_PALS.map(p=>b(TH.journal===p[0],`setTh('journal','${p[0]}')`,p[1])).join('');
   if(V!=='chars'&&charId){
@@ -1154,7 +1154,7 @@ html,dialog,#det .db{scrollbar-width:thin;scrollbar-color:#d6a0b7 transparent}
 @media(max-width:899px){#det.w27-reading{display:block;padding:10px 10px calc(66px + env(safe-area-inset-bottom,0px));overflow-y:auto}#det.w27-reading .dp{height:64dvh;min-height:230px;border-radius:6px 6px 0 0!important}#det.w27-reading .db{width:100%;max-width:none;height:auto;max-height:none;overflow:visible;margin:0;border-radius:0 0 6px 6px!important;padding:20px}#det.w27-reading .w273-footer{position:fixed;left:10px;right:10px;bottom:env(safe-area-inset-bottom,0px);border-radius:6px 6px 0 0;grid-template-columns:1fr auto;gap:5px;padding:8px}.w273-footer>.w273-caption{display:none}.w273-footer .w273-pages{gap:6px}.w273-footer button{padding:7px 8px}}
 
 </style>
-<script src="living-archive.js?v=3.8"></script>
+<script src="living-archive.js?v=4.0"></script>
 <!-- Phantom Vinyl standalone mode retired; vinyl artwork remains in Living Archive. -->
 <script>
 (()=>{'use strict';
@@ -1206,7 +1206,7 @@ html,dialog,#det .db{scrollbar-width:thin;scrollbar-color:#d6a0b7 transparent}
  const sortedCats=()=>S.cats.filter(c=>S.chars.some(ch=>ch.id===c.char)).slice().sort((a,b)=>Math.max(dateId(b),...outfits(b).map(dateId))-Math.max(dateId(a),...outfits(a).map(dateId)));
  const photo=(src,cls='',alt='')=>{const im=el('img',cls);im.src=src;im.alt=alt;im.loading='lazy';return im};
  const action=(label,fn,primary=false)=>{const b=button(label,fn,primary);b.classList.add('we-action');return b};
- function showEditorial(view){if(view==='favorites'){go('fav');return}if(view==='showcase'&&!window.wardrobeShowcaseEnabled())view='home';editorial=view;selOn=false;sel.clear();clearF();V='chars';render();scrollTo(0,0)}
+ function showEditorial(view){if(view==='favorites'){go('fav');return}if(view==='showcase')view='home';editorial=view;selOn=false;sel.clear();clearF();V='chars';render();scrollTo(0,0)}
  const priorGo=go;go=function(v,c){editorial=null;priorGo(v,c)};
  const priorEnter=enterChar;enterChar=function(id){editorial=null;priorEnter(id)};
  function openEditorialItem(i){if(!i||!owner(i))return;charId=owner(i);clearF();V='chars';openItem(i.id)}
@@ -1625,6 +1625,6 @@ body.we-active:has(.wd-overview) nav button.on {background:var(--ac2);color:var(
 </style>
 <script src="wardrobe-themes.js?v=6"></script>
 <link rel="stylesheet" href="wardrobe-shared-pages.css?v=2">
-<script src="wardrobe-archive.js?v=15"></script>
+<script src="wardrobe-archive.js?v=16"></script>
 </body>
 </html>
