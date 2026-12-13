@@ -1,0 +1,55 @@
+name: Publish Wardrobe update
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version, e.g. 2026.12.14-1'
+        required: true
+      notes:
+        description: 'Release notes (one change per line)'
+        required: true
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: wardrobe-release
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'KiskaSora/wardrobe' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: node --test tests/*.test.cjs
+      - run: npm install --no-save --ignore-scripts playwright
+      - run: npx playwright install --with-deps chromium
+      - run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/wardrobe-http.log 2>&1 &
+          node tests/browser-menu-smoke.cjs
+      - name: Publish the tested revision
+        env:
+          VERSION: ${{ inputs.version }}
+          NOTES: ${{ inputs.notes }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib, re, subprocess
+          version = os.environ['VERSION'].strip()
+          if not re.fullmatch(r'[0-9][0-9A-Za-z._-]{0,40}', version):
+              raise SystemExit('Invalid version')
+          files = ["index.html","archive.html","living-archive.js","wardrobe-archive.js","wardrobe-chat-export.js","wardrobe-cover-editor.js","wardrobe-import.js","wardrobe-maison.css","wardrobe-performance.js","wardrobe-shared-pages.css","wardrobe-sync.js","wardrobe-theme-menu.css","wardrobe-theme-menu.js","wardrobe-theme-state.js","wardrobe-themes.css","wardrobe-themes.js","wardrobe-ui.css","wardrobe-updates.js"]
+          def git(*args):
+              return subprocess.check_output(['git',*args],text=True).strip()
+          ref = git('rev-parse','HEAD')
+          manifest = {'version': version, 'ref': ref, 'notes': [s.strip() for s in os.environ['NOTES'].splitlines() if s.strip()], 'files': {p: git('rev-parse',ref+':'+p) for p in files}}
+          pathlib.Path('wardrobe-release.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+          PY
+          git config user.name "wardrobe-release[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- wardrobe-release.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Publish Wardrobe update"
+          git push origin HEAD:main
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || echo "::warning::Release published; Pages rebuild may need manual request."

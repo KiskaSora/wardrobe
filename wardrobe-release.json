@@ -1,0 +1,30 @@
+{
+  "version": "2026.12.13-1",
+  "ref": "8f4a2f3e09a0f57b51b03f3bebe3805eb33318f0",
+  "notes": [
+    "Главная Maison Privée и единая библиотека коллекций.",
+    "Экспорт нарядов в ChatGPT и умный импорт.",
+    "Облегчённые изображения и единый редактор обложек.",
+    "Центр обновлений для отдельных гардеробов."
+  ],
+  "files": {
+    "index.html": "44198e301e436a0f39f2c9ce2df660baa69a12f0",
+    "archive.html": "e6841feae9679bbd2e7a8558fac4e80ba1c5dd3d",
+    "living-archive.js": "14d01e5a866598d74430980ee707ae84928fe609",
+    "wardrobe-archive.js": "df0657ed8662d577c7ab374d22ac7efa4fbafd3e",
+    "wardrobe-chat-export.js": "182e35d50b00c09f427688e1a46434cf650c0c44",
+    "wardrobe-cover-editor.js": "b1c785da0a22d9c486cdae282fa75c5822e7ab45",
+    "wardrobe-import.js": "2dfeed7022e2e5257f6b2fb1a3402ca3bd931484",
+    "wardrobe-maison.css": "c04a73cb4336d88ace713289dcf000574950feef",
+    "wardrobe-performance.js": "b615d28d0a983753e4c96d70d96504b69a261664",
+    "wardrobe-shared-pages.css": "d72c03f115ceb06a407b2df061b2282a82073982",
+    "wardrobe-sync.js": "e409236dd7395efe6c95c09ec154f7a9148738b8",
+    "wardrobe-theme-menu.css": "ed242c2d62aecbfa8a29f0dfad99726f1b9b311d",
+    "wardrobe-theme-menu.js": "c73a1ca25f48aa3375dd63b36657f068759bd300",
+    "wardrobe-theme-state.js": "85ec22ae5065d1b52c9c522c43dd85c2532b3931",
+    "wardrobe-themes.css": "dcdae24349d33fd83426f6e897a74c8c3e62abaf",
+    "wardrobe-themes.js": "45338c3bcd958ae301c571b6399538cdc0ce6c77",
+    "wardrobe-ui.css": "03d5dcf90f84139bb6f332e858e5d7fe66d71ec3",
+    "wardrobe-updates.js": "a90a8b6058fde01c2f50f726750c8e1a192b6970"
+  }
+}

@@ -50,7 +50,7 @@ jobs:
               if p.is_symlink():
                   raise SystemExit('Refusing symlink: ' + name)
               content = get(upstream + ref + '/' + name)
-              if hashlib.sha256(content).hexdigest() != digest:
+              if hashlib.sha1(b'blob ' + str(len(content)).encode() + b'\x00' + content).hexdigest() != digest:
                   raise SystemExit('Checksum mismatch: ' + name)
               payloads[name] = content
           # Never copy upstream catalog, user media, thumbnail map, credentials or workflows.
