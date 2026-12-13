@@ -1407,7 +1407,6 @@ function fld(desc,name){const m=String(desc||'').match(new RegExp(name.replace(/
 const heroImg=c=>c?.heroImage||c?.img||'';
 const archiveImage=c=>c?.archiveArt?.img||heroImg(c);
 const archiveFocus=v=>Number.isFinite(Number(v))?Math.max(0,Math.min(100,Number(v))):50;
-const archiveArtStyle=c=>`background-image:url('${archiveImage(c)}');background-position:${archiveFocus(c.archiveArt?.x??50)}% ${archiveFocus(c.archiveArt?.y??20)}%;background-size:${c.archiveArt?.fit==='contain'?'contain':'cover'}`;
 const HERO={};
 const H_=id=>HERO[id]||{s:'',mood:'',ic:'<circle cx="12" cy="12" r="6"/>'};
 const SPRIG='<svg viewBox="0 0 24 24"><path d="M3 18c6-1 12-6 18-14"/><path d="M8 15c-1-2 0-4 2-5M12 12c-1-2 0-4 2-5M16 8c-1-2 0-3 1-4M9 15c2 0 4 1 5 3M13 11c2 0 4 1 5 2"/></svg>';
@@ -1419,8 +1418,9 @@ const CAM={};
 
 function mark(v){dirty=v;try{localStorage.setItem('wdd',v?'1':'0')}catch(e){}qsa('.pushb').forEach(b=>b.classList.toggle('dot',v))}
 function clearF(){F={q:'',c:new Set()};const q=$('q');if(q)q.value=''}
-function setQ(v){F.q=v.trim().toLowerCase();drawGrid()}
-function clrQ(){F.q='';const q=$('q');if(q)q.value='';drawGrid()}
+let archiveSearchTimer=0;
+function setQ(v){F.q=v.trim().toLowerCase();clearTimeout(archiveSearchTimer);const key=V+'|'+charId+'|'+catId;archiveSearchTimer=setTimeout(()=>{if(key===V+'|'+charId+'|'+catId)drawGrid()},100)}
+function clrQ(){clearTimeout(archiveSearchTimer);F.q='';const q=$('q');if(q)q.value='';drawGrid()}
 function toggleCol(k){F.c.has(k)?F.c.delete(k):F.c.add(k);qsa('.tag').forEach(b=>b.classList.toggle('on',F.c.has(b.dataset.c)));drawGrid()}
 function resetF(){clearF();render()}
 function setAtmo(ch){const c=S.chars.find(x=>x.id===ch);const u=THM==='arc'?(V==='home'?'':archiveImage(c)):heroImg(c);const bg=u?`url(${JSON.stringify(u)})`:'none';if($('atmo').style.backgroundImage!==bg)$('atmo').style.backgroundImage=bg}
