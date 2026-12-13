@@ -31,7 +31,7 @@
     window.wardrobeLeaveVinyl?.();
     frame=document.createElement('iframe');
     const url=new URL('archive.html',location.href);
-    url.searchParams.set('v','13');url.searchParams.set('theme',theme);
+    url.searchParams.set('v','14');url.searchParams.set('theme',theme);
     url.hash=initialHash||themeState.hashFor(from);
     frame.title='Гардероб · '+choices().find(t=>t.id===theme).name;
     frame.src=url;
@@ -89,6 +89,16 @@
   };
   window.wardrobeArchive = {
     navigate(section,character){return suspendOriginal(()=>window.wardrobeHostNavigate?.(section,character))},
+    menuEntries(){return (window.wardrobeMenuEntries?.()||[]).map(({id,name,icon})=>({id,name,icon}))},
+    openTool(id){
+      const action=window.wardrobeMenuEntries?.().find(a=>a.id===id);
+      if(!action)return false;
+      const current=frameRoute();
+      return suspendOriginal(()=>{
+        if(current)window.wardrobeRestoreRoute?.(current);
+        action.run();
+      });
+    },
     showcaseEnabled:()=>window.wardrobeShowcaseEnabled?.()!==false,
     setShowcase:on=>window.wardrobeSetShowcase?.(on),
     refreshNavigation(){try{frame?.contentWindow?.wardrobeRefreshNavigation?.()}catch(_){}},
@@ -146,8 +156,8 @@
       return pull(true);
     },
     close: () => nativeTheme(currentPalette()),
-    settings() {suspendOriginal(()=>openGh())},
-    defaultThemeSettings(){if(can())suspendOriginal(()=>openAppearance())}
+    settings() {return this.openTool('github')},
+    defaultThemeSettings(){return this.openTool('appearance')}
 
   };
 
