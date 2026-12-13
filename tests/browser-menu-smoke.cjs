@@ -41,14 +41,22 @@ async function run(browser,viewport){
   assert.ok(await scope.locator('button[aria-label="Меню гардероба"]').isVisible());
  }
  async function checkMissing(){
-  await tab('home');
-  await page.locator('.mh-stat').filter({hasText:'Без описания'}).click();
+  for(const entry of ['stat','continue']){
+   await tab('home');
+   const expected=await page.evaluate(()=>S.items.filter(i=>!String(i.desc||'').trim()).slice(0,60).map(i=>i.id));
+   assert.ok(expected.length,'fixture must contain incomplete outfits');
+   if(entry==='stat')await page.locator('.mh-stat').filter({hasText:'Без описания'}).click();
+   else await page.getByRole('button',{name:'Продолжить работу ↗',exact:true}).click();
+   const next=await surface();
+   const filter=next.scope.locator('.wd-completion-tools button').filter({hasText:'Без описания'});
+   await filter.waitFor({state:'visible'});
+   assert.equal(await filter.getAttribute('aria-pressed'),'true');
+   const cards=next.scope.locator(next.frame?'#g [data-outfit-id]':'#main .gr [data-outfit-id]');
+   await cards.first().waitFor({state:'visible'});
+   assert.deepEqual(await cards.evaluateAll(nodes=>nodes.map(n=>n.dataset.outfitId)),expected,'first render must contain only missing descriptions, no toggle required');
+   if(next.frame)assert.match(await page.locator('#originalArchive iframe').getAttribute('src'),/all\/missing/);
+  }
   const next=await surface();
-  const filter=next.scope.locator('.wd-completion-tools button').filter({hasText:'Без описания'});
-  await filter.waitFor({state:'visible'});
-  assert.equal(await filter.getAttribute('aria-pressed'),'true');
-  if(next.frame){assert.match(await page.locator('#originalArchive iframe').getAttribute('src'),/all\/missing/);await next.scope.locator('#g').waitFor({state:'visible'})}
-  else await page.locator('#main .gr').waitFor({state:'visible'});
   await next.scope.locator('.wd-completion-tools button').filter({hasText:/^Все$/}).click();
   assert.equal(await next.scope.locator('.wd-completion-tools button').filter({hasText:/^Все$/}).getAttribute('aria-pressed'),'true');
  }

@@ -1001,6 +1001,7 @@ const COL=[
 const colSrc=d=>{d=d||'';const m=d.match(/main colou?r:\s*([^.]*)/i);return m?m[1]:d.slice(0,160)};
 const colorsOf=i=>{const t=colSrc(i.desc);return COL.filter(c=>c[3].test(t)).map(c=>c[0])};
 const filterOn=()=>!!(F.q||F.c.size||F.completion);
+function wdCompleteMatch(i){return F.completion==='missing'?!String(i.desc||'').trim():F.completion==='nai'?!String(i.naiPrompt||i.nai||'').trim():true}
 function match(i){
   if(!wdCompleteMatch(i))return false;
   if(F.q){
@@ -1745,7 +1746,7 @@ function oChar(){
 
 /* ---------- 3. lists: a shelf, favourites, search, everything ---------- */
 function card(i){const on=selOn&&sel.has(i.id);
-  return `<div class="it paper${on?' sel':''}" onclick="${selOn?`pick('${i.id}',this)`:`openItem('${i.id}')`}"><div class="ph photo"><img src="${esc(i.img||'')}" alt="" loading="lazy" decoding="async"></div>${isNew(i)&&!selOn?'<div class="nw">NEW</div>':''}${i.fav&&!selOn?'<div class="fv">♥</div>':''}${selOn?`<div class="ck">${on?ICON('check'):''}</div>`:''}<div class="cap">${esc(fld(i.desc,'Main color')||ttl(i)||catName(i.cat))}</div></div>`}
+  return `<div class="it paper${on?' sel':''}" data-outfit-id="${esc(i.id)}" onclick="${selOn?`pick('${i.id}',this)`:`openItem('${i.id}')`}"><div class="ph photo"><img src="${esc(i.img||'')}" alt="" loading="lazy" decoding="async"></div>${isNew(i)&&!selOn?'<div class="nw">NEW</div>':''}${i.fav&&!selOn?'<div class="fv">♥</div>':''}${selOn?`<div class="ck">${on?ICON('check'):''}</div>`:''}<div class="cap">${esc(fld(i.desc,'Main color')||ttl(i)||catName(i.cat))}</div></div>`}
 function drawGrid(){const g=$('g');if(!g)return;if(V==='fav'||(V==='all'&&favAll))LIST=S.items.filter(i=>i.fav);const f=LIST.filter(match),visible=V==='all'&&!favAll?f.slice(0,archiveAllLimit):f;
   const add=V==='cat'&&!filterOn()&&!selOn?`<button class="addt ed" onclick="openAdd('${catId}')" aria-label="Добавить образ">+</button>`:'';
   g.innerHTML=add+visible.map(card).join('')+(visible.length<f.length?`<button class="pbtn" style="grid-column:1/-1;justify-self:center" onclick="moreArchiveOutfits()">Ещё наряды · ${visible.length} из ${f.length}</button>`:'')+(f.length||add?'':`<div class="empty">${filterOn()?'Ничего не нашлось (；´∀｀)':V==='fav'||favAll?'Здесь будут образы, отмеченные сердечком.':'Пока пусто.'}</div>`);
@@ -2082,7 +2083,6 @@ function wdScopeItems(){return (V==='shelf'?itemsOf(charId):LIST).filter(match)}
 function wdSelectAll(){if(!can())return;selOn=true;sel.clear();for(const i of wdScopeItems())sel.add(i.id);render()}
 function wdSmartSelected(){if(!sel.size)return toast('Выбери наряды');window.smartImportExisting(S.items.filter(i=>sel.has(i.id)))}
 function wdQuickImport(){const list=wdScopeItems();if(!list.length)return toast('Нет нарядов для импорта');window.smartImportExisting(list)}
-function wdCompleteMatch(i){return F.completion==='missing'?!String(i.desc||'').trim():F.completion==='nai'?!String(i.naiPrompt||i.nai||'').trim():true}
 function wdCompletionButtons(){const row=document.createElement('div');row.className='wd-completion-tools';for(const [id,label] of [['all','Все'],['missing','Без описания'],['nai','Без NovelAI']]){const b=document.createElement('button');b.type='button';b.textContent=label;b.classList.toggle('on',(F.completion||'all')===id);b.setAttribute('aria-pressed',String((F.completion||'all')===id));b.onclick=()=>wdSetCompletion(id);row.append(b)}return row}
 function wdSetCompletion(id){if(V==='shelf'){V='find';F.q='';F.c.clear()}F.completion=id==='all'?'':id;archiveAllLimit=60;sel.clear();selOn=false;render();syncHash()}
 function wdSelectionUI(){for(const b of $('sb').querySelectorAll('[data-needs-selection]'))b.disabled=!sel.size;if(!['all','fav','cat','find','shelf'].includes(V))return;const root=$('view');if(!root.querySelector('.wd-completion-tools')){const anchor=root.querySelector('#g')||root.querySelector('main .find');if(anchor){if(anchor.id==='g')anchor.before(wdCompletionButtons());else anchor.after(wdCompletionButtons())}}if(!can())return;if(root.querySelector('.wd-quick-actions'))return;const row=document.createElement('div');row.className='wd-quick-actions ed';for(const [label,fn] of [['+ Добавить',()=>openAdd(V==='cat'?catId:undefined)],['Умный импорт',wdQuickImport],['Выбрать',()=>{if(V==='shelf'){V='find';render();syncHash();}if(!selOn)toggleSel()}],['Выбрать всё',()=>{if(V==='shelf'){V='find';render();syncHash();}wdSelectAll()}]]){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;row.append(b)}const grid=$('g');if(grid)grid.before(row);else {const form=root.querySelector('main .find');if(form)form.after(row);else root.querySelector('main')?.prepend(row)}}
