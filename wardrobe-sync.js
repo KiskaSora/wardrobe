@@ -142,6 +142,7 @@ function transport(g,request=fetch){
       if(!cache.has(src)){onProgress(label);cache.set(src,asset(src))}
       return cache.get(src);
     }
+    if(d.siteAppearance?.homeArt?.img)d.siteAppearance.homeArt.img=await convert(d.siteAppearance.homeArt.img,'Главный фон сайта');
     for(const c of d.chars){if(c.img)c.img=await convert(c.img,'Портрет '+c.name);if(c.archiveArt?.img)c.archiveArt.img=await convert(c.archiveArt.img,'Фон Архива · '+c.name);}
     for(const c of d.cats){
       if(c.img)c.img=await convert(c.img,'Обложка '+c.name);
