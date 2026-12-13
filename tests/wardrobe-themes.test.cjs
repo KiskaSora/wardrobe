@@ -33,7 +33,8 @@ test('removed palettes cannot be selected and old saved choices migrate safely',
 });
 test('shelf, category and favorites route transfer',()=>{
  assert.equal(themes.hashFor({view:'cat',catId:'c123'}),'#/s/c123');
- assert.equal(themes.hashFor({view:'fav',charId:'h1'}),'#/fav/h1');
+ assert.equal(themes.hashFor({view:'fav',charId:'h1'}),'#/favall');
+ assert.equal(themes.hashFor({view:'fav'}),'#/favall');
  assert.equal(themes.hashFor({view:'all',favAll:true}),'#/favall');
 });
 function mockSurface(){
@@ -91,4 +92,21 @@ test('all six archive navigation destinations exist and standalone Persona 5 is 
  assert.doesNotMatch(index,/<script[^>]+src="phantom-vinyl\.js/);
  assert.match(living,/\['vinyl','Виниловые альбомы'\]/);
  assert.match(index,/\$\('nShelf'\)\.hidden=\$\('nFav'\)\.hidden=false/);
+});
+
+test('favorites resume the global route regardless of selected character',()=>{
+ const m=mockSurface();m.window.selectWardrobeTheme('arc');
+ m.window.wardrobeArchive.navigate('looks','h1');
+ assert.ok(m.window.wardrobeResumeOriginal('fav'));
+ assert.equal(m.dialog.children[0].src.hash,'#/favall');
+});
+test('all catalog views use global favorites rather than per-character lists',()=>{
+ const archive=fs.readFileSync(path.join(__dirname,'../archive.html'),'utf8');
+ const index=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
+ assert.ok(index.includes("const all=S.items.filter(i=>i.fav),f=all.filter(match)"));
+ assert.ok(index.includes("if(V==='fav')l=S.items.filter(x=>x.fav)"));
+ assert.ok(index.includes("const scopeItems=()=>V==='fav'?S.items.filter(i=>i.fav)"));
+ assert.ok(archive.includes("if(section==='fav'){openFavAll();return}"));
+ assert.ok(archive.includes("if(V==='fav'||(V==='all'&&favAll))LIST=S.items.filter(i=>i.fav)"));
+ assert.ok(archive.includes("V='all';favAll=true;charId=p[1]"));
 });
