@@ -853,6 +853,23 @@
     "coverFit": "crop",
     "coverImage": "images/asset-187d7ffb9282b80e518caa3c8b7f397263bc69f8bff1137f97513b3a1f27d00c.png"
    }
+  },
+  {
+   "id": "c1797162672710",
+   "name": "GENTLEMEN OF THE TON",
+   "char": "ch1796634962828",
+   "magazine": {
+    "titleSize": 82,
+    "titleY": 22,
+    "titleInk": "#ffffff",
+    "titleAlign": "center",
+    "coverShade": 35,
+    "showTop": true,
+    "showBottom": true,
+    "coverType": "upload",
+    "coverFit": "crop",
+    "coverImage": "images/asset-a5dd46a4261c8ad44ac4bda17703c66bed06967b9e0307db687a8ed8077cdd2b.png"
+   }
   }
  ],
  "items": [
@@ -5700,6 +5717,188 @@
    "cat": "c1797161428218",
    "desc": "",
    "img": "images/asset-73124cc4fd901f9d3dffaf3cba28457d7ad006321ba7b19c7a707ac1aa4eef16.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1797162603374",
+   "cat": "c1797161428218",
+   "desc": "",
+   "img": "images/asset-17de0a32cf1880382a88cf18f14689715793adafbe0fe68a9a2805323f7dc490.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1797162603375",
+   "cat": "c1797161428218",
+   "desc": "",
+   "img": "images/asset-2b1977c5efa904133665d7b67155086f41bf07651666717f67c8794bcd2fe3e1.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1797162603376",
+   "cat": "c1797161428218",
+   "desc": "",
+   "img": "images/asset-b9a4d50719ef305c4882942bf05e07445b51eaaba7a9225b72fcdbe9144e9607.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1797162603377",
+   "cat": "c1797161428218",
+   "desc": "",
+   "img": "images/asset-2350fef22366dc5e9460db8f3ee135fbf8b9669fc35aad733e821e785d637539.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1797162603378",
+   "cat": "c1797161428218",
+   "desc": "",
+   "img": "images/asset-ebc1cae317450a58309a033fc552d3c486d61e3cc2a09961fbd5ab0cffc01be4.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1797162603379",
+   "cat": "c1797161428218",
+   "desc": "",
+   "img": "images/asset-c66aee9cb7da95294c67a8ae2b0425daf75a14016ca4e93c5d9a95082d88ab83.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1797162603380",
+   "cat": "c1797161428218",
+   "desc": "",
+   "img": "images/asset-8e5cc0e26c049fd84b244ea23d22a6b9b95dc60367ac22ef5f0562849d09298f.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1797162603381",
+   "cat": "c1797161428218",
+   "desc": "",
+   "img": "images/asset-bdb277b84817d217be9a0ffbe9678b83bc0e611bbb7c0b7d6b84387dc34246ca.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1797162603382",
+   "cat": "c1797161428218",
+   "desc": "",
+   "img": "images/asset-59653b37474b7ac783b2250bb8e8f67511ba6eba42c228a9752b9e6ae0ba4c02.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1797162603383",
+   "cat": "c1797161428218",
+   "desc": "",
+   "img": "images/asset-30532e6819102f53b74101efe6232aa61a4aae67ff37985fa7e5590042195362.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1797162603384",
+   "cat": "c1797161428218",
+   "desc": "",
+   "img": "images/asset-c9689a109ac2d8a4a4464e335839ef4878bb7d3483d9a732c190d48da5663fcf.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1797162603385",
+   "cat": "c1797161428218",
+   "desc": "",
+   "img": "images/asset-3a268f80a405e62551e2a8982b304a9a6bc81f64e676714e1798102941a904e0.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1797162603386",
+   "cat": "c1797161428218",
+   "desc": "",
+   "img": "images/asset-60e10a8ca826e4f8dbb27d907a496edbf4b9a3423fe956eaabdc39865b6e1fe8.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1797162603387",
+   "cat": "c1797161428218",
+   "desc": "",
+   "img": "images/asset-4097b4380ea010621be89ffd811eae5b0dcaa47c1784bc64d442a6ea5ce9feb1.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1797162603388",
+   "cat": "c1797161428218",
+   "desc": "",
+   "img": "images/asset-774b4fcec6ddd0768c9236fdcfab92e49553fb4e16d9f3a36a0e63a126d3a7d8.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1797162603389",
+   "cat": "c1797161428218",
+   "desc": "",
+   "img": "images/asset-2f22f5f6dd1b6d360851659e5b91aec6ffa146a4da20a85b8a8bcf3d15de4511.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1797162756931",
+   "cat": "c1797162672710",
+   "desc": "",
+   "img": "images/asset-3916255fc9fb76bdb62befadd98260af7014f8bd387e0e9012c82cded9652f0a.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1797162756932",
+   "cat": "c1797162672710",
+   "desc": "",
+   "img": "images/asset-514b46bf1d244d68f3ff9e6338663d865f7c858553957d3d93afc36e005f0d5b.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1797163143912",
+   "cat": "c1797162672710",
+   "desc": "",
+   "img": "images/asset-d9d57884766b71c1a7ca61d9489dbf94cd9b7d44738ef3f655106f0cd108b901.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1797163143913",
+   "cat": "c1797162672710",
+   "desc": "",
+   "img": "images/asset-44d67e549577bbd46da09a89546d099bc3c0d2972727842c8e146fdded14f7d8.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1797163143914",
+   "cat": "c1797162672710",
+   "desc": "",
+   "img": "images/asset-db483af6ce391e1a19100e84dfa2984b99bc2b84328fbd75abd9aba289e9c525.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1797163143915",
+   "cat": "c1797162672710",
+   "desc": "",
+   "img": "images/asset-78bd0f7f41ea2e406674a48038e07f7724aa754b25810543e1a59959ca2b08e2.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1797163143916",
+   "cat": "c1797162672710",
+   "desc": "",
+   "img": "images/asset-1d791dd3c2129881e117b0f372a7863affa981994ee3d38ff746c084aa6ca7cb.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1797163143917",
+   "cat": "c1797162672710",
+   "desc": "",
+   "img": "images/asset-05061d1bae284ab514640e43ab05debebcc235403b739d579f845a8e0d6f2df3.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1797163143918",
+   "cat": "c1797162672710",
+   "desc": "",
+   "img": "images/asset-7cae6cf6bed8a7ffc20ae108bb00451412012e98c072cfdace93be298e7e14dc.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1797163143919",
+   "cat": "c1797162672710",
+   "desc": "",
+   "img": "images/asset-81135c79642793d5f8eb59846dfd2c5f413fd79c0e8780081ec6558f5b46e686.jpg",
    "fav": false
   }
  ],
