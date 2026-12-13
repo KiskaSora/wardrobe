@@ -836,6 +836,23 @@
     "showBottom": true,
     "coverImage": "images/mag-c1797092706198-1797093714785.png"
    }
+  },
+  {
+   "id": "c1797161428218",
+   "name": "Bridgerton",
+   "char": "ch1791815482305",
+   "magazine": {
+    "titleSize": 82,
+    "titleY": 22,
+    "titleInk": "#ffffff",
+    "titleAlign": "center",
+    "coverShade": 35,
+    "showTop": true,
+    "showBottom": true,
+    "coverType": "upload",
+    "coverFit": "crop",
+    "coverImage": "images/asset-187d7ffb9282b80e518caa3c8b7f397263bc69f8bff1137f97513b3a1f27d00c.png"
+   }
   }
  ],
  "items": [
@@ -5607,6 +5624,83 @@
    "fav": false,
    "name": "The Garden of Celestial Butterflies",
    "naiPrompt": "pastel peach-pink silk wrap blouse, modest crossover neckline, narrow pale ivory collar borders, gently overlapping front panels, high-waisted powder sky-blue satin skirt, broad vertical pleats, flowing ankle-length hem, 1.4::translucent pearl-ivory organza overskirt, broad open-front overskirt panels, delicate floor-length train, large multicolored butterfly embroidery across lower panels, pastel coral-pink butterfly wings, turquoise butterfly wings, powder-blue and peach-orange wing sections, fine champagne-gold embroidered wing veins, scalloped golden butterfly outlines, delicate ornamental antennae::, cropped pale butter-yellow silk jacket, open-front jacket, broad decorative lapels, coral-pink turquoise and muted gold floral lapel embroidery, exceptionally wide pale butter-yellow silk sleeves, deep flowing sleeve folds, broad wrist openings, champagne-gold botanical embroidered cuff borders, broad layered powder-blue and pearl-ivory satin waist sash, decorative front bow, elongated ivory waist ribbons, long hanging pearl-beaded strands, small golden butterfly waist ornament, pale golden-yellow pointed-toe slippers, delicate metallic floral shoe embroidery, closed traditional folding fan, slender antique-gold fan ribs, dark botanical fan detailing, pearl and floral drop earrings, ivory lily-like hair blossoms, miniature golden butterfly hair ornaments, pale turquoise accents, narrow powder-blue hanging hair ribbons, romantic half-up hairstyle, two loosely gathered decorative side loops, soft center part, loose cascading waves, curled face-framing strands, champagne and pastel peach shimmer eyeshadow, delicate eyeliner, luminous peach-pink blush, natural rose lipstick"
+  },
+  {
+   "id": "i1797162065740",
+   "cat": "c1797161428218",
+   "desc": "",
+   "img": "images/asset-111c4892a183868703a4f7d47b6b04cd93672c1b3904f6af2e5ba2445c0ea8c9.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1797162065741",
+   "cat": "c1797161428218",
+   "desc": "",
+   "img": "images/asset-0d537827aa36f7fb08a37b533722152a85b79d16245b027d226c65cb0cb82969.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1797162065742",
+   "cat": "c1797161428218",
+   "desc": "",
+   "img": "images/asset-ed59d4c3aa9484f667ac35831aa291ebe79c79f0c62412ce791e18b18143e228.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1797162065743",
+   "cat": "c1797161428218",
+   "desc": "",
+   "img": "images/asset-aa8413fbe133d77f60d2dcae58b309cf4fee65dd0622354a30096b51c3cc72bc.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1797162065744",
+   "cat": "c1797161428218",
+   "desc": "",
+   "img": "images/asset-1a21e07149db73bff9203dfa11f694ba35f8981125a289e76c8647d9b88798cf.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1797162065745",
+   "cat": "c1797161428218",
+   "desc": "",
+   "img": "images/asset-07f365dfcf47cda849e8bbbfc228982e5e4b56cdcc096d97f57c04c1e652fbd7.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1797162065746",
+   "cat": "c1797161428218",
+   "desc": "",
+   "img": "images/asset-a489d74133b011ff15c6b05c6d22c2896d048ab1578c66d77d3ec0f122c4fc20.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1797162065747",
+   "cat": "c1797161428218",
+   "desc": "",
+   "img": "images/asset-fdf4216298e8462f2651e2ebe3b0eda1bc841415af5edb7b29777dfec160c3d8.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1797162065748",
+   "cat": "c1797161428218",
+   "desc": "",
+   "img": "images/asset-96a48aa5c835395d03d665df3998aed1f9c1ab1d1a451f2b04e78ff4457f983b.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1797162065749",
+   "cat": "c1797161428218",
+   "desc": "",
+   "img": "images/asset-7fa5c4a0aa203fdeb06e0694dffdbfad13eb598ebafd52a816060fc9e1a3b5d9.jpg",
+   "fav": false
+  },
+  {
+   "id": "i1797162065750",
+   "cat": "c1797161428218",
+   "desc": "",
+   "img": "images/asset-73124cc4fd901f9d3dffaf3cba28457d7ad006321ba7b19c7a707ac1aa4eef16.jpg",
+   "fav": false
   }
  ],
  "looks": [
