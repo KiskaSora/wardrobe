@@ -55,14 +55,14 @@ function decorate(node,k,override,preview=false){
  node.classList.add('la-surface');node.dataset.laEffect=data.enabled||preview?cfg.effect:'none';node.dataset.laFrame=data.enabled||preview?cfg.frame:'none';node.dataset.laScript=String((data.enabled||preview)&&cfg.script);node.dataset.laTilt=String((data.enabled||preview)&&cfg.tilt);
  node.style.setProperty('--la-ink',cfg.ink);node.style.setProperty('--la-power',cfg.power/100);node.dataset.laPreview=String(preview);
  let layer=node.querySelector(':scope > .la-foil');if(!layer){layer=el('span','la-foil');layer.setAttribute('aria-hidden','true');node.append(layer)}
- const optical=['pearl','opal','holo','holo-shards','holo-stripe','aurora','gloss'].includes(node.dataset.laEffect);for(const cls of ['la-spectrum','la-grain','la-specular']){let part=node.querySelector(':scope > .'+cls);if(optical&&!part){part=el('span',cls);part.setAttribute('aria-hidden','true');node.append(part)}if(part)part.hidden=!optical}node.dataset.laOptical=String(optical);
+ const optical=(data.enabled||preview)&&['pearl','opal','holo','holo-shards','holo-stripe','aurora','gloss'].includes(node.dataset.laEffect);for(const cls of ['la-spectrum','la-grain','la-specular']){let part=node.querySelector(':scope > .'+cls);if(optical&&!part){part=el('span',cls);part.setAttribute('aria-hidden','true');node.append(part)}if(part)part.hidden=!optical}node.dataset.laOptical=String(optical);
  let border=node.querySelector(':scope > .la-frame');if(!border){border=el('span','la-frame');border.setAttribute('aria-hidden','true');for(let i=0;i<4;i++)border.append(el('i'));node.append(border)}
  let sig=node.querySelector(':scope > .la-signature');if(!sig){sig=el('span','la-signature');node.append(sig)}sig.textContent=cfg.name||title(k);sig.hidden=!(data.enabled||preview)||!cfg.script||!!node.querySelector('.w27-cover-type');
  if(!lightControllers.has(node)){
   node.dataset.laBound='1';
   let current=neutralLight(),target=neutralLight(),raf=0,lastTime=0;
   moveLight(node,current);
-  const allowed=()=>!reduce.matches&&(data.enabled||node.dataset.laPreview==='true')&&(node.dataset.laTilt==='true'||node.dataset.laEffect!=='none');
+  const allowed=()=>!reduce.matches&&(node.dataset.laPreview==='true'||matchMedia('(hover:hover) and (pointer:fine)').matches)&&(data.enabled||node.dataset.laPreview==='true')&&(node.dataset.laTilt==='true'||node.dataset.laEffect!=='none');
   function reset(){
    if(raf)cancelAnimationFrame(raf);raf=0;lastTime=0;current=neutralLight();target=neutralLight();moveLight(node,current)
   }
@@ -157,7 +157,7 @@ document.head.append(shelfCSS);
 function shelfArt(k,format){
  const x=source(k),art=el('div','wd-shelf-art');
  const src=x&&(k.startsWith('cover:')?api.coverSource(x)?.src:x.img);
- const image=()=>{if(!src)return el('span','wd-shelf-empty','✦');const im=el('img');im.src=src;im.alt='';im.loading='lazy';im.decoding='async';return im};
+ const image=()=>{if(!src)return el('span','wd-shelf-empty','✦');const im=el('img');im.alt='';return window.WardrobePerf?WardrobePerf.image(im,src,true):Object.assign(im,{loading:'lazy',decoding:'async',src})};
  if(format==='vinyl'){const disc=el('div','wd-shelf-disc'),sleeve=el('div','wd-shelf-sleeve');sleeve.append(image());art.append(disc,sleeve)}
  else if(format==='cassette'){const tape=el('div','wd-shelf-tape');tape.append(el('i'),el('i'));art.append(image(),tape)}
  else if(format==='folio'){const page=el('div','wd-shelf-folio-page');page.append(el('small','','MU / ARCHIVE'),el('span','',title(k)));art.append(image(),page)}
@@ -190,7 +190,7 @@ function renderHomeShelves(overview){
  const options=[{id:'all',name:'Все',keys,format:data.shelfLayout},{id:'recent',name:'Недавние',keys:recent,format:data.shelfLayout},{id:'pinned',name:'Закреплённые',get keys(){return keys.filter(k=>(api.homePins?.()||[]).includes(k.slice(6)))},format:data.shelfLayout},...custom.map(e=>({id:e.id,name:e.name,keys:e.entries,format:e.layout}))];
  if(!options.some(o=>o.id===homeShelfTab))homeShelfTab='all';
  function draw(){
-  tabs.replaceChildren();content.replaceChildren();
+  tabs.replaceChildren();window.WardrobePerf?.unwatch(content);content.replaceChildren();
   for(const opt of options){const b=btn(opt.name,()=>{homeShelfTab=opt.id;draw()});b.classList.add('wd-shelf-control');b.setAttribute('aria-pressed',String(opt.id===homeShelfTab));tabs.append(b)}
   const opt=options.find(o=>o.id===homeShelfTab),block=shelfRow(opt.name,opt.keys,opt.format,custom.some(e=>e.id===opt.id)?opt.id:undefined);
   const title=block.querySelector('.wd-shelf-titlebar h3');if(title)title.remove();
@@ -202,9 +202,9 @@ function renderHomeShelves(overview){
    if(missing&&api.openMissing){const b=btn(missing+' без описания ↗',()=>api.openMissing(c));b.className='wd-library-mini';caption.append(b)}
    if(api.toggleHomePin){const pinned=(api.homePins?.()||[]).includes(c.id),b=btn(pinned?'★':'☆',()=>{api.toggleHomePin(c.id);if(homeShelfTab==='pinned')draw();else {const on=(api.homePins?.()||[]).includes(c.id);b.textContent=on?'★':'☆';b.setAttribute('aria-pressed',String(on))}});b.className='wd-library-pin';b.setAttribute('aria-label','Закрепить '+c.name);b.setAttribute('aria-pressed',String(pinned));tile.append(b)}
   }
-  content.append(block);
+  content.append(block);window.WardrobePerf?.watch(block);
  }
- draw();overview.append(shelf);
+ overview.append(shelf);draw();
 }
 function drawShowcase(){
  const e=getEx();active=e.id;const b=drawDialog(showcase,'Настройки полок');

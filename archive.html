@@ -817,6 +817,8 @@ body .wd-global-nav,body.select .wd-global-nav,body.oly .wd-global-nav{z-index:4
 body.select .hs .hero-side{top:clamp(84px,12vh,112px)}
 @media(max-width:640px){body .bar .tools .tb{width:32px;height:32px}body .bar .home b{font-size:clamp(14px,4vw,20px)}body .bar .home{gap:4px}body .bar .home .x{display:none}body.select .hs .hero-side{top:70px}body.oly .bar{padding:6px 8px;gap:5px}}
 </style>
+<script src="wardrobe-thumbnails.js"></script>
+<script src="wardrobe-performance.js?v=1"></script>
 </head>
 <body class="select">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -959,7 +961,7 @@ function migrate(){
   }
   return false;
 }
-function retry(el){const n=+el.dataset.n||0;if(n>6)return;el.dataset.n=n+1;setTimeout(()=>{el.src=el.src.split('?')[0]+'?r='+Date.now()},10000)}
+function retry(el){const n=+el.dataset.n||0;if(n>=2||!el.isConnected||!el.getAttribute('src')||el.src.startsWith('data:'))return;el.dataset.n=n+1;setTimeout(()=>{if(!el.isConnected||el.naturalWidth)return;const u=new URL(el.src,location.href);u.searchParams.set('r',String(n+1));el.src=u.href},1500*(n+1))}
 const catName=id=>(S.cats.find(c=>c.id===id)||{}).name||'';
 const charName=id=>(S.chars.find(c=>c.id===id)||{}).name||'';
 const catsOf=ch=>S.cats.filter(c=>c.char===ch);
@@ -1746,8 +1748,8 @@ function oChar(){
 
 /* ---------- 3. lists: a shelf, favourites, search, everything ---------- */
 function card(i){const on=selOn&&sel.has(i.id);
-  return `<div class="it paper${on?' sel':''}" data-outfit-id="${esc(i.id)}" onclick="${selOn?`pick('${i.id}',this)`:`openItem('${i.id}')`}"><div class="ph photo"><img src="${esc(i.img||'')}" alt="" loading="lazy" decoding="async"></div>${isNew(i)&&!selOn?'<div class="nw">NEW</div>':''}${i.fav&&!selOn?'<div class="fv">♥</div>':''}${selOn?`<div class="ck">${on?ICON('check'):''}</div>`:''}<div class="cap">${esc(fld(i.desc,'Main color')||ttl(i)||catName(i.cat))}</div></div>`}
-function drawGrid(){const g=$('g');if(!g)return;if(V==='fav'||(V==='all'&&favAll))LIST=S.items.filter(i=>i.fav);const f=LIST.filter(match),visible=V==='all'&&!favAll?f.slice(0,archiveAllLimit):f;
+  return `<div class="it paper${on?' sel':''}" data-outfit-id="${esc(i.id)}" onclick="${selOn?`pick('${i.id}',this)`:`openItem('${i.id}')`}"><div class="ph photo"><img src="${esc(WardrobePerf.preview(i.img||''))}"${WardrobePerf.markup(i.img||'')} alt="" loading="lazy" decoding="async"></div>${isNew(i)&&!selOn?'<div class="nw">NEW</div>':''}${i.fav&&!selOn?'<div class="fv">♥</div>':''}${selOn?`<div class="ck">${on?ICON('check'):''}</div>`:''}<div class="cap">${esc(fld(i.desc,'Main color')||ttl(i)||catName(i.cat))}</div></div>`}
+function drawGrid(){const g=$('g');if(!g)return;if(V==='fav'||(V==='all'&&favAll))LIST=S.items.filter(i=>i.fav);const f=LIST.filter(match),visible=f.slice(0,archiveAllLimit);
   const add=V==='cat'&&!filterOn()&&!selOn?`<button class="addt ed" onclick="openAdd('${catId}')" aria-label="Добавить образ">+</button>`:'';
   g.innerHTML=add+visible.map(card).join('')+(visible.length<f.length?`<button class="pbtn" style="grid-column:1/-1;justify-self:center" onclick="moreArchiveOutfits()">Ещё наряды · ${visible.length} из ${f.length}</button>`:'')+(f.length||add?'':`<div class="empty">${filterOn()?'Ничего не нашлось (；´∀｀)':V==='fav'||favAll?'Здесь будут образы, отмеченные сердечком.':'Пока пусто.'}</div>`);
   const m=$('lMeta');if(m)m.textContent=(filterOn()?'найдено '+f.length+' из '+LIST.length:LIST.length+' '+pl(LIST.length,'образ','образа','образов')+' в архиве')}
@@ -2153,7 +2155,7 @@ body #wdSmartImport button{min-height:34px;padding:7px 12px;font:600 13px/1.3 sy
 body #wdSmartImport textarea,body #wdSmartImport input,body #wdSmartImport select{color:var(--tx);background:var(--card);border:1px solid var(--bd);font:14px/1.4 system-ui,sans-serif}
 </style>
 <script>document.body.classList.add("wd-original-surface");</script>
-<link rel="stylesheet" href="wardrobe-ui.css?v=2">
+<link rel="stylesheet" href="wardrobe-ui.css?v=3">
 <!-- Wardrobe 2.1: bulk upload -->
 <style>
 #wdBulk{width:min(94vw,880px);max-width:880px;max-height:90vh;max-height:90dvh;padding:0;overflow:auto;scrollbar-width:thin}

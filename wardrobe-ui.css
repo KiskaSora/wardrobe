@@ -42,3 +42,14 @@ body .wd-local-outfit{display:flex;width:100%;gap:8px}
 body .wd-local-outfit img{width:65px;height:95px;object-fit:contain}
 body .wd-local-outfit textarea{min-height:95px}
 @media(max-width:720px){body #det .mbox .info{overflow:visible!important;padding-right:0!important}}
+
+/* Scrolling grids do not need a separate blurred compositing layer per card. */
+body.oly .it,body.oly .sh .lb,body.oly .o-card,body.oly .shead{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+body.oly .it{box-shadow:0 3px 12px #0002!important}
+body :is(nav,.wd-global-nav),body.wd-original-surface .bar{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+#main .gr .t,#g .it{content-visibility:auto;contain-intrinsic-size:auto 300px}
+#main .sh{content-visibility:auto;contain-intrinsic-size:auto 310px}
+#main .t:not(:hover) .la-surface{transform:none!important;transition:none!important}
+#main .t:not(:hover) .la-grain,#main .t:not(:hover) .la-specular{visibility:hidden}
+.wd-shelf-more{flex:none;min-width:100px;align-self:stretch}
+@media(hover:none),(prefers-reduced-motion:reduce){#main .t .la-surface{transform:none!important;transition:none!important}#main .t .la-grain,#main .t .la-specular{visibility:hidden}.mh-feature{transition:none!important}}

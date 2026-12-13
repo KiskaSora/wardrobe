@@ -153,6 +153,8 @@ dialog{border:1px solid var(--bd);box-shadow:0 20px 60px rgba(0,0,0,.45)}
 </style>
 <link rel="stylesheet" href="wardrobe-themes.css?v=6">
 <link rel="stylesheet" href="wardrobe-theme-menu.css?v=2">
+<script src="wardrobe-thumbnails.js"></script>
+<script src="wardrobe-performance.js?v=1"></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -342,7 +344,7 @@ const ban=(cid,its)=>{const nw=its.filter(isNew);if(!nw.length||selOn)return '';
   const last=Math.max(...nw.map(i=>+String(i.id).slice(1))),n=nw.length,m=n%10,w=(n%100>10&&n%100<20)?'образов':m==1?'образ':(m>1&&m<5)?'образа':'образов';
   return `<div class="nb"><b>NEW</b><div><strong>Новое на полке · ${n} ${w}</strong>добавлено ${new Date(last).toLocaleDateString('ru',{day:'numeric',month:'long'})}</div><button onclick="hideBan('${cid}',${n})" aria-label="Скрыть">✕</button></div>`};
 function hideBan(cid,n){try{localStorage.setItem(nbKey(cid),String(n))}catch(e){}render()}
-const tile=i=>{const on=selOn&&sel.has(i.id);return `<div class="t${on?' sel':''}" data-outfit-id="${esc(i.id)}" onclick="${selOn?`pick('${i.id}',this)`:`openItem('${i.id}')`}"><div class="p"><img src="${esc(i.img||'')}" alt="" loading="lazy" decoding="async" onerror="retry(this)">${isNew(i)&&!selOn?'<div class="nw">NEW</div>':''}${i.fav&&!selOn?`<div class="hb">${ICON('heart')}</div>`:''}${selOn?`<div class="ck">${on?ICON('check'):''}</div>`:''}</div><span>${esc(i.desc||'Без описания')}</span></div>`};
+const tile=i=>{const on=selOn&&sel.has(i.id);return `<div class="t${on?' sel':''}" data-outfit-id="${esc(i.id)}" onclick="${selOn?`pick('${i.id}',this)`:`openItem('${i.id}')`}"><div class="p"><img src="${esc(WardrobePerf.preview(i.img||''))}"${WardrobePerf.markup(i.img||'')} alt="" loading="lazy" decoding="async" onerror="retry(this)">${isNew(i)&&!selOn?'<div class="nw">NEW</div>':''}${i.fav&&!selOn?`<div class="hb">${ICON('heart')}</div>`:''}${selOn?`<div class="ck">${on?ICON('check'):''}</div>`:''}</div><span>${esc(i.desc||'Без описания')}</span></div>`};
 const selBtn=()=>`<button class="ghost ed" onclick="toggleSel()">${ICON('check')} ${selOn?'Отменить выбор':'Выбрать'}</button>`;
 const addTile=c=>`<button class="addt ed" onclick="openAdd('${c}')" aria-label="Добавить вещь">${ICON('plus')}</button>`;
 const wdBeta=/\.workers\.dev$/i.test(location.hostname);
@@ -383,6 +385,7 @@ function match(i){
 }
 function clearF(){F={q:'',c:new Set()};$('q').value='';$('qc').hidden=true}
 let wdSearchTimer=0,wdAllLimit=60;
+function wdMoreButton(n,total){return '<button class="ghost" style="display:block;margin:20px auto" onclick="moreAllOutfits()">Ещё наряды · '+n+' из '+total+'</button>'}
 function moreAllOutfits(){wdAllLimit+=60;render()}
 function setQ(v){wdAllLimit=60;F.q=v.trim().toLowerCase();$('qc').hidden=!v;clearTimeout(wdSearchTimer);const route=V+'|'+charId+'|'+catId;wdSearchTimer=setTimeout(()=>{if(route===V+'|'+charId+'|'+catId)render()},100)}
 function clrQ(){clearTimeout(wdSearchTimer);F.q='';$('q').value='';$('qc').hidden=true;render()}
@@ -507,6 +510,7 @@ function render(){
   chips();
   const m=$('main'),on=filterOn(),journal=!!window.wardrobeMagazineActive?.()&&!selOn,none='<div class="empty">Ничего не нашлось.</div>';
   if(home){
+    if(window.wardrobeEditorialActive?.()){m.replaceChildren();return}
     $('title').textContent='Мои персонажи';
     m.innerHTML=`<div class="cgr"><button class="addc ed" onclick="openCh()" aria-label="Добавить персонажа">${ICON('plus')}</button>${S.chars.map(charTile).join('')}</div>${S.chars.length?'':'<div class="empty">Пока нет ни одного персонажа.</div>'}`;
   }else if(V==='looks'){
@@ -515,21 +519,21 @@ function render(){
     m.innerHTML=`<section class="wd-looks-head"><div><span class="wd-looks-kicker">PRIVATE CHARACTER INDEX</span><h2>Внешности</h2><p>${L.length} сохранённых описаний</p></div><button class="ed" onclick="openLook()">${ICON('plus')} Новая внешность</button></section>`+(L.length?`<section class="wd-looks-grid">${L.map(lookCard).join('')}</section>`:`<div class="empty" style="margin-top:18px">Здесь будут внешности персонажей: имя и описание, которые можно быстро скопировать.<button class="ed" onclick="openLook()">${ICON('plus')} Добавить внешность</button></div>`);
   }else if(V==='fav'||V==='all'){
     $('title').textContent=V==='fav'?'Любимое':'Все образы';
-    const all=V==='fav'?S.items.filter(i=>i.fav):S.items,f=all.filter(match),visible=V==='all'?f.slice(0,wdAllLimit):f;
+    const all=V==='fav'?S.items.filter(i=>i.fav):S.items,f=all.filter(match),visible=f.slice(0,wdAllLimit);
     m.innerHTML=`<div class="cb"><span class="note">Все персонажи · ${on?f.length+' из ':''}${all.length} образов</span>${selBtn()}</div><div class="gr">${f.length?visible.map(tile).join(''):(on||V==='all'?none:'<div class="empty">Здесь будут вещи, которые ты отметишь сердечком.</div>')}</div>${visible.length<f.length?`<button class="ghost" style="display:block;margin:20px auto" onclick="moreAllOutfits()">Ещё наряды · ${visible.length} из ${f.length}</button>`:''}`;
   }else if(V==='cat'){
     $('title').textContent=catName(catId);
-    const its=itemsOf(charId).filter(i=>i.cat===catId&&match(i));
-    m.innerHTML=`<div class="cb"><button class="ghost" onclick="go('shelf')">${ICON('back')} Назад</button><button class="ghost ed" onclick="renCat()">${ICON('edit')} Переименовать</button>${selBtn()}<button class="ghost ed" onclick="openMoveCat()">${ICON('move')} Другому персонажу</button><button class="ghost ic ed" onclick="delCat()" aria-label="Удалить категорию">${ICON('trash')}</button></div><div class="gr">${journal?'':(on?'':addTile(catId))+its.map(tile).join('')}</div>${on&&!its.length?none:''}`;
+    const its=itemsOf(charId).filter(i=>i.cat===catId&&match(i)),visible=its.slice(0,wdAllLimit);
+    m.innerHTML=`<div class="cb"><button class="ghost" onclick="go('shelf')">${ICON('back')} Назад</button><button class="ghost ed" onclick="renCat()">${ICON('edit')} Переименовать</button>${selBtn()}<button class="ghost ed" onclick="openMoveCat()">${ICON('move')} Другому персонажу</button><button class="ghost ic ed" onclick="delCat()" aria-label="Удалить категорию">${ICON('trash')}</button></div><div class="gr">${journal?'':(on?'':addTile(catId))+visible.map(tile).join('')}</div>${on&&!its.length?none:''}${visible.length<its.length?wdMoreButton(visible.length,its.length):''}`;
   }else if(on){
     $('title').textContent=charName(charId);
     const r=itemsOf(charId).filter(match);
-    m.innerHTML=`<div class="cb"><span class="note" style="margin:0">Найдено: ${r.length}</span>${selBtn()}</div><div class="gr">${r.length?r.map(tile).join(''):none}</div>`;
+    m.innerHTML=`<div class="cb"><span class="note" style="margin:0">Найдено: ${r.length}</span>${selBtn()}</div><div class="gr">${r.length?r.slice(0,wdAllLimit).map(tile).join(''):none}</div>${r.length>wdAllLimit?wdMoreButton(wdAllLimit,r.length):''}`;
   }else{
     $('title').textContent=charName(charId);
     const cs=catsOf(charId);
     const top=`<div class="cb"><button class="ghost" onclick="go('chars')">${ICON('back')} Персонажи</button><button class="ghost ed" onclick="openCh('${charId}')">${ICON('edit')} Изменить</button>${selBtn()}</div>`;
-    m.innerHTML=top+charDesc(S.chars.find(x=>x.id===charId))+(journal?'':cs.length?cs.map(c=>{const its=S.items.filter(i=>i.cat===c.id);return `<section class="sh"><div class="hd"><h2>${esc(c.name)}</h2><button class="lk" onclick="go('cat','${c.id}')">Все (${its.length})</button></div>${ban(c.id,its)}<div class="rw">${addTile(c.id)}${its.map(tile).join('')}</div></section>`}).join('')+`<button class="newshelf ed" onclick="addCat()">${ICON('plus')} Новая полка</button>`
+    m.innerHTML=top+charDesc(S.chars.find(x=>x.id===charId))+(journal?'':cs.length?cs.map(c=>{const its=S.items.filter(i=>i.cat===c.id);return `<section class="sh"><div class="hd"><h2>${esc(c.name)}</h2><button class="lk" onclick="go('cat','${c.id}')">Все (${its.length})</button></div>${ban(c.id,its)}<div class="rw">${addTile(c.id)}${its.slice(0,12).map(tile).join('')}${its.length>12?`<button class="ghost wd-shelf-more" onclick="go('cat','${c.id}')">Все ${its.length} →</button>`:''}</div></section>`}).join('')+`<button class="newshelf ed" onclick="addCat()">${ICON('plus')} Новая полка</button>`
      :`<div class="empty" style="margin-top:40px">Пока нет ни одной полки.<button class="ed" onclick="addCat()">${ICON('plus')} Создать полку</button></div>`);
   }
 }
@@ -1058,7 +1062,7 @@ function parseWardrobeImport(raw,mode='auto'){return WardrobeImport.parse(raw,mo
  function visibleSelection(){const list=[...document.querySelectorAll('#main .t[data-w22-id]')].map(e=>e.dataset.w22Id);return S.items.filter(i=>list.includes(i.id))}
  function selectAll(){if(!can())return;selOn=true;render();for(const i of visibleSelection())sel.add(i.id);render();toast(`Выбрано: ${sel.size}`)}
  // Existing tile is a const; annotate rendered nodes by their actual current item ID.
- function annotate(){for(const t of document.querySelectorAll('#main .t')){const m=(t.getAttribute('onclick')||'').match(/(?:pick|openItem)\('([^']+)'/);if(m)t.dataset.w22Id=m[1]}}
+ function annotate(){for(const t of document.querySelectorAll('#main .t')){if(t.dataset.outfitId)t.dataset.w22Id=t.dataset.outfitId;else{const m=(t.getAttribute('onclick')||'').match(/(?:pick|openItem)\('([^']+)'/);if(m)t.dataset.w22Id=m[1]}}}
  const previousRender=render;render=function(){previousRender();annotate()};
  async function favAll(value){const chosen=new Set(selection().map(i=>i.id));if(!chosen.size)return toast('Выбери наряды');if(await change({...S,items:S.items.map(i=>chosen.has(i.id)?{...i,fav:value}:i)})){clearSelection();toast(value?'Добавлено в избранное':'Убрано из избранного')}}
  async function copyAll(){const list=selection();if(!list.length)return toast('Выбери наряды');const text=list.map(i=>i.desc||'').join('\n\n---\n\n');if(!text.replace(/[-\s]/g,''))return toast('Нет описаний');try{await navigator.clipboard.writeText(text);toast('Описания скопированы')}catch(e){const t=el('textarea');t.value=text;menu.body.append(t);t.select();toast('Выделено — скопируй вручную')}}
@@ -1161,7 +1165,7 @@ html,dialog,#det .db{scrollbar-width:thin;scrollbar-color:#d6a0b7 transparent}
 @media(max-width:899px){#det.w27-reading{display:block;padding:10px 10px calc(66px + env(safe-area-inset-bottom,0px));overflow-y:auto}#det.w27-reading .dp{height:64dvh;min-height:230px;border-radius:6px 6px 0 0!important}#det.w27-reading .db{width:100%;max-width:none;height:auto;max-height:none;overflow:visible;margin:0;border-radius:0 0 6px 6px!important;padding:20px}#det.w27-reading .w273-footer{position:fixed;left:10px;right:10px;bottom:env(safe-area-inset-bottom,0px);border-radius:6px 6px 0 0;grid-template-columns:1fr auto;gap:5px;padding:8px}.w273-footer>.w273-caption{display:none}.w273-footer .w273-pages{gap:6px}.w273-footer button{padding:7px 8px}}
 
 </style>
-<script src="living-archive.js?v=4.2"></script>
+<script src="living-archive.js?v=4.3"></script>
 <!-- Phantom Vinyl standalone mode retired; vinyl artwork remains in Living Archive. -->
 <script>
 (()=>{'use strict';
@@ -1177,7 +1181,7 @@ html,dialog,#det .db{scrollbar-width:thin;scrollbar-color:#d6a0b7 transparent}
  function typography(m){return {titleSize:clamp(m.titleSize,82,45,145),titleY:clamp(m.titleY,22,12,84),titleInk:/^#[0-9a-f]{6}$/i.test(m.titleInk||'')?m.titleInk:'#ffffff',titleAlign:['left','center','right'].includes(m.titleAlign)?m.titleAlign:'center',coverShade:clamp(m.coverShade,35,0,85),showTop:m.showTop!==false,showBottom:m.showBottom!==false}}
 
  function coverSource(c,m=issue(c)){const its=outfits(c);if(m.coverType==='upload'&&m.coverImage)return {src:m.coverImage,custom:true};const i=its.find(i=>i.id===m.coverId)||its.find(i=>(c.coverIds||[]).includes(i.id))||its[0];return {src:i?.img||'',custom:false}}
- function cover(c,m=issue(c)){const r=el('div','w27-cover');const src=coverSource(c,m);r.classList.toggle('w27-custom',src.custom);const fit=['blur','plain','crop'].includes(m.coverFit)?m.coverFit:'blur';r.dataset.fit=fit;if(src.src){if(fit==='blur'){const back=el('img','w272-back');back.alt='';back.setAttribute('aria-hidden','true');back.src=src.src;back.loading='lazy';r.append(back)}const im=el('img','w272-front');im.alt='';im.src=src.src;im.loading='lazy';r.append(im)}else r.append(el('div','w27-empty','✦'));if(m.showCoverText!==false){const type=el('div','w27-cover-type'),t=typography(m);type.style.setProperty('--w273-size',t.titleSize/100);type.style.setProperty('--w273-y',t.titleY+'%');type.style.setProperty('--w273-ink',t.titleInk);type.style.setProperty('--w273-align',t.titleAlign);type.style.setProperty('--w273-shade',t.coverShade/100);const top=el('span','w27-cover-kicker',m.volume||'PRIVATE COLLECTION'),bottom=el('span','w27-cover-sub',m.subtitle||'LOOKBOOK');top.hidden=!t.showTop;bottom.hidden=!t.showBottom;type.append(top,el('strong','',m.title||c.name),bottom);r.append(type)}return r}
+ function cover(c,m=issue(c)){const r=el('div','w27-cover');const src=coverSource(c,m);r.classList.toggle('w27-custom',src.custom);const fit=['blur','plain','crop'].includes(m.coverFit)?m.coverFit:(src.custom?'plain':'blur');r.dataset.fit=fit;if(src.src){if(fit==='blur'){const back=el('img','w272-back');back.alt='';back.setAttribute('aria-hidden','true');WardrobePerf.image(back,src.src);r.append(back)}const im=el('img','w272-front');im.alt='';WardrobePerf.image(im,src.src);r.append(im)}else r.append(el('div','w27-empty','✦'));if(m.showCoverText!==false){const type=el('div','w27-cover-type'),t=typography(m);type.style.setProperty('--w273-size',t.titleSize/100);type.style.setProperty('--w273-y',t.titleY+'%');type.style.setProperty('--w273-ink',t.titleInk);type.style.setProperty('--w273-align',t.titleAlign);type.style.setProperty('--w273-shade',t.coverShade/100);const top=el('span','w27-cover-kicker',m.volume||'PRIVATE COLLECTION'),bottom=el('span','w27-cover-sub',m.subtitle||'LOOKBOOK');top.hidden=!t.showTop;bottom.hidden=!t.showBottom;type.append(top,el('strong','',m.title||c.name),bottom);r.append(type)}return r}
  function buildShelf(){const main=$('main');for(const sh of main.querySelectorAll('.sh,.newshelf'))sh.remove();const shelf=el('section','w27-shelf');const head=el('div','w27-shelf-head');head.append(el('span','w27-kicker','THE PRIVATE WARDROBE'),el('h2','',charName(charId)),el('span','note',`${catsOf(charId).length} коллекций`));shelf.append(head);const grid=el('div','w27-grid');for(const c of catsOf(charId)){const card=el('article','w27-issue');const b=el('button','w27-cover-button');b.type='button';b.setAttribute('aria-label','Открыть выпуск '+c.name);b.onclick=()=>{go('cat',c.id);if(outfits(c).some(match))startReading(c)};b.append(cover(c));card.append(b);const m=issue(c),info=el('div','w27-issue-info');info.append(el('strong','',m.title||c.name));if(m.subtitle)info.append(el('span','w27-subtitle',m.subtitle));info.append(el('span','note',`${outfits(c).length} нарядов${m.volume?' · '+m.volume:''}`));if(can()){const edit=button('⋯',()=>editIssue(c.id));edit.classList.add('w27-edit');edit.setAttribute('aria-label','Настроить выпуск '+c.name);info.append(edit)}card.append(info);grid.append(card)}if(can()){const add=button('+\nНовый выпуск',()=>addCat());add.classList.add('w27-add');grid.append(add)}shelf.append(grid);main.append(shelf)}
  function startReading(c){const list=outfits(c).filter(match);if(!list.length)return toast('Нет нарядов для просмотра');openItem(list[0].id)}
  function buildIssue(c){const main=$('main'),m=issue(c);const hero=el('section','w27-hero');hero.append(cover(c,m));const info=el('div','w27-hero-info');info.append(el('span','w27-kicker',m.volume||'PRIVATE COLLECTION'),el('h2','',m.title||c.name));if(m.subtitle)info.append(el('div','w27-hero-sub',m.subtitle));if(m.description)info.append(el('p','w27-description',m.description));info.append(el('p','note',`${outfits(c).length} нарядов`));const controls=el('div','w27-controls');const read=button('Листать выпуск →',()=>startReading(c),true);read.disabled=!outfits(c).some(match);controls.append(read);if(can())controls.append(button('Настроить выпуск',()=>editIssue(c.id)));info.append(controls);hero.append(info);main.querySelector('.cb')?.after(hero)}
@@ -1204,13 +1208,14 @@ html,dialog,#det .db{scrollbar-width:thin;scrollbar-color:#d6a0b7 transparent}
 
  // Wardrobe 2.8 — The Fashion Edit (read-only presentation of existing catalog)
  let editorial='home',lastSurprise=null;
+ window.wardrobeEditorialActive=()=>!!editorial;
  const nav=document.querySelector('nav'), homeNav=button('Главная',()=>showEditorial('home'));
  homeNav.id='nEditorial';homeNav.classList.remove('ghost');homeNav.innerHTML='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8v10h-6v-7H9v7H3z"/></svg>Главная';nav.prepend(homeNav);
  const owner=i=>S.cats.find(c=>c.id===i.cat)?.char;
  const catalogCategories=()=>{const ids=new Set(S.chars.map(c=>c.id));return S.cats.filter(c=>ids.has(c.char))};
  const dateId=i=>Number(String(i.id).replace(/^[a-z]+/i,''))||0;
  const sortedCats=()=>S.cats.filter(c=>S.chars.some(ch=>ch.id===c.char)).slice().sort((a,b)=>Math.max(dateId(b),...outfits(b).map(dateId))-Math.max(dateId(a),...outfits(a).map(dateId)));
- const photo=(src,cls='',alt='')=>{const im=el('img',cls);im.src=src;im.alt=alt;im.loading='lazy';return im};
+ const photo=(src,cls='',alt='')=>{const im=el('img',cls);im.alt=alt;return WardrobePerf.image(im,src)};
  const action=(label,fn,primary=false)=>{const b=button(label,fn,primary);b.classList.add('we-action');return b};
  function showEditorial(view){WardrobeThemeMenu.close();if(view==='favorites'){go('fav');return}if(view==='showcase')view='home';editorial=view;selOn=false;sel.clear();clearF();V='chars';render();scrollTo(0,0)}
  const priorGo=go;go=function(v,c){editorial=null;priorGo(v,c)};
@@ -1546,7 +1551,7 @@ body.we-active:has(.wd-overview) nav button.on {background:var(--ac2);color:var(
 </style>
 <script src="wardrobe-themes.js?v=6"></script>
 <link rel="stylesheet" href="wardrobe-shared-pages.css?v=2">
-<script src="wardrobe-archive.js?v=25"></script>
+<script src="wardrobe-archive.js?v=26"></script>
 <style id="wd-main-menu-stability">
 header{min-width:0}header #title{min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}header button.ic{flex:none}
 body nav{width:min(94vw,560px);box-sizing:border-box;gap:3px;z-index:24}body nav button{min-width:0;flex:1;white-space:normal;line-height:1.15}
@@ -1574,7 +1579,7 @@ function wdSelectionUI(){const bar=$('sb');for(const b of bar.querySelectorAll('
 {const prev=render;render=function(){prev();wdSelectionUI()};const old=pick;pick=function(id,el){old(id,el);wdSelectionUI()};wdSelectionUI()}
 window.wdHostSelectionTool=(kind,ids,route)=>{if(!can())return;window.wardrobeRestoreRoute(route);if(kind==='add'){openAdd(route.view==='cat'?route.catId:undefined);return}const list=S.items.filter(i=>ids.includes(i.id));if(!list.length)return toast('Выбери наряды');if(kind==='smart'){window.smartImportExisting(list);return}selOn=true;sel.clear();list.forEach(i=>sel.add(i.id));render();window.wardrobeOpenManagement()};
 </script>
-<link rel="stylesheet" href="wardrobe-ui.css?v=2">
+<link rel="stylesheet" href="wardrobe-ui.css?v=3">
 <link rel="stylesheet" href="wardrobe-maison.css?v=2">
 </body>
 </html>
