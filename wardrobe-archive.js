@@ -53,7 +53,13 @@
   window.selectWardrobeTheme=(id,initialHash)=>{
     if(!choices().some(t=>t.id===id))return false;
     if(themeState.native(id))return nativeTheme(id);
-    themeState.select(TH,id);saveTh();setArchiveUrl(id);openOriginal(id,initialHash);return true;
+    themeState.select(TH,id);saveTh();
+    if(!dialog.open&&!initialHash&&['home','looks','showcase'].includes(route().view)){
+      const url=new URL(location.href);url.searchParams.delete('view');url.searchParams.delete('theme');if(url.hash.startsWith('#/'))url.hash='';
+      url.searchParams.set('section','shared');history.replaceState(history.state,'',url);
+      render();return true;
+    }
+    setArchiveUrl(id);openOriginal(id,initialHash);return true;
   };
   window.openWardrobeArchive=(character,hash)=>window.selectWardrobeTheme('arc',hash||(character?'#/h/'+encodeURIComponent(character):undefined));
   dialog.addEventListener('cancel',e=>{e.preventDefault();nativeTheme(currentPalette())});
@@ -140,7 +146,8 @@
       return pull(true);
     },
     close: () => nativeTheme(currentPalette()),
-    settings() {suspendOriginal(()=>openGh())}
+    settings() {suspendOriginal(()=>openGh())},
+    homeSettings(){if(can())suspendOriginal(()=>{window.wardrobeHostNavigate?.('home');openHomeArt()})}
 
   };
 
@@ -150,6 +157,6 @@
     // The published welcome cover is the entry point on the normal site URL.
     // Explicit theme links and deep links still open their intended surface.
     const direct=themeState.original(requested)||url.searchParams.get('view')==='archive'||(location.hash.startsWith('#/')&&location.hash!=='#/');
-    if(selected&&url.searchParams.get('section')!=='shared'&&(direct||!window.wardrobeHasPublicHome?.()))window.selectWardrobeTheme(selected,location.hash.startsWith('#/')?location.hash:undefined);
+    if(selected&&url.searchParams.get('section')!=='shared'&&(direct||!window.wardrobeHasPublicHome?.()))window.selectWardrobeTheme(selected,location.hash.startsWith('#/')?location.hash:'#/');
   });
 })();
