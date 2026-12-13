@@ -31,7 +31,7 @@
     window.wardrobeLeaveVinyl?.();
     frame=document.createElement('iframe');
     const url=new URL('archive.html',location.href);
-    url.searchParams.set('v','8');url.searchParams.set('theme',theme);
+    url.searchParams.set('v','9');url.searchParams.set('theme',theme);
     url.hash=initialHash||themeState.hashFor(from);
     frame.title='Гардероб · '+choices().find(t=>t.id===theme).name;
     frame.src=url;
@@ -147,6 +147,9 @@
   wardrobeReady.then(()=>{
     const url=new URL(location.href),requested=url.searchParams.get('theme');
     const selected=themeState.original(requested)?requested:themeState.original(TH.view)?TH.view:url.searchParams.get('view')==='archive'?'arc':null;
-    if(selected&&url.searchParams.get('section')!=='shared')window.selectWardrobeTheme(selected,location.hash.startsWith('#/')?location.hash:undefined);
+    // The published welcome cover is the entry point on the normal site URL.
+    // Explicit theme links and deep links still open their intended surface.
+    const direct=themeState.original(requested)||url.searchParams.get('view')==='archive'||(location.hash.startsWith('#/')&&location.hash!=='#/');
+    if(selected&&url.searchParams.get('section')!=='shared'&&(direct||!window.wardrobeHasPublicHome?.()))window.selectWardrobeTheme(selected,location.hash.startsWith('#/')?location.hash:undefined);
   });
 })();
