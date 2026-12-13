@@ -171,20 +171,40 @@ function shelfRow(name,keys,format,customId){
  const controls=el('div','wd-shelf-head-actions');
  for(const [d,t] of [[-1,'‹'],[1,'›']]){const b=btn(t,()=>track.scrollBy({left:d*Math.max(120,track.clientWidth*.8),behavior:reduce.matches?'auto':'smooth'}));b.classList.add('wd-shelf-control');b.setAttribute('aria-label',d<0?'Прокрутить влево':'Прокрутить вправо');controls.append(b)}
  head.append(heading,controls);block.append(head);
- for(const k of valid){const tile=el('article','wd-shelf-tile'),hit=btn('',()=>openTarget(k));hit.className='wd-shelf-hit';hit.setAttribute('aria-label','Открыть '+title(k));hit.append(shelfArt(k,format));const caption=el('div','wd-shelf-caption');caption.append(el('strong','',title(k)),el('small','',label(k).replace(/^(Журнал|Наряд) · /,'')));if(k.startsWith('cover:')){const c=source(k),items=api.state().items.filter(i=>i.cat===c.id),m=items.filter(i=>!String(i.desc||'').trim()).length;caption.append(el('small','',items.length+' образов · '+(m?m+' без описания':'✓ готово')))}tile.append(hit,caption);track.append(tile)}
+ for(const k of valid){const tile=el('article','wd-shelf-tile'),hit=btn('',()=>openTarget(k));hit.className='wd-shelf-hit';hit.setAttribute('aria-label','Открыть '+title(k));hit.append(shelfArt(k,format));const caption=el('div','wd-shelf-caption');caption.append(el('strong','',title(k)),el('small','',label(k).replace(/^(Журнал|Наряд) · /,'')));if(k.startsWith('cover:')){const c=source(k),items=api.state().items.filter(i=>i.cat===c.id),m=items.filter(i=>!String(i.desc||'').trim()).length;caption.append(el('small','',items.length+' образов'+(m?'':' · ✓ готово')))}tile.append(hit,caption);track.append(tile)}
  const tray=el('div','wd-shelf-tray');tray.append(track);block.append(tray);if(!valid.length)block.append(el('p','note','Пока нет экспонатов.'));return block;
 }
+let homeShelfTab='all';
 function renderHomeShelves(overview){
- if(!showcaseEnabled())return;
  const prev=overview.querySelector('.wd-home-shelves');if(prev)prev.remove();
+ if(!showcaseEnabled())return;
  const shelf=el('section','wd-home-shelves');shelf.id='wardrobeHomeShelves';
  const head=el('div','wd-shelf-header'),heading=el('div');
- heading.append(el('span','wd-shelf-eyebrow','MU UNIVERSE / COLLECTIBLES'),el('h2','','Моя полка'),el('small','','Все выпуски и личные коллекции'));
- const settings=btn('Настроить полки',()=>{drawShowcase();show(showcase)});settings.classList.add('wd-shelf-control');head.append(heading,settings);shelf.append(head);
- const keys=api.state().cats.map(c=>'cover:'+c.id);
- shelf.append(shelfRow('Все журналы',keys,data.shelfLayout));
- for(const e of data.exhibits)if(e.entries.some(source))shelf.append(shelfRow(e.name,e.entries,e.layout,e.id));
- overview.append(shelf);
+ heading.append(el('span','wd-shelf-eyebrow','MU UNIVERSE / COLLECTIBLES'),el('h2','','Моя библиотека'),el('small','','Все журналы и личные подборки в одном месте'));
+ const settings=btn('Настроить',()=>{drawShowcase();show(showcase)});settings.classList.add('wd-shelf-control');head.append(heading,settings);shelf.append(head);
+ const tabs=el('div','wd-library-tabs'),content=el('div','wd-library-content');shelf.append(tabs,content);
+ const state=api.state(),keys=state.cats.map(c=>'cover:'+c.id),latest=new Map(),counts=new Map();
+ for(const i of state.items){const n=Number(String(i.id).replace(/^[a-z]+/i,''))||0;latest.set(i.cat,Math.max(latest.get(i.cat)||0,n));if(!String(i.desc||'').trim())counts.set(i.cat,(counts.get(i.cat)||0)+1)}
+ const recent=keys.slice().sort((a,b)=>(latest.get(b.slice(6))||0)-(latest.get(a.slice(6))||0)).slice(0,9);
+ const custom=data.exhibits.filter(e=>e.entries.some(source));
+ const options=[{id:'all',name:'Все',keys,format:data.shelfLayout},{id:'recent',name:'Недавние',keys:recent,format:data.shelfLayout},{id:'pinned',name:'Закреплённые',get keys(){return keys.filter(k=>(api.homePins?.()||[]).includes(k.slice(6)))},format:data.shelfLayout},...custom.map(e=>({id:e.id,name:e.name,keys:e.entries,format:e.layout}))];
+ if(!options.some(o=>o.id===homeShelfTab))homeShelfTab='all';
+ function draw(){
+  tabs.replaceChildren();content.replaceChildren();
+  for(const opt of options){const b=btn(opt.name,()=>{homeShelfTab=opt.id;draw()});b.classList.add('wd-shelf-control');b.setAttribute('aria-pressed',String(opt.id===homeShelfTab));tabs.append(b)}
+  const opt=options.find(o=>o.id===homeShelfTab),block=shelfRow(opt.name,opt.keys,opt.format,custom.some(e=>e.id===opt.id)?opt.id:undefined);
+  const title=block.querySelector('.wd-shelf-titlebar h3');if(title)title.remove();
+  const tiles=block.querySelectorAll('.wd-shelf-tile');
+  for(const [idx,k] of opt.keys.filter(source).entries()){
+   if(!k.startsWith('cover:'))continue;
+   const tile=tiles[idx],c=source(k);if(!tile||!c)continue;
+   const caption=tile.querySelector('.wd-shelf-caption'),missing=counts.get(c.id)||0;
+   if(missing&&api.openMissing){const b=btn(missing+' без описания ↗',()=>api.openMissing(c));b.className='wd-library-mini';caption.append(b)}
+   if(api.toggleHomePin){const pinned=(api.homePins?.()||[]).includes(c.id),b=btn(pinned?'★':'☆',()=>{api.toggleHomePin(c.id);if(homeShelfTab==='pinned')draw();else {const on=(api.homePins?.()||[]).includes(c.id);b.textContent=on?'★':'☆';b.setAttribute('aria-pressed',String(on))}});b.className='wd-library-pin';b.setAttribute('aria-label','Закрепить '+c.name);b.setAttribute('aria-pressed',String(pinned));tile.append(b)}
+  }
+  content.append(block);
+ }
+ draw();overview.append(shelf);
 }
 function drawShowcase(){
  const e=getEx();active=e.id;const b=drawDialog(showcase,'Настройки полок');

@@ -119,8 +119,8 @@ test('showcases live only on the homepage, with all magazines and compact custom
  assert.doesNotMatch(living,/navButton\.id='nLivingShowcase'/);
  assert.ok(index.includes("if(view==='showcase')view='home'"));
  assert.ok(living.includes("const keys=api.state().cats.map(c=>'cover:'+c.id)"));
- assert.ok(living.includes("shelf.append(shelfRow('Все журналы',keys,data.shelfLayout))"));
- assert.ok(living.includes("for(const e of data.exhibits)if(e.entries.some(source))"));
+ assert.ok(living.includes("content.append(block)"));
+ assert.ok(living.includes("data.exhibits.filter(e=>e.entries.some(source))"));
  assert.ok(living.includes("overview.append(shelf)"));
  assert.ok(living.includes("if(!showcaseEnabled())return"));
  assert.ok(living.includes("shelfLayout:shelfFormat(x.shelfLayout)"));
@@ -153,3 +153,5 @@ test('original smart import opens inside the original surface',()=>{const a=fs.r
 test('legacy magazine interface settings migrate to one rounded style',()=>{const t=themes.migrate({sty:'mag',journal:'paper'});assert.equal(t.sty,'cl');assert.equal(t.journal,'theme');const index=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');const archive=fs.readFileSync(path.join(__dirname,'../archive.html'),'utf8');for(const html of [index,archive])assert.match(html,/wardrobe-ui\.css/);assert.doesNotMatch(index,/top\.append\(modeControl\(\)\)/);});
 
 test('completion routes include all or collection filters',()=>{assert.equal(themes.hashFor({view:'all',completion:'missing'}),'#/all/missing');assert.equal(themes.hashFor({view:'cat',catId:'c1',completion:'nai'}),'#/s/c1/nai');});
+
+test('homepage renders one library with switchable views rather than repeated shelves',()=>{const n=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8'),l=fs.readFileSync(path.join(__dirname,'../living-archive.js'),'utf8');assert.ok(!n.includes("const recent=section('Свежие коллекции'"));assert.ok(!n.includes("const pinned=section('Мои любимые полки'"));assert.ok(l.includes("homeShelfTab='all'"));assert.ok(l.includes("content.replaceChildren()"));});

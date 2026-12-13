@@ -1160,7 +1160,7 @@ html,dialog,#det .db{scrollbar-width:thin;scrollbar-color:#d6a0b7 transparent}
 @media(max-width:899px){#det.w27-reading{display:block;padding:10px 10px calc(66px + env(safe-area-inset-bottom,0px));overflow-y:auto}#det.w27-reading .dp{height:64dvh;min-height:230px;border-radius:6px 6px 0 0!important}#det.w27-reading .db{width:100%;max-width:none;height:auto;max-height:none;overflow:visible;margin:0;border-radius:0 0 6px 6px!important;padding:20px}#det.w27-reading .w273-footer{position:fixed;left:10px;right:10px;bottom:env(safe-area-inset-bottom,0px);border-radius:6px 6px 0 0;grid-template-columns:1fr auto;gap:5px;padding:8px}.w273-footer>.w273-caption{display:none}.w273-footer .w273-pages{gap:6px}.w273-footer button{padding:7px 8px}}
 
 </style>
-<script src="living-archive.js?v=4.1"></script>
+<script src="living-archive.js?v=4.2"></script>
 <!-- Phantom Vinyl standalone mode retired; vinyl artwork remains in Living Archive. -->
 <script>
 (()=>{'use strict';
@@ -1280,8 +1280,7 @@ html,dialog,#det .db{scrollbar-width:thin;scrollbar-color:#d6a0b7 transparent}
   const people=section('Мои музы','THE MUSES',()=>{if(WardrobeThemes.original(TH.view))window.selectWardrobeTheme(TH.view,'#/',false);else go('chars')});const pr=rail();pr.classList.add('mh-people');for(const c of S.chars){const x=byPerson.get(c.id),b=btn('',()=>homePerson(c),'mh-person');if(c.img)b.append(photo(c.img));else b.append(txt('span','mh-initial',c.name[0]||'✦'));b.append(txt('strong','',c.name),txt('small','',x.n+' образов'+(x.m?' · '+x.m+' ✎':'')));pr.append(b)}people.append(pr);root.append(people);
   const atelier=row('mh-atelier'),work=section('На рабочем столе','ATELIER',()=>homeRoute('all',null,'missing'));work.classList.add('mh-work');work.append(txt('p','mh-muted','Коллекции, которые ждут описаний'));const pending=sorted.filter(c=>counts(c).m).sort((a,b)=>counts(b).m-counts(a).m);for(const c of pending.slice(0,4)){const x=counts(c),b=btn('',()=>homeRoute('cat',c,'missing'),'mh-workrow');const src=coverSource(c).src;if(src)b.append(photo(src));const d=row('mh-work-info');d.append(txt('strong','',c.name),txt('small','',charName(c.char)+' · '+x.n+' образов'),bar(x.n,x.m));b.append(d,txt('b','mh-warn',String(x.m)));work.append(b)}if(!pending.length)work.append(txt('p','mh-muted','Все описания заполнены ✦'));
   const progress=row('mh-work mh-progress-panel');progress.append(txt('span','mh-kicker','МОЙ АРХИВ · ЗАПОЛНЕННОСТЬ'));const circle=row('mh-circle');circle.style.setProperty('--pct',pct+'%');const inner=row('');inner.append(txt('b','',pct+'%'),txt('small','','описано'));circle.append(inner);progress.append(circle,txt('p','', (items.length-missing)+' из '+items.length+' нарядов с описанием'),btn('Продолжить работу ↗',()=>homeRoute('all',null,'missing')));atelier.append(work,progress);root.append(atelier);
-  const recent=section('Свежие коллекции','LATEST EDITIONS',()=>showEditorial('journals')),rr=rail();for(const c of sorted.slice(0,9))rr.append(card(c));recent.append(rr);root.append(recent);
-  const pinned=section('Мои любимые полки','PRIVATE DRAWERS'),drawers=row('mh-drawers');for(const [label,sub,fn] of [['♡ Любимое',items.filter(i=>i.fav).length+' образов',()=>homeRoute('fav')],['✎ В работе',missing+' без описания',()=>homeRoute('all',null,'missing')],['✦ Случайный образ','Открыть неожиданную находку',()=>{if(items.length){const i=items[Math.floor(Math.random()*items.length)];if(WardrobeThemes.original(TH.view))window.selectWardrobeTheme(TH.view,'#/s/'+encodeURIComponent(i.cat)+'/i/'+encodeURIComponent(i.id),false);else openEditorialItem(i)}}]]){const b=btn('',fn,'mh-drawer');b.append(txt('b','',label),txt('small','',sub));drawers.append(b)}pinned.append(drawers);const pins=rail();for(const c of sorted.filter(c=>maisonPins.includes(c.id)))pins.append(card(c));if(pins.children.length)pinned.append(pins);root.append(pinned);if(!window.wardrobeShowcaseEnabled?.()){const library=section('Библиотека коллекций','ALL EDITIONS',()=>showEditorial('journals')),lr=rail();for(const c of sorted)lr.append(card(c));library.append(lr);root.append(library)}
+
  }
 
  function drawEditorial(){
@@ -1342,7 +1341,8 @@ html,dialog,#det .db{scrollbar-width:thin;scrollbar-color:#d6a0b7 transparent}
      state:()=>S,catName,charName,toast,cover:(c)=>cover(c),coverSource,
      openIssue,openItem:openEditorialItem,refresh:()=>render(),
      current:()=>item(),view:()=>V,category:()=>catId,
-     selecting:()=>selOn,editorial:()=>editorial,showEditorial,showcaseEnabled:window.wardrobeShowcaseEnabled
+     selecting:()=>selOn,editorial:()=>editorial,showEditorial,showcaseEnabled:window.wardrobeShowcaseEnabled,
+     homePins:()=>maisonPins.slice(),toggleHomePin:id=>{maisonPins=maisonPins.includes(id)?maisonPins.filter(x=>x!==id):[...maisonPins,id];try{localStorage.setItem('wd-home-pins',JSON.stringify(maisonPins))}catch(_){}},openMissing:c=>homeRoute('cat',c,'missing')
    });
    window.wardrobeOpenAtelier=()=>archive.edit();
    const baseCover=cover;cover=function(c,m){return archive.decorate(baseCover(c,m),'cover:'+c.id)};
@@ -1575,6 +1575,6 @@ function wdSelectionUI(){const bar=$('sb');for(const b of bar.querySelectorAll('
 window.wdHostSelectionTool=(kind,ids,route)=>{if(!can())return;window.wardrobeRestoreRoute(route);if(kind==='add'){openAdd(route.view==='cat'?route.catId:undefined);return}const list=S.items.filter(i=>ids.includes(i.id));if(!list.length)return toast('Выбери наряды');if(kind==='smart'){window.smartImportExisting(list);return}selOn=true;sel.clear();list.forEach(i=>sel.add(i.id));render();window.wardrobeOpenManagement()};
 </script>
 <link rel="stylesheet" href="wardrobe-ui.css?v=2">
-<link rel="stylesheet" href="wardrobe-maison.css?v=1">
+<link rel="stylesheet" href="wardrobe-maison.css?v=2">
 </body>
 </html>
