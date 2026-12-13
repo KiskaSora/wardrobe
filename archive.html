@@ -1150,7 +1150,7 @@ function render(){
     m.innerHTML=`<div class="cgr"><button class="addc ed" onclick="openCh()" aria-label="Добавить персонажа">${ICON('plus')}</button>${S.chars.map(charTile).join('')}</div>${S.chars.length?'':'<div class="empty">Пока нет ни одного персонажа.</div>'}`;
   }else if(V==='fav'){
     $('title').textContent='Любимое · '+charName(charId);
-    const f=itemsOf(charId).filter(i=>i.fav&&match(i));
+    const f=S.items.filter(i=>i.fav&&match(i));
     m.innerHTML=`<div class="cb">${selBtn()}</div><div class="gr">${f.length?f.map(tile).join(''):(on?none:'<div class="empty">Здесь будут вещи, которые ты отметишь сердечком.</div>')}</div>`;
   }else if(V==='cat'){
     $('title').textContent=catName(catId);
@@ -1244,7 +1244,7 @@ function paint(dir){
 function navIds(id){
   const i=S.items.find(x=>x.id===id),base=itemsOf(charId);let l;
   if(V==='all')l=S.items.filter(x=>!favAll||x.fav);
-  else if(V==='fav')l=base.filter(x=>x.fav);
+  else if(V==='fav')l=S.items.filter(x=>x.fav);
   else if(V==='shelf'&&filterOn())l=base.slice();
   else l=base.filter(x=>x.cat===i.cat);
   l=l.filter(match).map(x=>x.id);
@@ -1426,11 +1426,12 @@ function resetF(){clearF();render()}
 function setAtmo(ch){const c=S.chars.find(x=>x.id===ch);const u=THM==='arc'?(V==='home'?'':archiveImage(c)):heroImg(c);const bg=u?`url(${JSON.stringify(u)})`:'none';if($('atmo').style.backgroundImage!==bg)$('atmo').style.backgroundImage=bg}
 
 /* ---------- routing: the hash always mirrors V / charId / catId ---------- */
-function hashFor(){switch(V){case 'shelf':return '#/h/'+charId;case 'cat':return '#/s/'+catId;case 'fav':return '#/fav/'+charId;case 'find':return '#/find/'+charId;case 'all':return favAll?'#/favall':'#/all';default:return '#/'}}
+function hashFor(){switch(V){case 'shelf':return '#/h/'+charId;case 'cat':return '#/s/'+catId;case 'fav':return '#/favall';case 'find':return '#/find/'+charId;case 'all':return favAll?'#/favall':'#/all';default:return '#/'}}
 let PENDING=null;
 function syncHash(){if(!S.chars.length||PENDING)return;const h=hashFor()+(openId&&!$('det').hidden?'/i/'+openId:'');if(location.hash!==h)history.replaceState(null,'',h);bridge?.syncRoute?.(h)}
 function navTo(h){if(location.hash===h)route();else location.hash=h}
 function go(v,c){selOn=false;sel.clear();
+  if(v==='fav'){openFavAll();return}
   if(v==='chars'||v==='home'){clearF();v='home';favAll=false}
   if(v!=='all')favAll=false;
   if(['shelf','fav','find','cat'].includes(v)&&!charId)v='home';
@@ -1438,13 +1439,13 @@ function go(v,c){selOn=false;sel.clear();
   if(c)catId=c;V=v;navTo(hashFor())}
 function enterChar(id){charId=id;clearF();go('shelf')}
 function openShelf(ch,c){charId=ch;clearF();go('cat',c)}
-function openFavAll(){clearF();favAll=true;V='all';navTo('#/favall')}
+function openFavAll(){selOn=false;sel.clear();clearF();favAll=true;V='all';navTo('#/favall')}
 let lastKey='';
 function route(){
   const h=location.hash||'#/',m=h.match(/^(.*?)(?:\/i\/([^/]+))?$/),b=m[1]||'#/',it=m[2];let p;
   if((p=b.match(/^#\/h\/(.+)$/))){V='shelf';charId=p[1]}
   else if((p=b.match(/^#\/s\/(.+)$/))){const c=S.cats.find(x=>x.id===p[1]);if(c){V='cat';catId=c.id;charId=c.char}else V='home'}
-  else if((p=b.match(/^#\/fav\/(.+)$/))){V='fav';charId=p[1]}
+  else if((p=b.match(/^#\/fav\/(.+)$/))){V='all';favAll=true;charId=p[1]}
   else if((p=b.match(/^#\/find\/(.+)$/))){V='find';charId=p[1]}
   else if(b==='#/all'){V='all';favAll=false}
   else if(b==='#/favall'){V='all';favAll=true}
@@ -1733,7 +1734,7 @@ function oChar(){
 /* ---------- 3. lists: a shelf, favourites, search, everything ---------- */
 function card(i){const on=selOn&&sel.has(i.id);
   return `<div class="it paper${on?' sel':''}" onclick="${selOn?`pick('${i.id}',this)`:`openItem('${i.id}')`}"><div class="ph photo"><img src="${esc(i.img||'')}" alt="" loading="lazy" decoding="async"></div>${isNew(i)&&!selOn?'<div class="nw">NEW</div>':''}${i.fav&&!selOn?'<div class="fv">♥</div>':''}${selOn?`<div class="ck">${on?ICON('check'):''}</div>`:''}<div class="cap">${esc(fld(i.desc,'Main color')||ttl(i)||catName(i.cat))}</div></div>`}
-function drawGrid(){const g=$('g');if(!g)return;const f=LIST.filter(match);
+function drawGrid(){const g=$('g');if(!g)return;if(V==='fav'||(V==='all'&&favAll))LIST=S.items.filter(i=>i.fav);const f=LIST.filter(match);
   const add=V==='cat'&&!filterOn()?`<button class="addt ed" onclick="openAdd('${catId}')" aria-label="Добавить образ">+</button>`:'';
   g.innerHTML=add+f.map(card).join('')+(f.length||add?'':`<div class="empty">${filterOn()?'Ничего не нашлось (；´∀｀)':V==='fav'||favAll?'Здесь будут образы, отмеченные сердечком.':'Пока пусто.'}</div>`);
   const m=$('lMeta');if(m)m.textContent=(filterOn()?'найдено '+f.length+' из '+LIST.length:LIST.length+' '+pl(LIST.length,'образ','образа','образов')+' в архиве')}
@@ -1741,15 +1742,15 @@ function vList(){
   const c=S.chars.find(x=>x.id===charId);let title,kick,cover='',back,tools2='';
   if(V==='cat'){const k=S.cats.find(x=>x.id===catId);LIST=kItems(k);title=k.name;kick='Коллекция · '+charName(k.char);cover=kCover(k);back="go('shelf')";
     tools2=`<div class="acts l ed"><button class="lnk2" onclick="renCat()">изменить полку</button><button class="lnk2" onclick="toggleSel()">${selOn?'отменить выбор':'выбрать'}</button><button class="lnk2" onclick="openMoveCat()">другому персонажу</button><button class="lnk2" onclick="delCat()">удалить полку</button></div>`}
-  else if(V==='fav'){LIST=itemsOf(charId).filter(i=>i.fav);title='Любимое';kick='Отмечено сердцем · '+c.name;back="go('shelf')"}
+  else if(V==='fav'){LIST=S.items.filter(i=>i.fav);title='Любимое';kick='Весь гардероб · все герои';back="go('home')"}
   else if(V==='find'){LIST=itemsOf(charId);title=F.q?'Поиск':'Все образы';kick='Архив · '+c.name;back="go('shelf')";tools2=`<div class="acts l ed"><button class="lnk2" onclick="toggleSel()">${selOn?'отменить выбор':'выбрать'}</button></div>`}
   else{LIST=S.items.filter(i=>!favAll||i.fav);title=favAll?'Любимое':'Все образы';kick='Весь гардероб · все герои';back="go('home')"}
-  if(V==='fav'||V==='cat')tools2=tools2||`<div class="acts l ed"><button class="lnk2" onclick="toggleSel()">${selOn?'отменить выбор':'выбрать'}</button></div>`;
+  if(V==='fav'||(V==='all'&&favAll)||V==='cat')tools2=tools2||`<div class="acts l ed"><button class="lnk2" onclick="toggleSel()">${selOn?'отменить выбор':'выбрать'}</button></div>`;
   const has=new Set();LIST.forEach(i=>colorsOf(i).forEach(k=>has.add(k)));
   $('view').innerHTML=`<main>
    <div class="shead paper">${cover?`<div class="clip"></div><div class="ph photo" style="background-image:url('${cover}')"></div>`:''}
      <div><div class="kick">${esc(kick)}</div><h1>${esc(title)}</h1><div class="meta" id="lMeta"></div></div>
-     <div class="stamp">ГАРДЕРОБ<br>${esc(c?c.name:'')}</div>
+     <div class="stamp">ГАРДЕРОБ<br>${esc(V==='all'||V==='fav'?'Все персонажи':c?c.name:'')}</div>
      <button class="bk" onclick="${back}" title="Назад">‹</button></div>
    ${tools2}
    <div class="find" style="margin-top:14px"><input id="q" value="${esc(F.q)}" placeholder="искать здесь…" oninput="setQ(this.value)" autocomplete="off" data-lpignore="true" data-form-type="other"></div>
@@ -1789,7 +1790,7 @@ function toggleFav(){const i=item();i.fav=!i.fav;commit();paint();toast(i.fav?'�
 function navIds(id){
   const i=S.items.find(x=>x.id===id),base=charId?itemsOf(charId):[];let l;
   if(V==='all')l=S.items.filter(x=>!favAll||x.fav);
-  else if(V==='fav')l=base.filter(x=>x.fav);
+  else if(V==='fav')l=S.items.filter(x=>x.fav);
   else if(V==='find')l=base.slice();
   else if(V==='shelf')l=base.slice(-12).reverse();
   else l=base.filter(x=>x.cat===i.cat);
@@ -1928,7 +1929,7 @@ function sHome(){
 function navigateSection(section){
  if(section==='characters'){go('home');return}
  if(section==='shelf'){if(charId)go('shelf');else go('all');return}
- if(section==='fav'){if(charId&&V!=='home')go('fav');else openFavAll();return}
+ if(section==='fav'){openFavAll();return}
  if(section==='showcase'&&bridge?.showcaseEnabled?.()===false)return;
  bridge?.navigate?.(section,charId);
 }
