@@ -31,7 +31,7 @@
     window.wardrobeLeaveVinyl?.();
     frame=document.createElement('iframe');
     const url=new URL('archive.html',location.href);
-    url.searchParams.set('v','16');url.searchParams.set('theme',theme);
+    url.searchParams.set('v','17');url.searchParams.set('theme',theme);
     url.hash=initialHash||themeState.hashFor(from);
     frame.title='Гардероб · '+choices().find(t=>t.id===theme).name;
     frame.src=url;
@@ -99,6 +99,7 @@
         action.run();
       });
     },
+    selectionTool(kind,ids){const current=frameRoute();if(!current||!can()||!['smart','add','manage'].includes(kind))return false;return suspendOriginal(()=>window.wdHostSelectionTool(kind,ids,current))},
     showcaseEnabled:()=>window.wardrobeShowcaseEnabled?.()!==false,
     setShowcase:on=>window.wardrobeSetShowcase?.(on),
     refreshNavigation(){try{frame?.contentWindow?.wardrobeRefreshNavigation?.()}catch(_){}},
