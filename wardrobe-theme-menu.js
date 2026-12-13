@@ -11,7 +11,7 @@ function toggle(trigger,choices,onSelect,kind='theme'){
  for(const t of choices){
    const b=document.createElement('button');b.type='button';b.className=t.active?'on':'';b.setAttribute('role',kind==='theme'?'menuitemradio':'menuitem');if(kind==='theme')b.setAttribute('aria-checked',String(t.active));
    if(kind==='theme'){const dot=document.createElement('i');dot.style.background=t.colors[2]||t.colors[0];b.append(dot)}
-   else{const icon=document.createElement('span');icon.className='wd-menu-icon';icon.textContent=t.icon||'·';b.append(icon)}
+   else{const icon=document.createElement('span');icon.className='wd-menu-icon';icon.setAttribute('aria-hidden','true');icon.textContent=t.icon||'·';b.append(icon)}
    b.append(document.createTextNode(t.name));
    b.onclick=()=>{close();onSelect(t.id)};m.append(b);
  }
