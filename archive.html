@@ -2031,7 +2031,7 @@ if(bridge){
     for(const [text,action] of [
       ['Выбрать тему',()=>{settings.close();const trigger=document.querySelector('.thb');if(trigger)thMenu(trigger)}],
       [bridge.showcaseEnabled?.()===false?'Показать витрину':'Скрыть витрину',()=>{bridge.setShowcase?.(bridge.showcaseEnabled?.()===false);settings.close();refreshGlobalNavigation()}],
-      ...(can()?[['Главный фон для всех',()=>{settings.close();bridge.homeSettings?.()}]]:[]),
+      ...(can()?[['Стартовая тема сайта',()=>{settings.close();bridge.defaultThemeSettings?.()}]]:[]),
       ['Настройки GitHub',()=>{if(!$('det').hidden)flush();bridge.settings()}],
       ['Закрыть',()=>settings.close()]
     ]){
