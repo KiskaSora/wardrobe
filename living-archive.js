@@ -200,6 +200,7 @@ function renderHomeShelves(overview){
    const tile=tiles[idx],c=source(k);if(!tile||!c)continue;
    const caption=tile.querySelector('.wd-shelf-caption'),missing=counts.get(c.id)||0;
    if(missing&&api.openMissing){const b=btn(missing+' без описания ↗',()=>api.openMissing(c));b.className='wd-library-mini';caption.append(b)}
+   if(api.editCollection&&api.canEdit?.()){const edit=btn('✎',()=>api.editCollection(c));edit.className='wd-library-edit';edit.setAttribute('aria-label','Редактировать обложку '+c.name);tile.append(edit)}
    if(api.toggleHomePin){const pinned=(api.homePins?.()||[]).includes(c.id),b=btn(pinned?'★':'☆',()=>{api.toggleHomePin(c.id);if(homeShelfTab==='pinned')draw();else {const on=(api.homePins?.()||[]).includes(c.id);b.textContent=on?'★':'☆';b.setAttribute('aria-pressed',String(on))}});b.className='wd-library-pin';b.setAttribute('aria-label','Закрепить '+c.name);b.setAttribute('aria-pressed',String(pinned));tile.append(b)}
   }
   content.append(block);window.WardrobePerf?.watch(block);
@@ -241,7 +242,7 @@ function afterRender(){
    }else for(const tile of tiles)decorateTile(tile);
  }
  const top=el('div','la-row la-header-actions');top.append(btn('✧ Ателье',()=>edit()));const editorial=main.querySelector('.we-editorial'),mast=editorial?.querySelector('.we-mast');if(mast)mast.after(top);else main.prepend(top);
- if(api.view()==='cat'&&!api.selecting()){const c=s.cats.find(c=>c.id===api.category());if(c){const r=row(btn('✧ Оформление обложки',()=>edit('cover:'+c.id)),...(showcaseEnabled()?[btn('＋ Обложку в витрину',()=>addTo('cover:'+c.id))]:[]),btn('↻ Карточка выпуска',()=>openCard('cover:'+c.id)));const controls=main.querySelector('.w27-hero .w27-controls');if(controls)controls.append(r);else top.after(r)}}
+ if(api.view()==='cat'&&!api.selecting()){const c=s.cats.find(c=>c.id===api.category());if(c){const r=row(btn('✧ Эффекты обложки',()=>edit('cover:'+c.id)),...(showcaseEnabled()?[btn('＋ Обложку в витрину',()=>addTo('cover:'+c.id))]:[]),btn('↻ Карточка выпуска',()=>openCard('cover:'+c.id)));const controls=main.querySelector('.w27-hero .w27-controls');if(controls)controls.append(r);else top.after(r)}}
 }
 const detail=el('div','la-row la-detail');document.querySelector('#det .db')?.append(detail);
 function afterPaint(){detail.replaceChildren();const i=api.current();if(!i)return;const k='item:'+i.id;detail.append(btn('↻ Живая карточка',()=>openCard(k)),btn('✧ Оформление',()=>edit(k)),...(showcaseEnabled()?[btn('＋ В витрину',()=>addTo(k))]:[]));const dp=document.querySelector('#det .dp');if(dp){/* Avoid transforming the reader's navigation and zoom controls. */dp.dataset.laDetail=k}}

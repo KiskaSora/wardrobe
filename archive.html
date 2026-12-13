@@ -819,6 +819,7 @@ body.select .hs .hero-side{top:clamp(84px,12vh,112px)}
 </style>
 <script src="wardrobe-thumbnails.js"></script>
 <script src="wardrobe-performance.js?v=2"></script>
+<script src="wardrobe-cover-editor.js?v=1"></script>
 </head>
 <body class="select">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -1070,11 +1071,7 @@ let KORD=null,sIdx=0,sLast=0,sSwiped=false,VM='k';
 try{VM=localStorage.getItem('wvm')==='s'?'s':'k'}catch(e){}
 function setVM(v){VM=v;try{localStorage.setItem('wvm',v)}catch(e){}render()}
 const kItems=c=>S.items.filter(i=>i.cat===c.id);
-const kCover=c=>c.img||
-  (c.magazine?.coverType==='upload'&&c.magazine.coverImage)||
-  kItems(c).find(i=>i.id===c.magazine?.coverId)?.img||
-  kItems(c).find(i=>c.coverIds?.includes(i.id))?.img||
-  (kItems(c).find(i=>i.img)||{}).img||'';
+const kCover=c=>WardrobeCoverEditor.source(c,kItems(c));
 function kOrder(){
   const ok=S.cats.filter(c=>kCover(c));
   if(!KORD||KORD.length!==ok.length||KORD.some(id=>!ok.find(c=>c.id===id))){
@@ -1756,7 +1753,7 @@ function drawGrid(){const g=$('g');if(!g)return;if(V==='fav'||(V==='all'&&favAll
 function vList(){
   const c=S.chars.find(x=>x.id===charId);let title,kick,cover='',back,tools2='';
   if(V==='cat'){const k=S.cats.find(x=>x.id===catId);LIST=kItems(k);title=k.name;kick='Коллекция · '+charName(k.char);cover=kCover(k);back="go('shelf')";
-    tools2=`<div class="acts l ed"><button class="lnk2" onclick="renCat()">изменить полку</button><button class="lnk2" onclick="toggleSel()">${selOn?'отменить выбор':'выбрать'}</button><button class="lnk2" onclick="openMoveCat()">другому персонажу</button><button class="lnk2" onclick="delCat()">удалить полку</button></div>`}
+    tools2=`<div class="acts l ed"><button class="lnk2" onclick="renCat()">коллекция / обложка</button><button class="lnk2" onclick="toggleSel()">${selOn?'отменить выбор':'выбрать'}</button><button class="lnk2" onclick="openMoveCat()">другому персонажу</button><button class="lnk2" onclick="delCat()">удалить полку</button></div>`}
   else if(V==='fav'){LIST=S.items.filter(i=>i.fav);title='Любимое';kick='Весь гардероб · все герои';back="go('home')"}
   else if(V==='find'){LIST=itemsOf(charId);title=F.q?'Поиск':'Все образы';kick='Архив · '+c.name;back="go('shelf')";tools2=`<div class="acts l ed"><button class="lnk2" onclick="toggleSel()">${selOn?'отменить выбор':'выбрать'}</button></div>`}
   else{LIST=S.items.filter(i=>!favAll||i.fav);title=favAll?'Любимое':'Все образы';kick='Весь гардероб · все герои';back="go('home')"}
@@ -2155,7 +2152,7 @@ body #wdSmartImport button{min-height:34px;padding:7px 12px;font:600 13px/1.3 sy
 body #wdSmartImport textarea,body #wdSmartImport input,body #wdSmartImport select{color:var(--tx);background:var(--card);border:1px solid var(--bd);font:14px/1.4 system-ui,sans-serif}
 </style>
 <script>document.body.classList.add("wd-original-surface");</script>
-<link rel="stylesheet" href="wardrobe-ui.css?v=3">
+<link rel="stylesheet" href="wardrobe-ui.css?v=4">
 <!-- Wardrobe 2.1: bulk upload -->
 <style>
 #wdBulk{width:min(94vw,880px);max-width:880px;max-height:90vh;max-height:90dvh;padding:0;overflow:auto;scrollbar-width:thin}
@@ -2186,14 +2183,13 @@ body #wdSmartImport textarea,body #wdSmartImport input,body #wdSmartImport selec
  get('wbMode').onclick=()=>{one=!one;draw()};get('wbPrev').onclick=()=>{current--;draw()};get('wbNext').onclick=()=>{current++;draw();get('wbList').querySelector('textarea')?.focus()};get('wbPasteToggle').onclick=()=>{get('wbPaste').hidden=!get('wbPaste').hidden;if(!get('wbPaste').hidden)get('wbPasteText').focus()};get('wbPasteClose').onclick=()=>get('wbPaste').hidden=true;
  get('wbSmart').onclick=()=>{if(busy)return;window.openWardrobeSmartImport(entries.map(e=>({key:e.key,img:e.url,name:e.outfitName||'',desc:e.desc,naiPrompt:e.naiPrompt||''})),async mapped=>{for(const p of mapped){const e=entries.find(x=>x.key===p.target.key);if(!e)throw Error('Очередь фотографий изменилась');}for(const p of mapped){const e=entries.find(x=>x.key===p.target.key);if(p.desc!==undefined)e.desc=p.desc;if(p.naiPrompt!==undefined)e.naiPrompt=p.naiPrompt;if(p.name)e.outfitName=p.name}draw();status(`Заполнено нарядов: ${mapped.length}. Пустые поля не изменены.`);return true})};
  get('wbApply').onclick=()=>{const raw=get('wbPasteText').value.replace(/\r\n?/g,'\n');if(!raw.trim())return status('Вставь хотя бы одно описание.',true);const parts=raw.split(/^\s*---+\s*$/m).map(s=>s.trim());if(parts.length>entries.length)return status(`Описаний ${parts.length}, фотографий ${entries.length}. Убери лишние описания.`,true);if(parts.some((p,i)=>entries[i].desc.trim()&&p!==entries[i].desc.trim())&&!confirm('Заменить уже заполненные описания?'))return;parts.forEach((p,i)=>entries[i].desc=p);get('wbPaste').hidden=true;draw();status(`Распределено описаний: ${parts.length} из ${entries.length}.`)};
- get('wbSave').onclick=async()=>{if(busy||!can()||!entries.length)return;const cat=get('wbCat').value;if(!S.cats.some(x=>x.id===cat))return status('Выбери существующую категорию.',true);let stamp=Date.now();const used=new Set([...S.items,...(S.trash||[]),...(S.drafts||[])].map(x=>x.id));const batch=entries.map(e=>{while(used.has('i'+stamp))stamp++;const id='i'+stamp++;used.add(id);return {id,cat,desc:e.desc.trim(),img:e.url,fav:false,...(e.naiPrompt?.trim()?{naiPrompt:e.naiPrompt.trim()}:{}),...(e.outfitName?.trim()?{name:e.outfitName.trim()}:{})}});const asDraft=!!$('w26AsDraft')?.checked;const next=asDraft?{...S,drafts:[...(S.drafts||[]),...batch]}:{...S,items:[...S.items,...batch]};busy=true;draw();status('Сохраняю фотографии в браузере…');try{if(!await bridge.saveCatalogExact(next))throw Error('Не удалось сохранить')}catch(err){busy=false;draw();return status('Не удалось сохранить: '+(err.message||err.name||'ошибка хранилища')+'. Фотографии и описания остались в этом окне.',true)}loadCatalog();const n=batch.length;entries=[];busy=false;d.close();render();toast(`${asDraft?'В черновиках':'Добавлено'}: ${n}. Не забудь сохранить на GitHub.`)};
+ get('wbSave').onclick=async()=>{if(busy||!can()||!entries.length)return;const cat=get('wbCat').value;if(!S.cats.some(x=>x.id===cat))return status('Выбери существующую категорию.',true);let stamp=Date.now();const used=new Set([...S.items,...(S.trash||[]),...(S.drafts||[])].map(x=>x.id));const batch=entries.map(e=>{while(used.has('i'+stamp))stamp++;const id='i'+stamp++;used.add(id);return {id,cat,desc:e.desc.trim(),img:e.url,fav:false,...(e.naiPrompt?.trim()?{naiPrompt:e.naiPrompt.trim()}:{}),...(e.outfitName?.trim()?{name:e.outfitName.trim()}:{})}});const next={...S,items:[...S.items,...batch]};busy=true;draw();status('Сохраняю фотографии в браузере…');try{if(!await bridge.saveCatalogExact(next))throw Error('Не удалось сохранить')}catch(err){busy=false;draw();return status('Не удалось сохранить: '+(err.message||err.name||'ошибка хранилища')+'. Фотографии и описания остались в этом окне.',true)}loadCatalog();const n=batch.length;entries=[];busy=false;d.close();render();toast(`Добавлено: ${n}. Не забудь сохранить на GitHub.`)};
  // All existing plus buttons call openAdd. Reuse that entry point for one or many files.
  openAdd=function(cat){if(!can())return;entries=[];current=0;one=false;busy=false;fillChars(cat);status();draw();d.showModal()};
 })();
 </script>
 <script>
 (function(){
-const bulk=document.getElementById('wdBulk');if(bulk){const label=document.createElement('label');label.className='wd-card-tools';const cb=document.createElement('input');cb.type='checkbox';cb.id='w26AsDraft';label.append(cb,document.createTextNode('Сохранить как черновики'));bulk.querySelector('.wb-foot').before(label);const prev=openAdd;openAdd=function(cat){cb.checked=false;prev(cat)}}
 const box=document.createElement('dialog');box.id='wdArchiveActions';box.className='wd-local-dialog';document.body.append(box);
 const el=(tag,txt)=>{const x=document.createElement(tag);if(txt!=null)x.textContent=txt;return x};
 const button=(txt,fn)=>{const b=el('button',txt);b.type='button';b.onclick=fn;return b};
@@ -2204,12 +2200,15 @@ function list(ids){const set=new Set(ids);return S.items.filter(i=>set.has(i.id)
 function meta(ids){const items=list(ids);if(!items.length)return;const body=panel('Теги и NovelAI');const t=el('textarea');t.placeholder='Теги через запятую';if(items.length===1)t.value=(items[0].tags||[]).join(', ');body.append(t);let p,name;if(items.length===1){name=el('input');name.placeholder='Название';name.value=items[0].name||'';p=el('textarea');p.placeholder='NovelAI Prompt';p.value=items[0].naiPrompt||items[0].nai||'';body.append(name,p)}body.append(button('Сохранить',async()=>{const set=new Set(ids),tags=[...new Set(t.value.split(/[,;\n]+/).map(x=>x.trim()).filter(Boolean))].slice(0,60);if(await save({...S,items:S.items.map(i=>!set.has(i.id)?i:items.length===1?{...i,tags,name:name.value.trim(),nai:p.value.trim(),naiPrompt:p.value.trim()}:{...i,tags:[...new Set([...(i.tags||[]),...tags])]})}))box.close()}))}
 function descriptions(ids){const body=panel('Редактировать описания');const items=list(ids),values=new Map();for(const i of items){const t=el('textarea');t.value=i.desc||'';t.placeholder='Описание';const r=el('div');r.className='wd-local-outfit';const im=el('img');im.src=i.img;r.append(im,t);body.append(r);values.set(i.id,t)}body.append(button('Сохранить',async()=>{if(await save({...S,items:S.items.map(i=>values.has(i.id)?{...i,desc:values.get(i.id).value.trim()}:i)}))box.close()}))}
 async function relocate(ids,kind){const items=list(ids);if(!items.length||!confirm(kind==='drafts'?'Перенести в черновики?':'Перенести в корзину?'))return;const set=new Set(ids),records=kind==='trash'?items.map(i=>({...i,deletedAt:Date.now(),deletedCatName:catName(i.cat)})):items;if(await save({...S,items:S.items.filter(i=>!set.has(i.id)),[kind]:[...(S[kind]||[]),...records]})){box.close();sel.clear();selOn=false;if(!$('det').hidden)closeDet();else render()}}
-window.wdArchiveActions=ids=>{if(!can()||!ids.length)return;const body=panel('Действия с нарядами');const items=list(ids);body.append(el('p','Выбрано: '+items.length));for(const [label,fn] of [['Умный импорт',()=>{box.close();window.smartImportExisting(items)}],['Теги / NovelAI',()=>meta(ids)],['Редактировать описания',()=>descriptions(ids)],['В избранное',async()=>{if(await save({...S,items:S.items.map(i=>ids.includes(i.id)?{...i,fav:true}:i)}))box.close()}],['Убрать из избранного',async()=>{if(await save({...S,items:S.items.map(i=>ids.includes(i.id)?{...i,fav:false}:i)}))box.close()}],['Копировать описания',async()=>{try{await navigator.clipboard.writeText(items.map(i=>i.desc||'').join('\n\n---\n\n'));toast('Скопировано')}catch(e){toast('Не удалось скопировать')}}],['В черновики',()=>relocate(ids,'drafts')],['В корзину',()=>relocate(ids,'trash')]])body.append(button(label,fn))};
-const tools=el('div');tools.className='wd-card-tools ed';$('naiB').before(tools);tools.append(button('Умный импорт',()=>{flush();window.smartImportExisting([item()])}),button('Теги / NovelAI',()=>{flush();meta([openId])}),button('Изменить описание',()=>{flush();descriptions([openId])}),button('В черновики',()=>{flush();relocate([openId],'drafts')}));
+window.wdArchiveActions=ids=>{if(!can()||!ids.length)return;const body=panel('Действия с нарядами');const items=list(ids);body.append(el('p','Выбрано: '+items.length));for(const [label,fn] of [['Умный импорт',()=>{box.close();window.smartImportExisting(items)}],['Теги / NovelAI',()=>meta(ids)],['Редактировать описания',()=>descriptions(ids)],['В избранное',async()=>{if(await save({...S,items:S.items.map(i=>ids.includes(i.id)?{...i,fav:true}:i)}))box.close()}],['Убрать из избранного',async()=>{if(await save({...S,items:S.items.map(i=>ids.includes(i.id)?{...i,fav:false}:i)}))box.close()}],['Копировать описания',async()=>{try{await navigator.clipboard.writeText(items.map(i=>i.desc||'').join('\n\n---\n\n'));toast('Скопировано')}catch(e){toast('Не удалось скопировать')}}],['В корзину',()=>relocate(ids,'trash')]])body.append(button(label,fn))};
+const tools=el('div');tools.className='wd-card-tools ed';$('naiB').before(tools);tools.append(button('Умный импорт',()=>{flush();window.smartImportExisting([item()])}),button('Теги / NovelAI',()=>{flush();meta([openId])}),button('Изменить описание',()=>{flush();descriptions([openId])}));
 const photo=el('input');photo.type='file';photo.accept='image/*';photo.hidden=true;tools.append(photo,button('Заменить фото',()=>photo.click()));photo.onchange=()=>{const f=photo.files[0],id=openId;if(!f)return;shrink(f,1800,async img=>{if(!confirm('Заменить фотографию наряда?'))return;flush();await save({...S,items:S.items.map(i=>i.id===id?{...i,img}:i)});photo.value=''})};
 })();
 </script>
 <script>for(const id of ['vDesc','vNai'])$(id).addEventListener('input',fit);</script>
 <link rel="stylesheet" href="wardrobe-maison.css?v=1">
+<script>
+{const coverEditor=WardrobeCoverEditor.create({state:()=>S,can,toast,save:async c=>{if(!await bridge.saveCatalogExact({...S,cats:S.cats.map(x=>x.id===c.id?c:x)}))return false;loadCatalog();return true}});renCat=function(){coverEditor.open(catId)}}
+</script>
 </body>
 </html>
