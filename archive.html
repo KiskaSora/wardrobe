@@ -789,6 +789,23 @@ body.select .hs .cap .acts{display:flex;gap:12px;flex-wrap:wrap}
 #dArchiveArt input[type=range]{width:100%}
 @media(max-width:600px){body .wd-global-nav button,body.oly .wd-global-nav button{font-size:9px;white-space:normal}body.select .hs .cap{bottom:92px}body.select .hs .glob{bottom:75px}}
 </style>
+<style id="wd-archive-performance-v1">
+body.select .hs .hero-side{position:absolute;top:clamp(62px,10vh,100px);bottom:max(86px,calc(env(safe-area-inset-bottom) + 82px));right:clamp(14px,5vw,80px);width:min(35vw,380px);display:flex;flex-direction:column;justify-content:center;gap:14px;min-height:0;z-index:4}
+body.select .hs .hero-side .menu{position:static;transform:none;min-height:0;max-height:100%;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:clamp(5px,1.3vh,14px);padding:6px 6px 6px 14px;scrollbar-width:thin;scrollbar-color:#e8d5b966 transparent}
+body.select .hs .hero-side .mi{flex:none;min-height:clamp(28px,5.3vh,46px)}
+body.select .hs .hero-side .mi .ic{width:clamp(28px,5.2vh,42px);height:clamp(28px,5.2vh,42px);backdrop-filter:none}
+body.select .hs .hero-side .glob{position:static;flex:none;display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px 14px;border-top:1px solid #e8d5b92b;padding:10px 6px 0}
+body.select .hs .hero-side .glob button{white-space:nowrap;font-size:clamp(9px,1.05vw,12px)}
+body.select .hs .line{display:none}
+body.select .hs .cap{max-width:min(55vw,560px);bottom:max(92px,calc(env(safe-area-inset-bottom) + 88px))}
+body.select .hs .cap h1{font-size:clamp(36px,7vw,110px);overflow-wrap:anywhere}
+body.select .hs .pic{filter:none;transition:opacity .28s ease}
+body.select .hs .grain{display:none}
+body.select .hs .vig{background:linear-gradient(90deg,rgba(18,13,9,.12),transparent 40%,rgba(18,13,9,.58)),linear-gradient(0deg,rgba(18,13,9,.72),transparent 42%)}
+.it .ph{overflow:hidden}.it .ph img{display:block;width:100%;height:100%;object-fit:cover}
+@media(max-width:640px){body.select .hs .hero-side{right:10px;width:43vw;top:62px;bottom:80px;gap:8px}body.select .hs .hero-side .menu{gap:7px;padding-left:4px}body.select .hs .hero-side .mi{gap:6px}body.select .hs .hero-side .mi .t{font-size:clamp(12px,3.8vw,18px);overflow-wrap:anywhere}body.select .hs .hero-side .glob{gap:6px;justify-content:flex-end}body.select .hs .cap{left:12px;max-width:49vw;bottom:86px}body.select .hs .cap h1{font-size:clamp(28px,9vw,54px)}body.select .hs .cap .st{gap:4px}}
+@media(prefers-reduced-motion:reduce){body.select .hs .pic,.hs .mi,.fade{transition:none!important;animation:none!important}}
+</style>
 </head>
 <body class="select">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -1386,12 +1403,8 @@ async function pull(silent){
 const qs=s=>document.querySelector(s),qsa=s=>[...document.querySelectorAll(s)];
 const pad=n=>String(n).padStart(2,'0');
 function fld(desc,name){const m=String(desc||'').match(new RegExp(name.replace(/[/]/g,'\\/')+':\\s*([^]*?)(?=\\s[A-Z][a-zA-Z /]+:|$)'));return m?m[1].trim():''}
-const HAS_HERO=new Set();
-const HERO_NO=new Set(),PROBED=new Set();
-// any hero can get a still-life: put heroes/<character id>.jpg next to the site; until it loads, the portrait is used
-function probeHeroes(){(S.chars||[]).forEach(c=>{if(HAS_HERO.has(c.id)||HERO_NO.has(c.id)||PROBED.has(c.id))return;PROBED.add(c.id);const im=new Image();
-  im.onload=()=>{HAS_HERO.add(c.id);if($('det').hidden)render()};im.onerror=()=>HERO_NO.add(c.id);im.src='heroes/'+c.id+'.jpg'})}
-const heroImg=c=>!c?'':HAS_HERO.has(c.id)?'heroes/'+c.id+'.jpg':(c.img||'');
+// Use explicit artwork metadata; avoid speculative requests for missing hero files.
+const heroImg=c=>c?.heroImage||c?.img||'';
 const archiveImage=c=>c?.archiveArt?.img||heroImg(c);
 const archiveFocus=v=>Number.isFinite(Number(v))?Math.max(0,Math.min(100,Number(v))):50;
 const archiveArtStyle=c=>`background-image:url('${archiveImage(c)}');background-position:${archiveFocus(c.archiveArt?.x??50)}% ${archiveFocus(c.archiveArt?.y??20)}%;background-size:${c.archiveArt?.fit==='contain'?'contain':'cover'}`;
@@ -1410,7 +1423,7 @@ function setQ(v){F.q=v.trim().toLowerCase();drawGrid()}
 function clrQ(){F.q='';const q=$('q');if(q)q.value='';drawGrid()}
 function toggleCol(k){F.c.has(k)?F.c.delete(k):F.c.add(k);qsa('.tag').forEach(b=>b.classList.toggle('on',F.c.has(b.dataset.c)));drawGrid()}
 function resetF(){clearF();render()}
-function setAtmo(ch){const c=S.chars.find(x=>x.id===ch);const u=THM==='arc'?archiveImage(c):heroImg(c);$('atmo').style.backgroundImage=u?`url('${u}')`:'none'}
+function setAtmo(ch){const c=S.chars.find(x=>x.id===ch);const u=THM==='arc'?(V==='home'?'':archiveImage(c)):heroImg(c);const bg=u?`url(${JSON.stringify(u)})`:'none';if($('atmo').style.backgroundImage!==bg)$('atmo').style.backgroundImage=bg}
 
 /* ---------- routing: the hash always mirrors V / charId / catId ---------- */
 function hashFor(){switch(V){case 'shelf':return '#/h/'+charId;case 'cat':return '#/s/'+catId;case 'fav':return '#/fav/'+charId;case 'find':return '#/find/'+charId;case 'all':return favAll?'#/favall':'#/all';default:return '#/'}}
@@ -1446,7 +1459,7 @@ function refreshTiles(){const g=$('g');if(g)drawGrid();else render()}
 
 /* ---------- render ---------- */
 function render(){
-  probeHeroes();mode();document.body.classList.toggle('so',selOn);$('sb').hidden=!selOn;$('sbn').textContent=sel.size;
+  mode();document.body.classList.toggle('so',selOn);$('sb').hidden=!selOn;$('sbn').textContent=sel.size;
   if(!['home','all'].includes(V)&&!S.chars.find(c=>c.id===charId)){V='home';charId=null}
   if(V==='cat'&&!S.cats.find(c=>c.id===catId))V=charId?'shelf':'home';
   const sky=THM==='sky',oly=THM==='oly'||sky;document.body.classList.toggle('oly',oly);document.body.classList.toggle('sky',sky);document.body.classList.toggle('inner',oly&&V!=='home');
@@ -1466,17 +1479,34 @@ function vHeroes(){
   if(!H.length){$('view').innerHTML=`<div class="hs"><div class="hs-empty empty" style="position:absolute;inset:0;display:grid;place-content:center">Здесь пока пусто.<button class="pbtn pri ed" style="background:var(--ink);color:var(--dark)" onclick="openCh()">+ добавить героя</button></div>${tools()}</div>`;return}
   let k=Math.max(0,H.findIndex(c=>c.id===charId));
   $('view').innerHTML=`<div class="hs">
-    ${H.map((c,i)=>`<div class="pic" data-i="${i}" style="${archiveArtStyle(c)}"></div>`).join('')}
+    <div class="pic" data-layer="0"></div><div class="pic" data-layer="1"></div>
     <div class="grain grainbg"></div><div class="vig"></div>
     <div class="top"><span class="x">✕</span><b>Выбор героя</b></div>
     ${tools()}
-    <div class="line"></div>
-    <div class="menu">${H.map((c,i)=>`<div class="mi" data-i="${i}"><div><span class="t">${esc(c.name)}</span><span class="s">${H_(c.id).s}</span></div><div class="ic">${SV(H_(c.id).ic)}</div></div>`).join('')}</div>
-    <div class="cap" id="cap"></div>
-    <div class="glob"><button class="lnk2" onclick="go('all')">все образы</button><button class="lnk2" onclick="openFavAll()">любимое</button><button class="lnk2 ed" onclick="openCh()">+ герой</button></div></div>`;
+    <div class="hero-side"><div class="menu">${H.map((c,i)=>`<div class="mi" data-i="${i}"><div><span class="t">${esc(c.name)}</span><span class="s">${H_(c.id).s}</span></div><div class="ic">${SV(H_(c.id).ic)}</div></div>`).join('')}</div>
+    <div class="glob"><button class="lnk2" onclick="go('all')">все образы</button><button class="lnk2" onclick="openFavAll()">любимое</button><button class="lnk2 ed" onclick="openCh()">+ герой</button></div></div><div class="cap" id="cap"></div></div>`;
+  const layers=qsa('.hs .pic'),menu=qs('.hs .menu'),rows=qsa('.hs .mi');
+  let activeLayer=-1,shownId='',imageTicket=0;
+  function showHeroArt(c){
+    if(shownId===c.id)return;shownId=c.id;
+    const ticket=++imageTicket,src=archiveImage(c);
+    const apply=()=>{
+      if(ticket!==imageTicket||!layers[0].isConnected)return;
+      const previous=activeLayer;activeLayer=previous===0?1:0;const p=layers[activeLayer];
+      p.style.backgroundImage=src?'url('+JSON.stringify(src)+')':'none';
+      p.style.backgroundPosition=archiveFocus(c.archiveArt?.x??50)+'% '+archiveFocus(c.archiveArt?.y??20)+'%';
+      p.style.backgroundSize=c.archiveArt?.fit==='contain'?'contain':'cover';
+      p.classList.add('on');
+      if(previous>=0){const old=layers[previous];old.classList.remove('on');setTimeout(()=>{if(!old.classList.contains('on'))old.style.backgroundImage='none'},320)}
+    };
+    if(!src){apply();return}
+    const im=new Image();im.decoding='async';im.src=src;
+    if(im.complete&&im.naturalWidth)apply();else if(im.decode)im.decode().then(apply,apply);else{im.onload=apply;im.onerror=apply}
+  }
   const pickH=i=>{k=(i+H.length)%H.length;const c=H[k],h=H_(c.id);charId=c.id;
-    qsa('.hs .pic').forEach(p=>p.classList.toggle('on',+p.dataset.i===k));
-    qsa('.hs .mi').forEach(p=>p.classList.toggle('on',+p.dataset.i===k));
+    showHeroArt(c);
+    rows.forEach(p=>p.classList.toggle('on',+p.dataset.i===k));
+    const selected=rows[k];if(selected){const a=selected.getBoundingClientRect(),b=menu.getBoundingClientRect();if(a.top<b.top)menu.scrollTop-=b.top-a.top;else if(a.bottom>b.bottom)menu.scrollTop+=a.bottom-b.bottom;}
     const n=itemsOf(c.id).length,nc=catsOf(c.id).length;
     $('cap').innerHTML=`<div class="fade"><div class="no">Герой ${pad(k+1)} / ${pad(H.length)}</div>
       <h1>${esc(c.name)}</h1><div class="mood">${h.mood}</div>
@@ -1487,9 +1517,9 @@ function vHeroes(){
   qsa('.hs .mi').forEach(m=>m.onclick=()=>{const i=+m.dataset.i;i===k?enterChar(H[k].id):pickH(i)});
   $('cap').onclick=()=>enterChar(H[k].id);
   const hs=qs('.hs');let sy=null,sx=null;
-  hs.ontouchstart=e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY};
+  hs.ontouchstart=e=>{if(e.target.closest('.hero-side,.tools,button')){sy=null;return}sx=e.touches[0].clientX;sy=e.touches[0].clientY};
   hs.ontouchend=e=>{if(sy==null)return;const dy=e.changedTouches[0].clientY-sy,dx=e.changedTouches[0].clientX-sx,d=Math.abs(dy)>Math.abs(dx)?dy:dx;sy=null;if(Math.abs(d)>50)pickH(k+(d<0?1:-1))};
-  let wl=0;hs.onwheel=e=>{const t=Date.now();if(t-wl<700)return;wl=t;pickH(k+(e.deltaY>0?1:-1))};
+  let wl=0;hs.onwheel=e=>{if(e.target.closest('.hero-side,.tools'))return;const t=Date.now();if(t-wl<350||Math.abs(e.deltaY)<2)return;wl=t;pickH(k+(e.deltaY>0?1:-1))};
   onresize=null;
 }
 
@@ -1702,7 +1732,7 @@ function oChar(){
 
 /* ---------- 3. lists: a shelf, favourites, search, everything ---------- */
 function card(i){const on=selOn&&sel.has(i.id);
-  return `<div class="it paper${on?' sel':''}" onclick="${selOn?`pick('${i.id}',this)`:`openItem('${i.id}')`}"><div class="ph photo" style="background-image:url('${i.img}')"></div>${isNew(i)&&!selOn?'<div class="nw">NEW</div>':''}${i.fav&&!selOn?'<div class="fv">♥</div>':''}${selOn?`<div class="ck">${on?ICON('check'):''}</div>`:''}<div class="cap">${esc(fld(i.desc,'Main color')||ttl(i)||catName(i.cat))}</div></div>`}
+  return `<div class="it paper${on?' sel':''}" onclick="${selOn?`pick('${i.id}',this)`:`openItem('${i.id}')`}"><div class="ph photo"><img src="${esc(i.img||'')}" alt="" loading="lazy" decoding="async"></div>${isNew(i)&&!selOn?'<div class="nw">NEW</div>':''}${i.fav&&!selOn?'<div class="fv">♥</div>':''}${selOn?`<div class="ck">${on?ICON('check'):''}</div>`:''}<div class="cap">${esc(fld(i.desc,'Main color')||ttl(i)||catName(i.cat))}</div></div>`}
 function drawGrid(){const g=$('g');if(!g)return;const f=LIST.filter(match);
   const add=V==='cat'&&!filterOn()?`<button class="addt ed" onclick="openAdd('${catId}')" aria-label="Добавить образ">+</button>`:'';
   g.innerHTML=add+f.map(card).join('')+(f.length||add?'':`<div class="empty">${filterOn()?'Ничего не нашлось (；´∀｀)':V==='fav'||favAll?'Здесь будут образы, отмеченные сердечком.':'Пока пусто.'}</div>`);
