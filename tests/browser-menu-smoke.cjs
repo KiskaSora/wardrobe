@@ -40,6 +40,18 @@ async function run(browser,viewport){
   assert.ok(await scope.locator('button[aria-label="Тема"]').isVisible());
   assert.ok(await scope.locator('button[aria-label="Меню гардероба"]').isVisible());
  }
+ async function checkMissing(){
+  await tab('home');
+  await page.locator('.mh-stat').filter({hasText:'Без описания'}).click();
+  const next=await surface();
+  const filter=next.scope.locator('.wd-completion-tools button').filter({hasText:'Без описания'});
+  await filter.waitFor({state:'visible'});
+  assert.equal(await filter.getAttribute('aria-pressed'),'true');
+  if(next.frame){assert.match(await page.locator('#originalArchive iframe').getAttribute('src'),/all\/missing/);await next.scope.locator('#g').waitFor({state:'visible'})}
+  else await page.locator('#main .gr').waitFor({state:'visible'});
+  await next.scope.locator('.wd-completion-tools button').filter({hasText:/^Все$/}).click();
+  assert.equal(await next.scope.locator('.wd-completion-tools button').filter({hasText:/^Все$/}).getAttribute('aria-pressed'),'true');
+ }
  async function checkTools(){
   const {scope}=await surface();
   await scope.locator('button[aria-label="Меню гардероба"]').click();
@@ -64,7 +76,7 @@ async function run(browser,viewport){
    await checkNav();await tab('characters');
    if(original(id))await page.locator('#originalArchive[open]').waitFor({state:'visible'});
    await checkNav();await tab('shelf');await checkNav();
-   await checkTools();await tab('fav');await checkNav();
+   await checkTools();await checkMissing();await tab('fav');await checkNav();
    await tab('looks');await checkNav();
    await tab('home');await checkNav();
    console.log(viewport.width+' × '+viewport.height+' '+name+': passed');
