@@ -1444,7 +1444,7 @@ function navTo(h){if(location.hash===h)route();else location.hash=h}
 function go(v,c){selOn=false;sel.clear();
   if(v==='fav'){openFavAll();return}
   if(v==='chars'||v==='home'){clearF();v='home';favAll=false}
-  if(v!=='all')favAll=false;
+  favAll=false;
   if(['shelf','fav','find','cat'].includes(v)&&!charId)v='home';
   if(v==='shelf'||v==='fav')clearF();
   if(c)catId=c;V=v;navTo(hashFor())}
@@ -1471,7 +1471,7 @@ function refreshTiles(){const g=$('g');if(g)drawGrid();else render()}
 
 /* ---------- render ---------- */
 function render(){
-  mode();document.body.classList.toggle('so',selOn);$('sb').hidden=!selOn;$('sbn').textContent=sel.size;
+  WardrobeThemeMenu.close();mode();document.body.classList.toggle('so',selOn);$('sb').hidden=!selOn;$('sbn').textContent=sel.size;
   if(!['home','all'].includes(V)&&!S.chars.find(c=>c.id===charId)){V='home';charId=null}
   if(V==='cat'&&!S.cats.find(c=>c.id===catId))V=charId?'shelf':'home';
   const sky=THM==='sky',oly=THM==='oly'||sky;document.body.classList.toggle('oly',oly);document.body.classList.toggle('sky',sky);document.body.classList.toggle('inner',oly&&V!=='home');
@@ -1557,7 +1557,7 @@ function vChar(){
   const body=!n?`<div class="empty" style="padding:70px 0">Полок пока нет (・・ )?<button class="pbtn ed" style="color:var(--ink);border-color:var(--ink)" onclick="addCat()">+ создать полку</button></div>`:BV==='w'?wallHtml(cs):spinesHtml(cs);
   const fresh=itemsOf(charId).slice(-12).reverse();
   $('view').innerHTML=head+body+`<main>
-    <form class="find" style="margin-top:34px" onsubmit="event.preventDefault();F.q=$('hq').value.trim().toLowerCase();F.c.clear();go('find')"><input id="hq" placeholder="найти образ: кружево, корсет, красное…" autocomplete="off" data-lpignore="true" data-form-type="other"><button class="go">искать →</button></form>
+    <form class="find" style="margin-top:34px" onsubmit="event.preventDefault();F.q=$('hq').value.trim().toLowerCase();F.c.clear();go('find')"><input id="hq" placeholder="Найти образ, коллекцию или промпт…" autocomplete="off" data-lpignore="true" data-form-type="other"><button class="go">искать →</button></form>
     ${n?`<div class="sec c"><div class="ln"></div>${SPRIG}<h2>Все полки</h2>${SPRIG}<div class="ln"></div></div>
     <div class="shelves">${cs.map(x=>`<div class="sh" onclick="go('cat','${x.id}')"><div class="ph" style="background-image:url('${kCover(x)}')"></div>
       <div class="lb"><b>${esc(x.name)}</b><span>${kItems(x).length} ${pl(kItems(x).length,'образ','образа','образов')}</span></div></div>`).join('')}</div>`:''}
@@ -1733,7 +1733,7 @@ function oChar(){
     extra:`<div class="o-acts ed" style="pointer-events:auto"><button class="lnk2" onclick="openCh('${c.id}')">изменить героя</button><button class="lnk2" onclick="addCat()">+ новая полка</button></div>`});
   const fresh=itemsOf(charId).slice(-12).reverse();
   $('view').innerHTML=f.html+`<main>
-    <form class="find" style="margin-top:8px" onsubmit="event.preventDefault();F.q=$('hq').value.trim().toLowerCase();F.c.clear();go('find')"><input id="hq" placeholder="Найти образ: кружево, корсет, красное…" autocomplete="off" data-lpignore="true" data-form-type="other"><button class="go">Найти</button></form>
+    <form class="find" style="margin-top:8px" onsubmit="event.preventDefault();F.q=$('hq').value.trim().toLowerCase();F.c.clear();go('find')"><input id="hq" placeholder="Найти образ, коллекцию или промпт…" autocomplete="off" data-lpignore="true" data-form-type="other"><button class="go">Найти</button></form>
     ${cs.length?`<div class="sec c"><div class="ln"></div><h2>Все полки</h2><div class="ln"></div></div><div class="shelves">${cs.map(x=>`<div class="sh" onclick="go('cat','${x.id}')"><div class="ph" style="background-image:url('${kCover(x)}')"></div><div class="lb"><b>${esc(x.name)}</b><span>${kItems(x).length} ${pl(kItems(x).length,'образ','образа','образов')}</span></div></div>`).join('')}</div>`
       :`<div class="empty" style="padding:40px 0">Полок пока нет (・・ )?<button class="pbtn ed" onclick="addCat()">+ создать полку</button></div>`}
     ${fresh.length?`<div class="sec c"><div class="ln"></div><h2>Новое у ${esc(c.name)}</h2><div class="ln"></div></div><div class="grid">${fresh.map(card).join('')}</div>`:''}</main>`;
@@ -1893,7 +1893,7 @@ function sChar(){
   const fresh=itemsOf(charId).slice(-12).reverse();
   $('view').innerHTML=zCollage(c)+`<div class="zvs ed">${Object.entries(VIBES).map(([k,x])=>`<button class="${k===v?'on':''}" onclick="setVibe('${k}')">${x.n}</button>`).join('')}<button onclick="openCh('${c.id}')">изменить героя</button><button onclick="addCat()">+ полка</button></div>
   <main class="v-${v}">
-    <form class="find" style="margin-top:22px" onsubmit="event.preventDefault();F.q=$('hq').value.trim().toLowerCase();F.c.clear();go('find')"><input id="hq" placeholder="Найти образ: кружево, корсет, красное…" autocomplete="off" data-lpignore="true" data-form-type="other"><button class="go">Найти</button></form>
+    <form class="find" style="margin-top:22px" onsubmit="event.preventDefault();F.q=$('hq').value.trim().toLowerCase();F.c.clear();go('find')"><input id="hq" placeholder="Найти образ, коллекцию или промпт…" autocomplete="off" data-lpignore="true" data-form-type="other"><button class="go">Найти</button></form>
     ${cs.length?`<div class="sec c"><div class="ln"></div><h2>${esc(VIBES[v].shelf)}</h2><div class="ln"></div></div>${zShelves(c,cs)}`
       :`<div class="empty" style="padding:40px 0">Полок пока нет (・・ )?<button class="pbtn ed" onclick="addCat()">+ создать полку</button></div>`}
     ${fresh.length?`<div class="sec c"><div class="ln"></div><h2>Новое у ${esc(c.name)}</h2><div class="ln"></div></div><div class="grid">${fresh.map(card).join('')}</div>`:''}</main>`;
