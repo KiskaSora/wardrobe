@@ -84,11 +84,11 @@ test('showcase settings are shared without resetting theme',()=>{
  assert.equal(m.window.wardrobeArchive.showcaseEnabled(),false);assert.equal(m.TH.view,'sky');
  m.window.wardrobeArchive.setShowcase(true);assert.equal(m.window.wardrobeArchive.showcaseEnabled(),true);
 });
-test('all six archive navigation destinations exist and standalone Persona 5 is not loaded',()=>{
+test('all five archive navigation destinations exist and standalone Persona 5 is not loaded',()=>{
  const archive=fs.readFileSync(path.join(__dirname,'../archive.html'),'utf8');
  const index=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
  const living=fs.readFileSync(path.join(__dirname,'../living-archive.js'),'utf8');
- assert.deepEqual([...archive.matchAll(/data-section="([^"]+)"/g)].map(m=>m[1]),['home','characters','shelf','fav','looks','showcase']);
+ assert.deepEqual([...archive.matchAll(/data-section="([^"]+)"/g)].map(m=>m[1]),['home','characters','shelf','fav','looks']);
  assert.doesNotMatch(index,/<script[^>]+src="phantom-vinyl\.js/);
  assert.match(living,/\['vinyl','Виниловые альбомы'\]/);
  assert.match(index,/\$\('nShelf'\)\.hidden=\$\('nFav'\)\.hidden=false/);
@@ -109,4 +109,21 @@ test('all catalog views use global favorites rather than per-character lists',()
  assert.ok(archive.includes("if(section==='fav'){openFavAll();return}"));
  assert.ok(archive.includes("if(V==='fav'||(V==='all'&&favAll))LIST=S.items.filter(i=>i.fav)"));
  assert.ok(archive.includes("V='all';favAll=true;charId=p[1]"));
+});
+
+test('showcases live only on the homepage, with all magazines and compact custom shelves',()=>{
+ const archive=fs.readFileSync(path.join(__dirname,'../archive.html'),'utf8');
+ const index=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
+ const living=fs.readFileSync(path.join(__dirname,'../living-archive.js'),'utf8');
+ assert.doesNotMatch(archive,/data-section="showcase"/);
+ assert.doesNotMatch(living,/navButton\.id='nLivingShowcase'/);
+ assert.ok(index.includes("if(view==='showcase')view='home'"));
+ assert.ok(living.includes("const keys=api.state().cats.map(c=>'cover:'+c.id)"));
+ assert.ok(living.includes("shelf.append(shelfRow('Все журналы',keys,data.shelfLayout))"));
+ assert.ok(living.includes("for(const e of data.exhibits)if(e.entries.some(source))"));
+ assert.ok(living.includes("overview.append(shelf)"));
+ assert.ok(living.includes("if(!showcaseEnabled())return"));
+ assert.ok(living.includes("shelfLayout:shelfFormat(x.shelfLayout)"));
+ assert.ok(living.includes("['vinyl','Винил']"));
+ assert.ok(living.includes("wd-shelf-track"));
 });
