@@ -154,7 +154,7 @@ dialog{border:1px solid var(--bd);box-shadow:0 20px 60px rgba(0,0,0,.45)}
 <link rel="stylesheet" href="wardrobe-themes.css?v=6">
 <link rel="stylesheet" href="wardrobe-theme-menu.css?v=2">
 <script src="wardrobe-thumbnails.js"></script>
-<script src="wardrobe-performance.js?v=1"></script>
+<script src="wardrobe-performance.js?v=2"></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -916,13 +916,13 @@ body[data-new-style="off"] .nw{display:none}
      for(let y=0;y<32;y++)for(let x=0;x<32;x++){if(x>1&&x<30&&y>1&&y<30)continue;const p=(y*32+x)*4;if(pixels[p+3]>245)samples.push([pixels[p],pixels[p+1],pixels[p+2]])}
      if(samples.length){const m=[0,1,2].map(c=>median(samples.map(a=>a[c])));const agree=samples.filter(a=>Math.max(...a.map((v,i)=>Math.abs(v-m[i])))<=28).length/samples.length;if(agree>=.65)result=`rgb(${m.join(',')})`;}
    }catch(_){/* cross-origin or unsupported image: retain white */}
-   colors.set(src,result);return result;
+   if(colors.size>=800)colors.delete(colors.keys().next().value);colors.set(src,result);return result;
  }
  function adapt(img){if(!(img instanceof HTMLImageElement)||!img.complete||!img.naturalWidth)return;const frame=img.closest('.p,.dp');if(frame)frame.style.setProperty('--wardrobe-edge',edgeColor(img));}
- document.addEventListener('load',e=>adapt(e.target),true);
+ document.addEventListener('load',e=>{const img=e.target;if(!(img instanceof HTMLImageElement)||!img.closest('.p,.dp'))return;if(img.closest('.dp'))adapt(img);else if(typeof requestIdleCallback==='function')requestIdleCallback(()=>{if(img.isConnected)adapt(img)},{timeout:800});else setTimeout(()=>{if(img.isConnected)adapt(img)},0)},true);
  document.querySelectorAll('.p img,.dp img').forEach(adapt);
  const strip=document.createElement('div');strip.id='wdFilmstrip';strip.setAttribute('aria-label','Соседние наряды');det.append(strip);
- function updateStrip(){if(det.hidden)return;strip.replaceChildren();const k=navL.indexOf(openId);if(k<0)return;const start=Math.max(0,Math.min(k-3,navL.length-7));for(let j=start;j<Math.min(start+7,navL.length);j++){const o=S.items.find(i=>i.id===navL[j]);if(!o||!o.img)continue;const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',`Наряд ${j+1}`);b.setAttribute('aria-current',String(j===k));const im=document.createElement('img');im.src=o.img;im.alt='';b.append(im);b.addEventListener('click',()=>{if(j===navL.indexOf(openId))return;flush();const prev=navL.indexOf(openId);openId=o.id;paint(j>prev?1:-1);det.scrollTop=0;});strip.append(b);}}
+ function updateStrip(){if(det.hidden)return;strip.replaceChildren();if(!desktop.matches)return;const k=navL.indexOf(openId);if(k<0)return;const start=Math.max(0,Math.min(k-3,navL.length-7));for(let j=start;j<Math.min(start+7,navL.length);j++){const o=S.items.find(i=>i.id===navL[j]);if(!o||!o.img)continue;const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',`Наряд ${j+1}`);b.setAttribute('aria-current',String(j===k));const im=document.createElement('img');im.alt='';WardrobePerf.image(im,o.img);b.append(im);b.addEventListener('click',()=>{if(j===navL.indexOf(openId))return;flush();const prev=navL.indexOf(openId);openId=o.id;paint(j>prev?1:-1);det.scrollTop=0;});strip.append(b);}}
  const originalPaint=paint;paint=function(dir){view.parentElement.style.removeProperty('--wardrobe-edge');originalPaint(dir);adapt(view);updateStrip();const db=det.querySelector('.db');if(db)db.scrollTop=0;};
  const zoom=document.createElement('dialog');zoom.id='wdZoom';zoom.setAttribute('aria-label','Увеличенное изображение');
  const zh=document.createElement('div');zh.className='wd-zoom-head';const hint=document.createElement('span');hint.textContent='Нажми на изображение, чтобы увеличить';const close=document.createElement('button');close.type='button';close.className='ghost';close.textContent='Закрыть';close.onclick=()=>zoom.close();zh.append(hint,close);const pic=document.createElement('img');pic.id='wdZoomPic';pic.alt='Наряд';pic.onclick=()=>pic.classList.toggle('wd-zoom-full');zoom.append(zh,pic);document.body.append(zoom);
@@ -1165,7 +1165,7 @@ html,dialog,#det .db{scrollbar-width:thin;scrollbar-color:#d6a0b7 transparent}
 @media(max-width:899px){#det.w27-reading{display:block;padding:10px 10px calc(66px + env(safe-area-inset-bottom,0px));overflow-y:auto}#det.w27-reading .dp{height:64dvh;min-height:230px;border-radius:6px 6px 0 0!important}#det.w27-reading .db{width:100%;max-width:none;height:auto;max-height:none;overflow:visible;margin:0;border-radius:0 0 6px 6px!important;padding:20px}#det.w27-reading .w273-footer{position:fixed;left:10px;right:10px;bottom:env(safe-area-inset-bottom,0px);border-radius:6px 6px 0 0;grid-template-columns:1fr auto;gap:5px;padding:8px}.w273-footer>.w273-caption{display:none}.w273-footer .w273-pages{gap:6px}.w273-footer button{padding:7px 8px}}
 
 </style>
-<script src="living-archive.js?v=4.3"></script>
+<script src="living-archive.js?v=4.4"></script>
 <!-- Phantom Vinyl standalone mode retired; vinyl artwork remains in Living Archive. -->
 <script>
 (()=>{'use strict';
@@ -1551,7 +1551,7 @@ body.we-active:has(.wd-overview) nav button.on {background:var(--ac2);color:var(
 </style>
 <script src="wardrobe-themes.js?v=6"></script>
 <link rel="stylesheet" href="wardrobe-shared-pages.css?v=2">
-<script src="wardrobe-archive.js?v=26"></script>
+<script src="wardrobe-archive.js?v=27"></script>
 <style id="wd-main-menu-stability">
 header{min-width:0}header #title{min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}header button.ic{flex:none}
 body nav{width:min(94vw,560px);box-sizing:border-box;gap:3px;z-index:24}body nav button{min-width:0;flex:1;white-space:normal;line-height:1.15}

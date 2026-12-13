@@ -9,5 +9,5 @@ function watch(container){if(!container)return;for(const img of container.queryS
 function unwatch(container){if(observer&&container)for(const img of container.querySelectorAll('img[data-wd-lazy]'))observer.unobserve(img)}
 function markup(src){const p=preview(src);return p===src?'': ' data-wd-original="'+String(src).replace(/&/g,'&amp;').replace(/"/g,'&quot;')+'"'}
 document.addEventListener('error',e=>{const img=e.target;if(img instanceof HTMLImageElement&&img.dataset.wdOriginal&&img.src!==new URL(img.dataset.wdOriginal,location.href).href){const src=img.dataset.wdOriginal;delete img.dataset.wdOriginal;img.src=src}},true);
-root.WardrobePerf={preview,image,watch,unwatch,markup};
+root.WardrobePerf={preview,image,watch,unwatch,markup,reset:()=>observer?.disconnect()};
 })(window);

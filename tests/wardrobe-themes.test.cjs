@@ -118,7 +118,7 @@ test('showcases live only on the homepage, with all magazines and compact custom
  assert.doesNotMatch(archive,/data-section="showcase"/);
  assert.doesNotMatch(living,/navButton\.id='nLivingShowcase'/);
  assert.ok(index.includes("if(view==='showcase')view='home'"));
- assert.ok(living.includes("const keys=api.state().cats.map(c=>'cover:'+c.id)"));
+ assert.ok(living.includes("keys=state.cats.map(c=>'cover:'+c.id)"));
  assert.ok(living.includes("content.append(block)"));
  assert.ok(living.includes("data.exhibits.filter(e=>e.entries.some(source))"));
  assert.ok(living.includes("overview.append(shelf)"));

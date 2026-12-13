@@ -224,7 +224,7 @@ function drawShowcase(){
 }
 let gridObserver=null;
 function afterRender(){
- gridObserver?.disconnect();gridObserver=null;
+ window.WardrobePerf?.reset();gridObserver?.disconnect();gridObserver=null;
  const main=document.getElementById('main');if(!main)return;document.body.classList.remove('la-showcase-active');
  const overview=main.querySelector('.wd-overview');
  if(overview){
