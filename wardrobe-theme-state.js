@@ -3,15 +3,13 @@
 'use strict';
 const themes=[
  ['pud','Серо-розовая · Classic',['#f6edef','#fff8fa','#a03c64','#382931'],'Пудровые страницы и мягкие рамки'],
- ['got','Midnight Pearl',['#15191e','#232a32','#d9cdb5','#f4f0e9'],'Холодный графит и жемчужные края'],
- ['cherry','Black Cherry',['#20151c','#302129','#efa8ba','#faedf0'],'Вишнёвый бархат и розовая фольга'],
  ['arc','Архив',['#201a14','#33281e','#eed09b','#f4e8d2'],'Оригинальная книжная полка и доска улик'],
  ['oly','Олимп',['#432b20','#5c3c2c','#f5d69f','#fff8ec'],'Оригинальная панорамная карусель'],
  ['sky','Небосвод',['#171b38','#30305e','#a09afa','#f4efff'],'Оригинальный звёздный коллаж']
 ];
 const original=id=>['arc','oly','sky'].includes(id);
 const native=id=>themes.some(t=>t[0]===id)&&!original(id);
-const color=id=>native(id)?id:['oly','arc','sky','amber','ink'].includes(id)?'pud':'';
+const color=id=>native(id)?id:['oly','arc','sky','amber','ink','got','cherry'].includes(id)?'pud':'';
 const css=id=>native(id)?id:'pud';
 function migrate(saved={}){
  const t={...saved,ch:{...saved.ch}};

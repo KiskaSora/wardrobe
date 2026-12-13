@@ -1,7 +1,7 @@
 /* Real Chromium smoke test of the actual repository, not a mock. */
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
-const themes=[['pud','Серо-розовая · Classic'],['got','Midnight Pearl'],['cherry','Black Cherry'],['arc','Архив'],['oly','Олимп'],['sky','Небосвод']];
+const themes=[['pud','Серо-розовая · Classic'],['arc','Архив'],['oly','Олимп'],['sky','Небосвод']];
 const sections={home:'nEditorial',characters:'nChars',shelf:'nShelf',fav:'nFav',looks:'nLooks'};
 const original=id=>['arc','oly','sky'].includes(id);
 async function run(browser,viewport){
@@ -30,7 +30,7 @@ async function run(browser,viewport){
   await b.click();
   const menu=scope.getByRole('menu',{name:'Тема гардероба'});
   await menu.waitFor({state:'visible'});
-  assert.equal(await menu.getByRole('menuitemradio').count(),6);
+  assert.equal(await menu.getByRole('menuitemradio').count(),4);
   await menu.getByRole('menuitemradio',{name,exact:true}).click();
   await page.waitForFunction(id=>window.WardrobeThemes.active(TH)===id,id);
  }

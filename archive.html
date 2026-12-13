@@ -2078,10 +2078,74 @@ body.ro .wd-quick-actions{display:none!important}
 <script>
 function wdScopeItems(){return (V==='shelf'?itemsOf(charId):LIST).filter(match)}
 function wdSelectAll(){if(!can())return;selOn=true;sel.clear();for(const i of wdScopeItems())sel.add(i.id);render()}
-function wdSmartSelected(){if(!sel.size)return toast('Выбери наряды');bridge.selectionTool('smart',[...sel])}
-function wdQuickImport(){const ids=wdScopeItems().map(i=>i.id);if(!ids.length)return toast('Нет нарядов для импорта');bridge.selectionTool('smart',ids)}
+function wdSmartSelected(){if(!sel.size)return toast('Выбери наряды');window.smartImportExisting(S.items.filter(i=>sel.has(i.id)))}
+function wdQuickImport(){const list=wdScopeItems();if(!list.length)return toast('Нет нарядов для импорта');window.smartImportExisting(list)}
 function wdSelectionUI(){for(const b of $('sb').querySelectorAll('[data-needs-selection]'))b.disabled=!sel.size;if(!can()||!['all','fav','cat','find','shelf'].includes(V))return;const root=$('view');if(root.querySelector('.wd-quick-actions'))return;const row=document.createElement('div');row.className='wd-quick-actions ed';for(const [label,fn] of [['+ Добавить',()=>bridge.selectionTool('add',[])],['Умный импорт',wdQuickImport],['Выбрать',()=>{if(V==='shelf'){go('find');return}if(!selOn)toggleSel()}],['Выбрать всё',()=>{if(V==='shelf'){go('find');return}wdSelectAll()}]]){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;row.append(b)}const grid=$('g');if(grid)grid.before(row);else root.prepend(row)}
 {const b=document.createElement('button');b.type='button';b.textContent='•••';b.setAttribute('aria-label','Все действия с выбранными');b.dataset.needsSelection='';b.onclick=()=>bridge.selectionTool('manage',[...sel]);$('sb').insertBefore(b,$('sb').lastElementChild);const prev=render;render=function(){prev();wdSelectionUI()};const old=pick;pick=function(id,el){old(id,el);wdSelectionUI()};wdSelectionUI()}
 </script>
+<script src="wardrobe-import.js?v=1"></script>
+<script>
+function parseWardrobeImport(raw,mode='auto'){return WardrobeImport.parse(raw,mode)}
+(function installWardrobeSmartImport() {
+ const d=document.createElement('dialog');d.id='wdSmartImport';d.setAttribute('aria-label','Умный импорт нарядов');
+ d.innerHTML='<div class="w22-head"><b>Умный импорт</b><button type="button" class="ghost" data-close>✕</button></div><div class="w22-body"><p class="note">Можно вставить только NovelAI Prompt, только художественное описание или оба поля. Пустые поля не заменяют уже сохранённые данные. Для нескольких нарядов используй заголовки или разделитель ---.</p><textarea data-raw rows="6" placeholder="Вставь ответ целиком…" aria-label="Ответ ChatGPT"></textarea><div class="row"><label for="wdImportMode">Формат текста</label><select id="wdImportMode" data-mode><option value="auto">Автоопределение</option><option value="nai">Только NovelAI</option><option value="desc">Только описание</option></select><button type="button" data-parse>Распознать</button></div><p data-status class="note" role="status" aria-live="polite"></p><div data-preview></div></div><div class="w22-foot"><button type="button" class="ghost" data-cancel>Отмена</button><button type="button" data-save disabled>Применить</button></div>';
+ document.body.append(d);
+ const style=document.createElement('style');style.textContent='#wdSmartImport{width:min(94vw,850px);max-width:850px;max-height:90dvh;padding:0;overflow:auto;background:var(--card);color:var(--tx)}#wdSmartImport textarea{width:100%;min-height:80px;resize:vertical;overflow:auto;box-sizing:border-box;font-size:14px}#wdSmartImport .si-row{display:grid;grid-template-columns:74px minmax(0,1fr);gap:10px;padding:10px;margin:10px 0;border:1px solid var(--bd);border-radius:12px;background:var(--bg)}#wdSmartImport .si-row img{width:74px;height:104px;object-fit:contain;background:white;border-radius:7px}#wdSmartImport .si-fields{min-width:0}#wdSmartImport .si-fields input,#wdSmartImport .si-fields select{width:100%;box-sizing:border-box;margin-bottom:6px}#wdSmartImport .si-fields label{display:block;color:var(--mut);font-size:12px;margin:5px 0}#wdSmartImport .si-fields details{margin:6px 0}#wdSmartImport summary{cursor:pointer;color:var(--ac)}#wdSmartImport .w22-head,#wdSmartImport .w22-foot{position:sticky;z-index:2}#wdSmartImport .w22-head{top:0}#wdSmartImport .w22-foot{bottom:0}#wdSmartImport button:disabled{opacity:.5}@media(max-width:600px){#wdSmartImport .si-row{grid-template-columns:52px minmax(0,1fr);gap:7px;padding:7px}#wdSmartImport .si-row img{width:52px;height:78px}}';
+ document.head.append(style);
+ const q=s=>d.querySelector(s),raw=q('[data-raw]'),preview=q('[data-preview]'),status=q('[data-status]'),saveBtn=q('[data-save]');
+ let targets=[],onApply=null,pairs=[],busy=false;
+ const el=(tag,txt)=>{const a=document.createElement(tag);if(txt!=null)a.textContent=txt;return a};
+ function close(){if(!busy)d.close()}
+ q('[data-close]').onclick=q('[data-cancel]').onclick=close;
+ d.addEventListener('cancel',e=>{if(busy)e.preventDefault()});
+ window.addEventListener('keydown',e=>{if(d.open&&['ArrowLeft','ArrowRight','Escape'].includes(e.key))e.stopImmediatePropagation()},true);
+ function validate(){
+  const active=pairs.filter(p=>p.target!=='');
+  const unique=new Set(active.map(p=>p.target));
+  const invalid=active.some(p=>p.error||(!p.desc.trim()&&!p.naiPrompt.trim()));
+  const dup=unique.size!==active.length;
+  const left=targets.length-unique.size;
+  status.textContent=`Распознано: ${pairs.length} · Сопоставлено: ${active.length} из ${targets.length}`+(left?` · Без изменений: ${left}`:'')+(pairs.length!==targets.length?' · Количество не совпадает; проверь соответствия.':'')+(invalid?' · Есть нераспознанные или пустые блоки. Выбери формат, исправь текст или пропусти их.':'')+(dup?' · Одно фото выбрано несколько раз.':'');
+  saveBtn.disabled=busy||!active.length||invalid||dup;
+ }
+ function renderPairs(){
+  preview.replaceChildren();
+  pairs.forEach((p,k)=>{
+   const card=el('div');card.className='si-row';const im=el('img');im.alt='Фото наряда';const fields=el('div');fields.className='si-fields';
+   const name=el('input');name.value=p.name;name.placeholder='Название наряда';name.setAttribute('aria-label','Название наряда '+(k+1));name.oninput=()=>{p.name=name.value};
+   const select=el('select');select.setAttribute('aria-label','Сопоставить наряд '+(k+1));select.add(new Option('Пропустить',''));targets.forEach((t,i)=>select.add(new Option(`${i+1}. ${t.name||'Наряд'}`,String(i))));select.value=p.target;
+   function showPhoto(){const t=p.target===''?null:targets[Number(p.target)];im.hidden=!t;if(t)im.src=t.img||'';else im.removeAttribute('src')}
+   select.onchange=()=>{p.target=select.value;showPhoto();validate()};showPhoto();
+   const details=el('details');details.append(el('summary',p.error?'Проверить блок':p.desc&&p.naiPrompt?'Описание и NovelAI':p.naiPrompt?'Только NovelAI':'Только описание'));
+   for(const [key,label] of [['desc','Художественное описание'],['naiPrompt','NovelAI Prompt']]){
+    const lab=el('label',label),t=el('textarea');t.rows=4;t.value=p[key];t.setAttribute('aria-label',label+' '+(k+1));t.oninput=()=>{p[key]=t.value;if(p.desc.trim()||p.naiPrompt.trim()){p.error='';p.raw=''}validate()};lab.append(t);details.append(lab)
+   }
+   if(p.error){details.open=true;fields.append(el('p',p.error+(p.raw?'\n'+p.raw:'')))}else if(!p.desc||!p.naiPrompt)details.open=true;
+   fields.append(name,select,details);card.append(im,fields);preview.append(card)
+  });validate()
+ }
+ q('[data-parse]').onclick=()=>{pairs=parseWardrobeImport(raw.value,q('[data-mode]').value).map((p,i)=>({...p,target:i<targets.length?String(i):''}));renderPairs();if(!pairs.length)status.textContent='Не удалось распознать наряды. Вставь текст или выбери его формат.'};
+ raw.oninput=q('[data-mode]').onchange=()=>{pairs=[];preview.replaceChildren();saveBtn.disabled=true;status.textContent='Нажми «Распознать», чтобы обновить предпросмотр.'};
+ saveBtn.onclick=async()=>{
+  if(saveBtn.disabled||busy||!can())return;
+  const list=pairs.filter(p=>p.target!=='').map(p=>({target:targets[Number(p.target)],...WardrobeImport.patch(p)}));
+  if(list.some(x=>['name','desc','naiPrompt'].some(k=>x[k]&&x.target[k]&&x[k]!==x.target[k]))&&!confirm('Заменить уже заполненные поля у выбранных нарядов?'))return;
+  busy=true;raw.disabled=q('[data-parse]').disabled=q('[data-mode]').disabled=true;preview.inert=true;validate();
+  try{const ok=await onApply(list);if(ok!==false)d.close()}catch(e){status.textContent='Не удалось сохранить: '+e.message}finally{busy=false;raw.disabled=q('[data-parse]').disabled=q('[data-mode]').disabled=false;preview.inert=false;if(d.open)validate()}
+ };
+ window.openWardrobeSmartImport=(list,apply)=>{if(!can()||!list.length)return toast('Выбери хотя бы один наряд или фото');targets=list;onApply=apply;pairs=[];raw.value='';q('[data-mode]').value='auto';preview.replaceChildren();status.textContent=`Фотографий для сопоставления: ${list.length}`;saveBtn.disabled=true;d.showModal();raw.focus()};
+ window.smartImportExisting=(list)=>{if(!can()||!list.length)return toast('Выбери наряды');const snapshots=list.map(i=>({...i,naiPrompt:i.naiPrompt||i.nai||''}));window.openWardrobeSmartImport(snapshots,async mapped=>{
+  if(mapped.some(x=>{const i=S.items.find(i=>i.id===x.target.id);return !i||['name','desc','naiPrompt','img'].some(k=>(k==='naiPrompt'?(i.naiPrompt||i.nai||''):i[k])!==x.target[k])}))throw Error('Наряды изменились. Закрой импорт и открой заново.');
+  if(!await bridge.saveImportedFields(mapped))throw Error('Не удалось сохранить импорт');loadCatalog();if(!$('det').hidden&&item())paint();toast(`Заполнено: ${mapped.length}. Не забудь сохранить на GitHub.`);return true
+ })};
+})();
+</script>
+<style>
+body #wdSmartImport{--card:var(--paper,#e9e0ca);--tx:var(--pink,#33291e);--bd:color-mix(in srgb,var(--tx) 28%,transparent);--bg:color-mix(in srgb,var(--card) 90%,var(--tx));--ac:var(--tx);--mut:color-mix(in srgb,var(--tx) 78%,var(--card));border:1px solid var(--bd);border-radius:14px;box-sizing:border-box}
+body #wdSmartImport .w22-head,body #wdSmartImport .w22-foot{display:flex;align-items:center;gap:8px;justify-content:space-between;padding:12px 16px;background:var(--card);border-block:1px solid var(--bd)}
+body #wdSmartImport .w22-body{padding:12px 16px}
+body #wdSmartImport button{min-height:34px;padding:7px 12px;font:600 13px/1.3 system-ui,sans-serif}
+body #wdSmartImport textarea,body #wdSmartImport input,body #wdSmartImport select{color:var(--tx);background:var(--card);border:1px solid var(--bd);font:14px/1.4 system-ui,sans-serif}
+</style>
 </body>
 </html>

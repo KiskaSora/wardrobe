@@ -150,7 +150,6 @@ dialog{border:1px solid var(--bd);box-shadow:0 20px 60px rgba(0,0,0,.45)}
 .cd .cr{display:flex;justify-content:space-between;gap:12px}
 #chDesc{min-height:120px}
 /* темы */
-body[data-pal="got"]{--bg:#17121a;--card:#241c28;--tx:#efe6ee;--mut:#9d8fa3;--ac:#c23a63;--ac2:#33232f;--bd:#3d2f44;--on:#fff;color-scheme:dark}
 body[data-sty="mag"]{--sh0:none}
 body[data-sty="mag"] .p,body[data-sty="mag"] .cv,body[data-sty="mag"] .addt,body[data-sty="mag"] .addc,body[data-sty="mag"] .newshelf,body[data-sty="mag"] .chip,body[data-sty="mag"] button,body[data-sty="mag"] nav,body[data-sty="mag"] .dp,body[data-sty="mag"] .nb,body[data-sty="mag"] input,body[data-sty="mag"] select,body[data-sty="mag"] textarea,body[data-sty="mag"] dialog,body[data-sty="mag"] .hb{border-radius:0!important}
 body[data-sty="mag"] .p{box-shadow:none}
@@ -161,7 +160,7 @@ body[data-sty="mag"] .hd h2{font-size:19px;text-transform:uppercase;letter-spaci
 body[data-sty="mag"] .hd h2::before{display:none}
 body[data-sty="mag"] .ch span{text-transform:uppercase;letter-spacing:1px;font-size:17px}
 </style>
-<link rel="stylesheet" href="wardrobe-themes.css?v=5">
+<link rel="stylesheet" href="wardrobe-themes.css?v=6">
 <link rel="stylesheet" href="wardrobe-theme-menu.css?v=2">
 </head>
 <body>
@@ -279,7 +278,7 @@ body[data-sty="mag"] .ch span{text-transform:uppercase;letter-spacing:1px;font-s
 <div id="st"></div>
 
 <script src="wardrobe-sync.js?v=3"></script>
-<script src="wardrobe-theme-state.js?v=4"></script>
+<script src="wardrobe-theme-state.js?v=5"></script>
 <script src="wardrobe-theme-menu.js?v=2"></script>
 <script>
 const $=id=>document.getElementById(id);
@@ -1463,10 +1462,8 @@ body.we-active::before{display:none}.we-active .wrap{max-width:1180px;padding-in
 
 <style id="wardrobe-palettes-v29">
 /* One palette token system for regular views, editorial homepage and optional reader pages. */
-body[data-pal="got"]{--bg:#18191b;--card:#252629;--tx:#f1eee8;--mut:#b5b2ae;--ac:#c8c0b4;--ac2:#34363a;--bd:#42454a;--on:#18191b;color-scheme:dark}
-body[data-pal="cherry"]{--bg:#191719;--card:#262124;--tx:#f4e3e5;--mut:#bca9af;--ac:#df91a5;--ac2:#423039;--bd:#51404a;--on:#191719;color-scheme:dark}
 body.we-active{--we-paper:var(--bg);--we-ink:var(--tx);--we-muted:var(--mut);--we-line:var(--bd);--we-accent:var(--ac);--we-panel:var(--card);--we-button:var(--ac);--we-button-text:var(--on);background:var(--bg)}
-:root[data-theme=dark] body.we-active,body.we-active[data-pal=got],body.we-active[data-pal=cherry]{--we-paper:var(--bg);--we-ink:var(--tx);--we-muted:var(--mut);--we-line:var(--bd);--we-accent:var(--ac);--we-panel:var(--card);--we-button:var(--ac);--we-button-text:var(--on)}
+:root[data-theme=dark] body.we-active{--we-paper:var(--bg);--we-ink:var(--tx);--we-muted:var(--mut);--we-line:var(--bd);--we-accent:var(--ac);--we-panel:var(--card);--we-button:var(--ac);--we-button-text:var(--on)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) body.we-active{--we-paper:var(--bg);--we-ink:var(--tx);--we-muted:var(--mut);--we-line:var(--bd);--we-accent:var(--ac);--we-panel:var(--card);--we-button:var(--ac);--we-button-text:var(--on)}}
 #thBody .wd-palette{display:grid;grid-template-columns:84px minmax(0,1fr) 18px;gap:12px;align-items:center;text-align:left;background:var(--card);color:var(--tx);border:1px solid var(--bd);padding:11px 12px;border-radius:10px;min-height:51px}
 #thBody .wd-palette.selected{border-color:var(--ac);background:var(--ac2)}.wd-swatches{display:flex;overflow:hidden;border:1px solid var(--bd);border-radius:4px;height:24px}.wd-swatches i{flex:1;display:block}.wd-palette>span:last-child{color:var(--ac)}
@@ -1481,17 +1478,8 @@ body[data-journal="theme"] #det.w27-reading .w27-reader-head{border-color:var(--
 body[data-journal="theme"] #det.w27-reading .db button,body[data-journal="theme"] #det.w27-reading .w273-footer button{background:transparent!important;color:var(--ac);border-color:var(--bd)}
 body[data-journal="theme"] #det.w27-reading .w273-footer{background:var(--card);color:var(--mut);border-color:var(--bd)}
 body[data-journal="theme"] #det.w27-reading.w272-editing #vDesc{background:var(--ac2);color:var(--tx);border-color:var(--bd)}
-body[data-pal=got],body[data-pal=cherry]{--w272-ribbon:linear-gradient(90deg,transparent 35%,var(--ac) 36%,var(--ac) 64%,transparent 65%)}
-body[data-pal=got] dialog::-webkit-scrollbar-thumb,body[data-pal=got] #det .db::-webkit-scrollbar-thumb,body[data-pal=cherry] dialog::-webkit-scrollbar-thumb,body[data-pal=cherry] #det .db::-webkit-scrollbar-thumb{background:var(--ac);border:4px solid transparent;background-clip:padding-box}
 
 /* Root and body use the same palette, including scrollbars, overlays and browser chrome. */
-:root[data-pal="got"],body[data-pal="got"]{--bg:#18191b;--card:#252629;--tx:#f1eee8;--mut:#b5b2ae;--ac:#c8c0b4;--ac2:#34363a;--bd:#42454a;--on:#18191b;color-scheme:dark}
-:root[data-pal="cherry"],body[data-pal="cherry"]{--bg:#191719;--card:#262124;--tx:#f4e3e5;--mut:#bca9af;--ac:#df91a5;--ac2:#423039;--bd:#51404a;--on:#191719;color-scheme:dark}
-:root[data-pal="got"],:root[data-pal="cherry"]{background:var(--bg);--w272-ribbon:linear-gradient(90deg,transparent 35%,var(--ac) 36%,var(--ac) 64%,transparent 65%);scrollbar-color:var(--ac) transparent}
-:root[data-pal="got"]::-webkit-scrollbar-thumb,:root[data-pal="cherry"]::-webkit-scrollbar-thumb{background:var(--ac);border:4px solid transparent;background-clip:padding-box}
-body[data-pal="got"] dialog,body[data-pal="cherry"] dialog,body[data-pal="got"] #det .db,body[data-pal="cherry"] #det .db{scrollbar-color:var(--ac) transparent}
-body[data-pal="got"] .dp .ov,body[data-pal="cherry"] .dp .ov{color:var(--ac);background:var(--card)}
-body[data-pal="got"] .w27-cover:not([data-fit="crop"]),body[data-pal="cherry"] .w27-cover:not([data-fit="crop"]){background:var(--card)}
 body[data-journal="theme"] #det.w27-reading .dp .ov.r,body[data-journal="theme"] #det.w27-reading .dp #wdZoomBtn{background:var(--card);color:var(--ac);border-color:var(--bd)}
 body[data-journal="theme"] #det.w27-reading .w27-reader-nav button{color:var(--ac);border-color:var(--bd)}
 body[data-journal="theme"] #det.w27-reading .w272-edit-toggle{color:var(--ac);border-color:var(--bd)}
@@ -1647,7 +1635,7 @@ body.we-active:has(.wd-overview) nav button.on {background:var(--ac2);color:var(
 </style>
 <script src="wardrobe-themes.js?v=6"></script>
 <link rel="stylesheet" href="wardrobe-shared-pages.css?v=2">
-<script src="wardrobe-archive.js?v=20"></script>
+<script src="wardrobe-archive.js?v=21"></script>
 <style id="wd-main-menu-stability">
 header{min-width:0}header #title{min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}header button.ic{flex:none}
 body nav{width:min(94vw,560px);box-sizing:border-box;gap:3px;z-index:24}body nav button{min-width:0;flex:1;white-space:normal;line-height:1.15}

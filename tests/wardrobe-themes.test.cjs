@@ -5,30 +5,30 @@ const path=require('node:path');
 const vm=require('node:vm');
 const themes=require('../wardrobe-theme-state.js');
 test('all themes have unique ids and original layouts are independent',()=>{
- assert.equal(themes.themes.length,6);
- assert.equal(new Set(themes.themes.map(t=>t[0])).size,6);
+ assert.equal(themes.themes.length,4);
+ assert.equal(new Set(themes.themes.map(t=>t[0])).size,4);
  assert.deepEqual(themes.themes.filter(t=>themes.original(t[0])).map(t=>t[0]),['arc','oly','sky']);
 });
 test('migrate duplicate Olympus to original layout without losing color accents',()=>{
  const t=themes.migrate({pal:'oly',ch:{a:'arc',b:'cherry'}});
- assert.equal(t.view,'oly');assert.equal(t.pal,'pud');assert.deepEqual(t.ch,{a:'pud',b:'cherry'});
+ assert.equal(t.view,'oly');assert.equal(t.pal,'pud');assert.deepEqual(t.ch,{a:'pud',b:'pud'});
 });
 test('all three original layouts switch directly and preserve native colors',()=>{
  const t=themes.migrate({pal:'cherry',ch:{a:'got'}});
  for(const id of ['arc','oly','sky','oly','arc']){
-  assert.ok(themes.select(t,id));assert.equal(themes.active(t),id);assert.equal(t.pal,'cherry');assert.equal(t.ch.a,'got');
+  assert.ok(themes.select(t,id));assert.equal(themes.active(t),id);assert.equal(t.pal,'pud');assert.equal(t.ch.a,'pud');
  }
  themes.select(t,'pud');assert.equal(t.view,'wardrobe');assert.equal(themes.active(t),'pud');
 });
 test('refresh keeps one selected theme',()=>{
  const t=themes.migrate({pal:'cherry'});themes.select(t,'sky');
- const r=themes.migrate(JSON.parse(JSON.stringify(t)));assert.equal(themes.active(r),'sky');assert.equal(r.pal,'cherry');
+ const r=themes.migrate(JSON.parse(JSON.stringify(t)));assert.equal(themes.active(r),'sky');assert.equal(r.pal,'pud');
 });
 test('invalid theme does not alter settings',()=>{
- const t=themes.migrate({pal:'cherry'});assert.equal(themes.select(t,'unknown'),false);assert.equal(themes.active(t),'cherry');
+ const t=themes.migrate({pal:'cherry'});assert.equal(themes.select(t,'unknown'),false);assert.equal(themes.active(t),'pud');
 });
 test('removed palettes cannot be selected and old saved choices migrate safely',()=>{
- for(const id of ['amber','ink']){const t=themes.migrate({pal:id});assert.equal(t.pal,'pud');assert.equal(themes.active(t),'pud');assert.equal(themes.select(t,id),false);assert.equal(themes.native(id),false);}
+ for(const id of ['amber','ink','got','cherry']){const t=themes.migrate({pal:id});assert.equal(t.pal,'pud');assert.equal(themes.active(t),'pud');assert.equal(themes.select(t,id),false);assert.equal(themes.native(id),false);}
  assert.equal(themes.active(themes.migrate({pal:'ink',view:'sky'})),'sky');
 });
 test('shelf, category and favorites route transfer',()=>{
@@ -62,8 +62,8 @@ test('original theme switching uses one surface and native theme restores catego
  m.window.selectWardrobeTheme('oly');m.window.selectWardrobeTheme('sky');
  assert.equal(m.frames(),1);assert.deepEqual(m.applied,['oly','sky']);
  assert.equal(m.window.wardrobeArchive.themeChoices().filter(t=>t.active).map(t=>t.id).join(','),'sky');
- assert.equal(m.window.wardrobeArchive.themeChoices().length,6);
- m.window.selectWardrobeTheme('cherry');assert.equal(m.dialog.open,false);assert.equal(m.TH.view,'wardrobe');
+ assert.equal(m.window.wardrobeArchive.themeChoices().length,4);
+ m.window.selectWardrobeTheme('pud');assert.equal(m.dialog.open,false);assert.equal(m.TH.view,'wardrobe');
  assert.deepEqual(m.restored,[{view:'cat',catId:'c1',charId:'h1'}]);assert.equal(new URL(m.location.href).searchParams.has('theme'),false);
 });
 
@@ -147,3 +147,5 @@ test('archive uses one persistent toolbar, including character selection',()=>{
  assert.ok(index.includes('openWardrobeMenu(this)'));
  assert.ok(index.includes("if(section==='all')go('all')"));
 });
+
+test('original smart import opens inside the original surface',()=>{const a=fs.readFileSync(path.join(__dirname,'../archive.html'),'utf8');assert.match(a,/function wdSmartSelected\(\).*window\.smartImportExisting/);assert.match(a,/bridge\.saveImportedFields\(mapped\)/);assert.doesNotMatch(a,/bridge\.selectionTool\('smart'/);});
