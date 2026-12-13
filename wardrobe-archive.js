@@ -31,7 +31,7 @@
     window.wardrobeLeaveVinyl?.();
     frame=document.createElement('iframe');
     const url=new URL('archive.html',location.href);
-    url.searchParams.set('v','19');url.searchParams.set('theme',theme);
+    url.searchParams.set('v','20');url.searchParams.set('theme',theme);
     url.hash=initialHash||themeState.hashFor(from);
     frame.title='Гардероб · '+choices().find(t=>t.id===theme).name;
     frame.src=url;
@@ -99,6 +99,7 @@
         action.run();
       });
     },
+    async saveCatalogExact(next){if(!dialog.open||!can()||wdSyncBusy)return false;const state=structuredClone(next);for(const outfit of [...state.items,...(state.drafts||[]),...(state.trash||[])]){if(Object.prototype.hasOwnProperty.call(outfit,'nai'))outfit.naiPrompt=outfit.nai;delete outfit.nai}const normalized=WardrobeSync.normalize(state);await persistWardrobe(normalized,true);S=normalized;mark(true);return true},
     async saveImportedFields(mapped){if(!dialog.open||!can()||wdSyncBusy)return false;const byId=new Map(mapped.map(x=>[x.target.id,x]));if(mapped.some(x=>{const i=S.items.find(i=>i.id===x.target.id);return !i||['name','desc','img','naiPrompt'].some(k=>(k==='naiPrompt'?(i[k]||''):i[k])!==x.target[k])}))throw Error('Наряды изменились. Открой импорт заново.');const next={...S,items:S.items.map(i=>byId.has(i.id)?{...i,...WardrobeImport.patch(byId.get(i.id))}:i)};await persistWardrobe(next,true);S=next;mark(true);return true},
     selectionTool(kind,ids){const current=frameRoute();if(!current||!can()||!['smart','add','manage'].includes(kind))return false;return suspendOriginal(()=>window.wdHostSelectionTool(kind,ids,current))},
     showcaseEnabled:()=>window.wardrobeShowcaseEnabled?.()!==false,
