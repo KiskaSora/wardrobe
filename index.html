@@ -340,7 +340,7 @@ function migrate(){
   }
   return false;
 }
-function retry(el){const n=+el.dataset.n||0;if(n>6)return;el.dataset.n=n+1;setTimeout(()=>{el.src=el.src.split('?')[0]+'?r='+Date.now()},10000)}
+function retry(el){const n=+el.dataset.n||0;if(n>=2||!el.isConnected||!el.getAttribute('src')||el.src.startsWith('data:'))return;el.dataset.n=n+1;setTimeout(()=>{if(!el.isConnected||el.naturalWidth)return;const url=new URL(el.src,location.href);url.searchParams.set('r',String(n+1));el.src=url.href},1500*(n+1))}
 const catName=id=>(S.cats.find(c=>c.id===id)||{}).name||'';
 const charName=id=>(S.chars.find(c=>c.id===id)||{}).name||'';
 const catsOf=ch=>S.cats.filter(c=>c.char===ch);
@@ -352,7 +352,7 @@ const ban=(cid,its)=>{const nw=its.filter(isNew);if(!nw.length||selOn)return '';
   const last=Math.max(...nw.map(i=>+String(i.id).slice(1))),n=nw.length,m=n%10,w=(n%100>10&&n%100<20)?'образов':m==1?'образ':(m>1&&m<5)?'образа':'образов';
   return `<div class="nb"><b>NEW</b><div><strong>Новое на полке · ${n} ${w}</strong>добавлено ${new Date(last).toLocaleDateString('ru',{day:'numeric',month:'long'})}</div><button onclick="hideBan('${cid}',${n})" aria-label="Скрыть">✕</button></div>`};
 function hideBan(cid,n){try{localStorage.setItem(nbKey(cid),String(n))}catch(e){}render()}
-const tile=i=>{const on=selOn&&sel.has(i.id);return `<div class="t${on?' sel':''}" onclick="${selOn?`pick('${i.id}',this)`:`openItem('${i.id}')`}"><div class="p"><img src="${i.img}" alt="" loading="lazy" onerror="retry(this)">${isNew(i)&&!selOn?'<div class="nw">NEW</div>':''}${i.fav&&!selOn?`<div class="hb">${ICON('heart')}</div>`:''}${selOn?`<div class="ck">${on?ICON('check'):''}</div>`:''}</div><span>${esc(i.desc||'Без описания')}</span></div>`};
+const tile=i=>{const on=selOn&&sel.has(i.id);return `<div class="t${on?' sel':''}" onclick="${selOn?`pick('${i.id}',this)`:`openItem('${i.id}')`}"><div class="p"><img src="${esc(i.img||'')}" alt="" loading="lazy" decoding="async" onerror="retry(this)">${isNew(i)&&!selOn?'<div class="nw">NEW</div>':''}${i.fav&&!selOn?`<div class="hb">${ICON('heart')}</div>`:''}${selOn?`<div class="ck">${on?ICON('check'):''}</div>`:''}</div><span>${esc(i.desc||'Без описания')}</span></div>`};
 const selBtn=()=>`<button class="ghost ed" onclick="toggleSel()">${ICON('check')} ${selOn?'Отменить выбор':'Выбрать'}</button>`;
 const addTile=c=>`<button class="addt ed" onclick="openAdd('${c}')" aria-label="Добавить вещь">${ICON('plus')}</button>`;
 const wdBeta=/\.workers\.dev$/i.test(location.hostname);
@@ -386,8 +386,9 @@ function match(i){
   return true;
 }
 function clearF(){F={q:'',c:new Set()};$('q').value='';$('qc').hidden=true}
-function setQ(v){F.q=v.trim().toLowerCase();$('qc').hidden=!v;render()}
-function clrQ(){F.q='';$('q').value='';$('qc').hidden=true;render()}
+let wdSearchTimer=0;
+function setQ(v){F.q=v.trim().toLowerCase();$('qc').hidden=!v;clearTimeout(wdSearchTimer);const route=V+'|'+charId+'|'+catId;wdSearchTimer=setTimeout(()=>{if(route===V+'|'+charId+'|'+catId)render()},100)}
+function clrQ(){clearTimeout(wdSearchTimer);F.q='';$('q').value='';$('qc').hidden=true;render()}
 function toggleCol(k){F.c.has(k)?F.c.delete(k):F.c.add(k);render()}
 function resetF(){clearF();render()}
 function chips(){
@@ -468,7 +469,7 @@ function render(){
   $('nShelf').classList.toggle('on',V==='shelf'||V==='cat');$('nFav').classList.toggle('on',V==='fav');
   $('bar').hidden=home||V==='looks';
   chips();
-  const m=$('main'),on=filterOn(),none='<div class="empty">Ничего не нашлось.</div>';
+  const m=$('main'),on=filterOn(),journal=!!window.wardrobeMagazineActive?.()&&!selOn,none='<div class="empty">Ничего не нашлось.</div>';
   if(home){
     $('title').textContent='Мои персонажи';
     m.innerHTML=`<div class="cgr"><button class="addc ed" onclick="openCh()" aria-label="Добавить персонажа">${ICON('plus')}</button>${S.chars.map(charTile).join('')}</div>${S.chars.length?'':'<div class="empty">Пока нет ни одного персонажа.</div>'}`;
@@ -483,7 +484,7 @@ function render(){
   }else if(V==='cat'){
     $('title').textContent=catName(catId);
     const its=itemsOf(charId).filter(i=>i.cat===catId&&match(i));
-    m.innerHTML=`<div class="cb"><button class="ghost" onclick="go('shelf')">${ICON('back')} Назад</button><button class="ghost ed" onclick="renCat()">${ICON('edit')} Переименовать</button>${selBtn()}<button class="ghost ed" onclick="openMoveCat()">${ICON('move')} Другому персонажу</button><button class="ghost ic ed" onclick="delCat()" aria-label="Удалить категорию">${ICON('trash')}</button></div><div class="gr">${on?'':addTile(catId)}${its.map(tile).join('')}</div>${on&&!its.length?none:''}`;
+    m.innerHTML=`<div class="cb"><button class="ghost" onclick="go('shelf')">${ICON('back')} Назад</button><button class="ghost ed" onclick="renCat()">${ICON('edit')} Переименовать</button>${selBtn()}<button class="ghost ed" onclick="openMoveCat()">${ICON('move')} Другому персонажу</button><button class="ghost ic ed" onclick="delCat()" aria-label="Удалить категорию">${ICON('trash')}</button></div><div class="gr">${journal?'':(on?'':addTile(catId))+its.map(tile).join('')}</div>${on&&!its.length?none:''}`;
   }else if(on){
     $('title').textContent=charName(charId);
     const r=itemsOf(charId).filter(match);
@@ -492,7 +493,7 @@ function render(){
     $('title').textContent=charName(charId);
     const cs=catsOf(charId);
     const top=`<div class="cb"><button class="ghost" onclick="go('chars')">${ICON('back')} Персонажи</button><button class="ghost ed" onclick="openCh('${charId}')">${ICON('edit')} Изменить</button>${selBtn()}</div>`;
-    m.innerHTML=top+charDesc(S.chars.find(x=>x.id===charId))+(cs.length?cs.map(c=>{const its=S.items.filter(i=>i.cat===c.id);return `<section class="sh"><div class="hd"><h2>${esc(c.name)}</h2><button class="lk" onclick="go('cat','${c.id}')">Все (${its.length})</button></div>${ban(c.id,its)}<div class="rw">${addTile(c.id)}${its.map(tile).join('')}</div></section>`}).join('')+`<button class="newshelf ed" onclick="addCat()">${ICON('plus')} Новая полка</button>`
+    m.innerHTML=top+charDesc(S.chars.find(x=>x.id===charId))+(journal?'':cs.length?cs.map(c=>{const its=S.items.filter(i=>i.cat===c.id);return `<section class="sh"><div class="hd"><h2>${esc(c.name)}</h2><button class="lk" onclick="go('cat','${c.id}')">Все (${its.length})</button></div>${ban(c.id,its)}<div class="rw">${addTile(c.id)}${its.map(tile).join('')}</div></section>`}).join('')+`<button class="newshelf ed" onclick="addCat()">${ICON('plus')} Новая полка</button>`
      :`<div class="empty" style="margin-top:40px">Пока нет ни одной полки.<button class="ed" onclick="addCat()">${ICON('plus')} Создать полку</button></div>`);
   }
 }
@@ -1123,7 +1124,7 @@ html,dialog,#det .db{scrollbar-width:thin;scrollbar-color:#d6a0b7 transparent}
 @media(max-width:899px){#det.w27-reading{display:block;padding:10px 10px calc(66px + env(safe-area-inset-bottom,0px));overflow-y:auto}#det.w27-reading .dp{height:64dvh;min-height:230px;border-radius:6px 6px 0 0!important}#det.w27-reading .db{width:100%;max-width:none;height:auto;max-height:none;overflow:visible;margin:0;border-radius:0 0 6px 6px!important;padding:20px}#det.w27-reading .w273-footer{position:fixed;left:10px;right:10px;bottom:env(safe-area-inset-bottom,0px);border-radius:6px 6px 0 0;grid-template-columns:1fr auto;gap:5px;padding:8px}.w273-footer>.w273-caption{display:none}.w273-footer .w273-pages{gap:6px}.w273-footer button{padding:7px 8px}}
 
 </style>
-<script src="living-archive.js?v=3.7"></script>
+<script src="living-archive.js?v=3.8"></script>
 <!-- Phantom Vinyl standalone mode retired; vinyl artwork remains in Living Archive. -->
 <script>
 (()=>{'use strict';
@@ -1131,6 +1132,7 @@ html,dialog,#det .db{scrollbar-width:thin;scrollbar-color:#d6a0b7 transparent}
  const button=(label,fn,primary=false)=>{const b=el('button',primary?'':'ghost',label);b.type='button';b.onclick=fn;return b};
  const key='wardrobe-magazine-v27';let modes={};try{modes=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch(_){}if(typeof modes!=='object'||Array.isArray(modes))modes={};
  const magazine=()=>!!charId&&modes[charId]==='magazine';
+ window.wardrobeMagazineActive=magazine;
  function setMode(value){if(!charId)return;modes[charId]=value;try{localStorage.setItem(key,JSON.stringify(modes))}catch(_){}render()}
  const outfits=c=>S.items.filter(i=>i.cat===c.id);
  const issue=c=>c.magazine&&typeof c.magazine==='object'?c.magazine:{};
@@ -1592,6 +1594,6 @@ body.we-active:has(.wd-overview) nav button.on {background:var(--ac2);color:var(
 }
 </style>
 <script src="wardrobe-themes.js?v=6"></script>
-<script src="wardrobe-archive.js?v=9"></script>
+<script src="wardrobe-archive.js?v=10"></script>
 </body>
 </html>
