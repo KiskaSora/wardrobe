@@ -165,12 +165,12 @@ function shelfArt(k,format){
  return art;
 }
 function shelfRow(name,keys,format,customId){
- format=shelfFormat(format);const valid=keys.filter(source),block=el('section','wd-shelf-block'),head=el('div','wd-shelf-titlebar'),label=el('div');
- label.append(el('h3','',name),el('small','wd-shelf-sub',valid.length+(customId?' экспонатов':' журналов')));
+ format=shelfFormat(format);const valid=keys.filter(source),block=el('section','wd-shelf-block'),head=el('div','wd-shelf-titlebar'),heading=el('div');
+ heading.append(el('h3','',name),el('small','wd-shelf-sub',valid.length+(customId?' экспонатов':' журналов')));
  const track=el('div','wd-shelf-track');track.dataset.format=format;track.tabIndex=0;track.setAttribute('aria-label',name);
  const controls=el('div','wd-shelf-head-actions');
  for(const [d,t] of [[-1,'‹'],[1,'›']]){const b=btn(t,()=>track.scrollBy({left:d*Math.max(120,track.clientWidth*.8),behavior:reduce.matches?'auto':'smooth'}));b.classList.add('wd-shelf-control');b.setAttribute('aria-label',d<0?'Прокрутить влево':'Прокрутить вправо');controls.append(b)}
- head.append(label,controls);block.append(head);
+ head.append(heading,controls);block.append(head);
  for(const k of valid){const tile=el('article','wd-shelf-tile'),hit=btn('',()=>openTarget(k));hit.className='wd-shelf-hit';hit.setAttribute('aria-label','Открыть '+title(k));hit.append(shelfArt(k,format));const caption=el('div','wd-shelf-caption');caption.append(el('strong','',title(k)),el('small','',label(k).replace(/^(Журнал|Наряд) · /,'')));tile.append(hit,caption);track.append(tile)}
  const tray=el('div','wd-shelf-tray');tray.append(track);block.append(tray);if(!valid.length)block.append(el('p','note','Пока нет экспонатов.'));return block;
 }
