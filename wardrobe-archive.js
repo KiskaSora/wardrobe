@@ -31,7 +31,7 @@
     window.wardrobeLeaveVinyl?.();
     frame=document.createElement('iframe');
     const url=new URL('archive.html',location.href);
-    url.searchParams.set('v','14');url.searchParams.set('theme',theme);
+    url.searchParams.set('v','15');url.searchParams.set('theme',theme);
     url.hash=initialHash||themeState.hashFor(from);
     frame.title='Гардероб · '+choices().find(t=>t.id===theme).name;
     frame.src=url;
@@ -54,7 +54,7 @@
     if(!choices().some(t=>t.id===id))return false;
     if(themeState.native(id))return nativeTheme(id,true,remember);
     themeState.select(TH,id);if(remember)TH.personalTheme=true;saveTh();
-    if(!dialog.open&&!initialHash&&['home','looks','showcase'].includes(route().view)){
+    if(!dialog.open&&!initialHash&&['home','looks','showcase','journals'].includes(route().view)){
       const url=new URL(location.href);url.searchParams.delete('view');url.searchParams.delete('theme');if(url.hash.startsWith('#/'))url.hash='';
       url.searchParams.set('section','shared');history.replaceState(history.state,'',url);
       render();return true;
