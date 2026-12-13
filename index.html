@@ -359,7 +359,7 @@ const wdBeta=/\.workers\.dev$/i.test(location.hostname);
 const can=()=>wdBeta||!!(G.u&&G.r&&G.t);
 function mode(){document.body.classList.toggle('ro',!can())}
 function go(v,c){
-  WardrobeThemeMenu.close();selOn=false;sel.clear();
+  WardrobeThemeMenu.close();wdAllLimit=60;selOn=false;sel.clear();
   if(v==='chars'||v==='looks'||v==='fav'||v==='all')clearF();
   else if(!charId){toast('Сначала выбери персонажа');v='chars'}
   V=v;if(c)catId=c;render();scrollTo(0,0)
@@ -390,8 +390,9 @@ function match(i){
   return true;
 }
 function clearF(){F={q:'',c:new Set()};$('q').value='';$('qc').hidden=true}
-let wdSearchTimer=0;
-function setQ(v){F.q=v.trim().toLowerCase();$('qc').hidden=!v;clearTimeout(wdSearchTimer);const route=V+'|'+charId+'|'+catId;wdSearchTimer=setTimeout(()=>{if(route===V+'|'+charId+'|'+catId)render()},100)}
+let wdSearchTimer=0,wdAllLimit=60;
+function moreAllOutfits(){wdAllLimit+=60;render()}
+function setQ(v){wdAllLimit=60;F.q=v.trim().toLowerCase();$('qc').hidden=!v;clearTimeout(wdSearchTimer);const route=V+'|'+charId+'|'+catId;wdSearchTimer=setTimeout(()=>{if(route===V+'|'+charId+'|'+catId)render()},100)}
 function clrQ(){clearTimeout(wdSearchTimer);F.q='';$('q').value='';$('qc').hidden=true;render()}
 function toggleCol(k){F.c.has(k)?F.c.delete(k):F.c.add(k);render()}
 function resetF(){clearF();render()}
@@ -434,7 +435,7 @@ function openWardrobeMenu(trigger){
 window.wardrobeMenuEntries=()=>{
  const action=(id,name,icon,run)=>({id,name,icon,run});
  return [
-  action('all','Все образы / поиск','⌕',()=>go('all')),
+  action('all','Все образы / поиск','⌕',()=>{if(!window.wardrobeResumeOriginal?.('all'))go('all')}),
   action('appearance','Настройки оформления','◐',()=>openAppearance()),
   action('atelier','Ателье карточек','✧',()=>window.wardrobeOpenAtelier?.()),
   action('github','GitHub и резервные копии','⚙',()=>openGh()),
@@ -526,8 +527,8 @@ function render(){
     m.innerHTML=`<section class="wd-looks-head"><div><span class="wd-looks-kicker">PRIVATE CHARACTER INDEX</span><h2>Внешности</h2><p>${L.length} сохранённых описаний</p></div><button class="ed" onclick="openLook()">${ICON('plus')} Новая внешность</button></section>`+(L.length?`<section class="wd-looks-grid">${L.map(lookCard).join('')}</section>`:`<div class="empty" style="margin-top:18px">Здесь будут внешности персонажей: имя и описание, которые можно быстро скопировать.<button class="ed" onclick="openLook()">${ICON('plus')} Добавить внешность</button></div>`);
   }else if(V==='fav'||V==='all'){
     $('title').textContent=V==='fav'?'Любимое':'Все образы';
-    const all=V==='fav'?S.items.filter(i=>i.fav):S.items,f=all.filter(match);
-    m.innerHTML=`<div class="cb"><span class="note">Все персонажи · ${on?f.length+' из ':''}${all.length} образов</span>${selBtn()}</div><div class="gr">${f.length?f.map(tile).join(''):(on||V==='all'?none:'<div class="empty">Здесь будут вещи, которые ты отметишь сердечком.</div>')}</div>`;
+    const all=V==='fav'?S.items.filter(i=>i.fav):S.items,f=all.filter(match),visible=V==='all'?f.slice(0,wdAllLimit):f;
+    m.innerHTML=`<div class="cb"><span class="note">Все персонажи · ${on?f.length+' из ':''}${all.length} образов</span>${selBtn()}</div><div class="gr">${f.length?visible.map(tile).join(''):(on||V==='all'?none:'<div class="empty">Здесь будут вещи, которые ты отметишь сердечком.</div>')}</div>${visible.length<f.length?`<button class="ghost" style="display:block;margin:20px auto" onclick="moreAllOutfits()">Ещё наряды · ${visible.length} из ${f.length}</button>`:''}`;
   }else if(V==='cat'){
     $('title').textContent=catName(catId);
     const its=itemsOf(charId).filter(i=>i.cat===catId&&match(i));
@@ -1646,7 +1647,7 @@ body.we-active:has(.wd-overview) nav button.on {background:var(--ac2);color:var(
 </style>
 <script src="wardrobe-themes.js?v=6"></script>
 <link rel="stylesheet" href="wardrobe-shared-pages.css?v=2">
-<script src="wardrobe-archive.js?v=18"></script>
+<script src="wardrobe-archive.js?v=19"></script>
 <style id="wd-main-menu-stability">
 header{min-width:0}header #title{min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}header button.ic{flex:none}
 body nav{width:min(94vw,560px);box-sizing:border-box;gap:3px;z-index:24}body nav button{min-width:0;flex:1;white-space:normal;line-height:1.15}
