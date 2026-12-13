@@ -766,8 +766,8 @@ body.sky[data-vibe=noir] .it .ph{filter:grayscale(.85);transition:filter .4s}bod
 .thm button.on{background:#fff;color:#17120d}
 .thm i{width:14px;height:14px;border-radius:50%;flex:none}
 </style>
-<link rel="stylesheet" href="wardrobe-theme-menu.css?v=1">
-<script src="wardrobe-theme-menu.js?v=1"></script>
+<link rel="stylesheet" href="wardrobe-theme-menu.css?v=2">
+<script src="wardrobe-theme-menu.js?v=2"></script>
 <style id="wd-archive-navigation-v1">
 /* Keep the six shared destinations visible on every screen, desktop and mobile. */
 body .wd-global-nav,body.select .wd-global-nav,body.oly .wd-global-nav{display:flex;position:fixed;left:50%;right:auto;transform:translateX(-50%);bottom:max(12px,env(safe-area-inset-bottom));z-index:35;width:min(94vw,620px);box-sizing:border-box;justify-content:space-between;gap:3px;padding:7px;border-radius:22px;border:1px solid #e8d5b94d;background:#17130feb;backdrop-filter:blur(16px);box-shadow:0 10px 32px #0005}
@@ -806,6 +806,17 @@ body.select .hs .vig{background:linear-gradient(90deg,rgba(18,13,9,.12),transpar
 @media(max-width:640px){body.select .hs .hero-side{right:10px;width:43vw;top:62px;bottom:80px;gap:8px}body.select .hs .hero-side .menu{gap:7px;padding-left:4px}body.select .hs .hero-side .mi{gap:6px}body.select .hs .hero-side .mi .t{font-size:clamp(12px,3.8vw,18px);overflow-wrap:anywhere}body.select .hs .hero-side .glob{gap:6px;justify-content:flex-end}body.select .hs .cap{left:12px;max-width:49vw;bottom:86px}body.select .hs .cap h1{font-size:clamp(28px,9vw,54px)}body.select .hs .cap .st{gap:4px}}
 @media(prefers-reduced-motion:reduce){body.select .hs .pic,.hs .mi,.fade{transition:none!important;animation:none!important}}
 </style>
+<style id="wd-persistent-menu">
+body.select .bar{display:flex;position:fixed;top:max(10px,env(safe-area-inset-top));left:clamp(10px,3vw,42px);right:clamp(10px,3vw,42px);width:auto;margin:0;padding:6px 10px;z-index:45;border:1px solid #e8d5b94d;border-radius:20px;background:#17130fe8;color:#f4e9d8;backdrop-filter:blur(8px)}
+body .bar,body.oly .bar{z-index:45;gap:8px;min-width:0;box-sizing:border-box}
+body .bar .home{min-width:0;flex:1;overflow:hidden}
+body .bar .home b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+body .bar .tools{flex:none;gap:5px;margin-left:0}
+body .bar .tools .tb{flex:none;width:36px;height:36px}
+body .wd-global-nav,body.select .wd-global-nav,body.oly .wd-global-nav{z-index:44;max-width:620px}
+body.select .hs .hero-side{top:clamp(84px,12vh,112px)}
+@media(max-width:640px){body .bar .tools .tb{width:32px;height:32px}body .bar .home b{font-size:clamp(14px,4vw,20px)}body .bar .home{gap:4px}body .bar .home .x{display:none}body.select .hs .hero-side{top:70px}body.oly .bar{padding:6px 8px;gap:5px}}
+</style>
 </head>
 <body class="select">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -837,10 +848,7 @@ body.select .hs .vig{background:linear-gradient(90deg,rgba(18,13,9,.12),transpar
 
 <div class="bar">
   <div class="home" onclick="go('home')"><span class="x">✕</span><b id="barName">Гардероб</b><small id="barSub"></small></div>
-  <button class="nv" data-go="shelf" onclick="go('shelf')"><span class="t">Полки<small>shelves</small></span><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></span></button>
-  <button class="nv" data-go="find" onclick="clearF();go('find')"><span class="t">Образы<small>all looks</small></span><span class="ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></span></button>
-  <button class="nv" data-go="fav" onclick="go('fav')"><span class="t">Любимое<small>favorites</small></span><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></span></button>
-  <div class="tools"><button class="tb thb" onclick="event.stopPropagation();thMenu(this)" title="Сменить тему" aria-label="Тема" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 0 0 17z" fill="currentColor"/></svg></button><button class="tb" onclick="pull()" title="Обновить с GitHub"><svg viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M4 20h16"/></svg></button><button class="tb pushb ed" id="bPush" onclick="push()" title="Сохранить на GitHub"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg></button><button class="tb" onclick="openGh()" title="Настройки GitHub"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg></button></div>
+  <div class="tools"><button class="tb thb" onclick="event.stopPropagation();thMenu(this)" title="Сменить тему" aria-label="Тема" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 0 0 17z" fill="currentColor"/></svg></button><button class="tb" onclick="pull()" title="Обновить с GitHub"><svg viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M4 20h16"/></svg></button><button class="tb pushb ed" id="bPush" onclick="push()" title="Сохранить на GitHub"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg></button><button class="tb" onclick="openWardrobeMenu(this)" title="Меню гардероба" aria-label="Меню гардероба" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg></button></div>
 </div>
 
 <div id="view"></div>
@@ -994,7 +1002,11 @@ const colSrc=d=>{d=d||'';const m=d.match(/main colou?r:\s*([^.]*)/i);return m?m[
 const colorsOf=i=>{const t=colSrc(i.desc);return COL.filter(c=>c[3].test(t)).map(c=>c[0])};
 const filterOn=()=>!!(F.q||F.c.size);
 function match(i){
-  if(F.q&&!((i.desc||'')+' '+(i.nai||'')+' '+catName(i.cat)).toLowerCase().includes(F.q))return false;
+  if(F.q){
+    const c=S.cats.find(c=>c.id===i.cat);
+    const hay=[i.name,i.desc,i.naiPrompt||i.nai,catName(i.cat),c?.magazine?.title,charName(c?.char),...(Array.isArray(i.tags)?i.tags:[])].filter(Boolean).join(' ').toLowerCase();
+    if(!F.q.split(/\s+/).every(word=>hay.includes(word)))return false;
+  }
   if(F.c.size){const cs=colorsOf(i);for(const k of F.c)if(!cs.includes(k))return false}
   return true;
 }
@@ -1412,7 +1424,6 @@ const H_=id=>HERO[id]||{s:'',mood:'',ic:'<circle cx="12" cy="12" r="6"/>'};
 const SPRIG='<svg viewBox="0 0 24 24"><path d="M3 18c6-1 12-6 18-14"/><path d="M8 15c-1-2 0-4 2-5M12 12c-1-2 0-4 2-5M16 8c-1-2 0-3 1-4M9 15c2 0 4 1 5 3M13 11c2 0 4 1 5 2"/></svg>';
 const SV=p=>`<svg viewBox="0 0 24 24">${p}</svg>`;
 const T_PULL=SV('<path d="M12 4v12M7 11l5 5 5-5M4 20h16"/>'),T_PUSH=SV('<path d="M12 16V4M7 9l5-5 5 5M4 20h16"/>'),T_GEAR=SV('<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/>');
-const tools=()=>`<div class="tools"><button class="tb thb" onclick="event.stopPropagation();thMenu(this)" title="Сменить тему" aria-label="Тема" aria-haspopup="menu" aria-expanded="false">${T_THEME}</button><button class="tb" onclick="pull()" title="Обновить с GitHub">${T_PULL}</button><button class="tb pushb ed" onclick="push()" title="Сохранить на GitHub">${T_PUSH}</button><button class="tb" onclick="openGh()" title="Настройки GitHub">${T_GEAR}</button></div>`;
 let BV='k',LIST=[],detPushed=false;try{BV=localStorage.getItem('wbv')==='w'?'w':'k'}catch(e){}
 const CAM={};
 
@@ -1467,7 +1478,7 @@ function render(){
   document.body.classList.toggle('select',V==='home'&&!oly);
   setAtmo(charId||(S.chars[0]||{}).id);zApply(['home','all'].includes(V)?null:S.chars.find(x=>x.id===charId));
   const c=S.chars.find(x=>x.id===charId);
-  const gl=V==='all'||V==='home'||!c;$('barName').textContent=gl?'Гардероб':c.name;$('barSub').textContent=gl?'':(H_(c.id).s?'· '+H_(c.id).s:'');
+  const gl=V==='all'||V==='home'||!c;$('barName').textContent=V==='home'?'Персонажи':gl?(favAll?'Любимое':'Все образы'):c.name;$('barSub').textContent=gl?'':(H_(c.id).s?'· '+H_(c.id).s:'');
   const navK=V==='cat'?'shelf':V;qsa('[data-go]').forEach(b=>b.classList.toggle('on',b.dataset.go===navK));
   if(V==='home')(sky?sHome:oly?oHome:vHeroes)();else if(V==='shelf')(sky?sChar:oly?oChar:vChar)();else vList();
   qsa('.thb').forEach(b=>b.title='Тема: '+TH_N[THM]+' · выбрать оформление');
@@ -1477,13 +1488,11 @@ function render(){
 /* ---------- 1. choose a hero ---------- */
 function vHeroes(){
   const H=S.chars;
-  if(!H.length){$('view').innerHTML=`<div class="hs"><div class="hs-empty empty" style="position:absolute;inset:0;display:grid;place-content:center">Здесь пока пусто.<button class="pbtn pri ed" style="background:var(--ink);color:var(--dark)" onclick="openCh()">+ добавить героя</button></div>${tools()}</div>`;return}
+  if(!H.length){$('view').innerHTML=`<div class="hs"><div class="hs-empty empty" style="position:absolute;inset:0;display:grid;place-content:center">Здесь пока пусто.<button class="pbtn pri ed" style="background:var(--ink);color:var(--dark)" onclick="openCh()">+ добавить героя</button></div></div>`;return}
   let k=Math.max(0,H.findIndex(c=>c.id===charId));
   $('view').innerHTML=`<div class="hs">
     <div class="pic" data-layer="0"></div><div class="pic" data-layer="1"></div>
     <div class="grain grainbg"></div><div class="vig"></div>
-    <div class="top"><span class="x">✕</span><b>Выбор героя</b></div>
-    ${tools()}
     <div class="hero-side"><div class="menu">${H.map((c,i)=>`<div class="mi" data-i="${i}"><div><span class="t">${esc(c.name)}</span><span class="s">${H_(c.id).s}</span></div><div class="ic">${SV(H_(c.id).ic)}</div></div>`).join('')}</div>
     <div class="glob"><button class="lnk2" onclick="go('all')">все образы</button><button class="lnk2" onclick="openFavAll()">любимое</button><button class="lnk2 ed" onclick="openCh()">+ герой</button></div></div><div class="cap" id="cap"></div></div>`;
   const layers=qsa('.hs .pic'),menu=qs('.hs .menu'),rows=qsa('.hs .mi');
@@ -1683,7 +1692,7 @@ function applyOriginalTheme(t){
 }
 window.wardrobeApplyTheme=applyOriginalTheme;
 window.wardrobeFlushTheme=()=>{if(!$('det').hidden)flush()};
-window.wardrobeThemeRoute=()=>({view:V,charId,catId,favAll,query:F.q});
+window.wardrobeThemeRoute=()=>({view:V==='home'?'chars':V,charId,catId,favAll,query:F.q});
 const T_THEME=SV('<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 0 0 17z" fill="currentColor"/>');
 function oFlow({key,kicker,title,cards,onOpen,extra}){
   const html=`<section class="o-hero"><div class="o-hello"><div class="k">${kicker}</div><h1>${title}</h1><div class="o-mea"></div>${extra||''}</div>
@@ -1927,17 +1936,18 @@ function sHome(){
   onresize=null;WALLKEY=d=>{HK+=d;sHome()};
 }
 function navigateSection(section){
+ WardrobeThemeMenu.close();
  if(section==='characters'){go('home');return}
  if(section==='shelf'){if(charId)go('shelf');else go('all');return}
  if(section==='fav'){openFavAll();return}
- if(section==='showcase'&&bridge?.showcaseEnabled?.()===false)return;
+
  bridge?.navigate?.(section,charId);
 }
 function refreshGlobalNavigation(){
- const active=V==='home'?'characters':V==='fav'||(V==='all'&&favAll)?'fav':'shelf';
+ const active=V==='home'?'characters':V==='fav'||(V==='all'&&favAll)?'fav':V==='all'?null:'shelf';
  for(const b of qsa('.wd-global-nav [data-section]')){
    b.classList.toggle('on',b.dataset.section===active);
-   b.hidden=b.dataset.section==='showcase'&&bridge?.showcaseEnabled?.()===false;
+   b.hidden=false;
  }
 }
 window.wardrobeRefreshNavigation=refreshGlobalNavigation;
@@ -1987,6 +1997,10 @@ $('dArchiveArt').addEventListener('close',()=>{archiveArtTicket++;archiveArtDraf
 function thMenu(btn){
  WardrobeThemeMenu.toggle(btn,bridge?.themeChoices?.()||[],setTheme);
 }
+function openWardrobeMenu(btn){
+ const actions=(bridge?.menuEntries?.()||[]).map(t=>({...t,run:()=>{if(t.id==='all'){clearF();go('all');return}bridge.openTool?.(t.id)}}));
+ WardrobeThemeMenu.actions(btn,actions);
+}
 // Use the host catalog and its IndexedDB/GitHub operations with the original display.
 function loadCatalog(){
   ({state:S,dirty}=bridge.snapshot());
@@ -2030,7 +2044,8 @@ if(bridge){
     const row=document.createElement('div');
     row.className='ml';
     for(const [text,action] of [
-      ['Выбрать тему',()=>{settings.close();const trigger=document.querySelector('.thb');if(trigger)thMenu(trigger)}],
+      ['Выбрать тему',()=>{settings.close();const trigger=document.querySelector('.bar .thb');if(trigger)thMenu(trigger)}],
+      ['Настройки оформления',()=>{settings.close();bridge.openTool?.('appearance')}],
       [bridge.showcaseEnabled?.()===false?'Показать полки на главной':'Скрыть полки на главной',()=>{bridge.setShowcase?.(bridge.showcaseEnabled?.()===false);settings.close();refreshGlobalNavigation()}],
       ...(can()?[['Стартовая тема сайта',()=>{settings.close();bridge.defaultThemeSettings?.()}]]:[]),
       ['Настройки GitHub',()=>{if(!$('det').hidden)flush();bridge.settings()}],
