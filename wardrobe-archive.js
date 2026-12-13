@@ -31,7 +31,7 @@
     window.wardrobeLeaveVinyl?.();
     frame=document.createElement('iframe');
     const url=new URL('archive.html',location.href);
-    url.searchParams.set('v','15');url.searchParams.set('theme',theme);
+    url.searchParams.set('v','16');url.searchParams.set('theme',theme);
     url.hash=initialHash||themeState.hashFor(from);
     frame.title='Гардероб · '+choices().find(t=>t.id===theme).name;
     frame.src=url;
@@ -83,7 +83,7 @@
   window.wardrobeResumeOriginal=section=>{
     if(dialog.open||!themeState.original(TH.view))return false;
     const c=route().charId||lastOriginalCharacter;
-    const hash=section==='characters'?'#/':section==='fav'?'#/favall':c?'#/h/'+encodeURIComponent(c):'#/all';
+    const hash=section==='characters'?'#/':section==='fav'?'#/favall':section==='all'?'#/all':c?'#/h/'+encodeURIComponent(c):'#/all';
     const url=new URL(location.href);url.searchParams.delete('section');history.replaceState(history.state,'',url);
     window.selectWardrobeTheme(TH.view,hash,false);return true;
   };
