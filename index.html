@@ -454,6 +454,7 @@ function openAppearance(focus){
 }
 let wdHomeDraft='',wdHomeTicket=0,wdHomeBusy=false;
 function homeArt(){const a=S.siteAppearance?.homeArt;return a&&typeof a.img==='string'&&a.img?a:null}
+window.wardrobeHasPublicHome=()=>!!homeArt();
 function homeCoord(v){return Number.isFinite(Number(v))?Math.max(0,Math.min(100,Number(v))):50}
 function refreshHomePreview(){
  const im=$('wdHomePreview');if(wdHomeDraft)im.src=wdHomeDraft;else im.removeAttribute('src');
@@ -1662,6 +1663,6 @@ body.we-active:has(.wd-overview) nav button.on {background:var(--ac2);color:var(
 </style>
 <script src="wardrobe-themes.js?v=6"></script>
 <link rel="stylesheet" href="wardrobe-shared-pages.css?v=1">
-<script src="wardrobe-archive.js?v=11"></script>
+<script src="wardrobe-archive.js?v=12"></script>
 </body>
 </html>
