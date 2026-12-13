@@ -31,7 +31,7 @@
     window.wardrobeLeaveVinyl?.();
     frame=document.createElement('iframe');
     const url=new URL('archive.html',location.href);
-    url.searchParams.set('v','20');url.searchParams.set('theme',theme);
+    url.searchParams.set('v','21');url.searchParams.set('theme',theme);
     url.hash=initialHash||themeState.hashFor(from);
     frame.title='Гардероб · '+choices().find(t=>t.id===theme).name;
     frame.src=url;

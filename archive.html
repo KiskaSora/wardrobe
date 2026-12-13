@@ -1000,8 +1000,9 @@ const COL=[
 ];
 const colSrc=d=>{d=d||'';const m=d.match(/main colou?r:\s*([^.]*)/i);return m?m[1]:d.slice(0,160)};
 const colorsOf=i=>{const t=colSrc(i.desc);return COL.filter(c=>c[3].test(t)).map(c=>c[0])};
-const filterOn=()=>!!(F.q||F.c.size);
+const filterOn=()=>!!(F.q||F.c.size||F.completion);
 function match(i){
+  if(!wdCompleteMatch(i))return false;
   if(F.q){
     const c=S.cats.find(c=>c.id===i.cat);
     const hay=[i.name,i.desc,i.naiPrompt||i.nai,catName(i.cat),c?.magazine?.title,charName(c?.char),...(Array.isArray(i.tags)?i.tags:[])].filter(Boolean).join(' ').toLowerCase();
@@ -1438,11 +1439,12 @@ function resetF(){clearF();render()}
 function setAtmo(ch){const c=S.chars.find(x=>x.id===ch);const u=THM==='arc'?(V==='home'?'':archiveImage(c)):heroImg(c);const bg=u?`url(${JSON.stringify(u)})`:'none';if($('atmo').style.backgroundImage!==bg)$('atmo').style.backgroundImage=bg}
 
 /* ---------- routing: the hash always mirrors V / charId / catId ---------- */
-function hashFor(){switch(V){case 'shelf':return '#/h/'+charId;case 'cat':return '#/s/'+catId;case 'fav':return '#/favall';case 'find':return '#/find/'+charId;case 'all':return favAll?'#/favall':'#/all';default:return '#/'}}
+function baseHashFor(){switch(V){case 'shelf':return '#/h/'+charId;case 'cat':return '#/s/'+catId;case 'fav':return '#/favall';case 'find':return '#/find/'+charId;case 'all':return favAll?'#/favall':'#/all';default:return '#/'}}
+function hashFor(){return baseHashFor()+(F.completion?'/'+F.completion:'')}
 let PENDING=null;
 function syncHash(){if(!S.chars.length||PENDING)return;const h=hashFor()+(openId&&!$('det').hidden?'/i/'+openId:'');if(location.hash!==h)history.replaceState(null,'',h);bridge?.syncRoute?.(h)}
 function navTo(h){if(location.hash===h)route();else location.hash=h}
-function go(v,c){archiveAllLimit=60;selOn=false;sel.clear();
+function go(v,c){archiveAllLimit=60;selOn=false;sel.clear();F.completion='';
   if(v==='fav'){openFavAll();return}
   if(v==='chars'||v==='home'){clearF();v='home';favAll=false}
   favAll=false;
@@ -1454,15 +1456,15 @@ function openShelf(ch,c){charId=ch;clearF();go('cat',c)}
 function openFavAll(){selOn=false;sel.clear();clearF();favAll=true;V='all';navTo('#/favall')}
 let lastKey='';
 function route(){
-  const h=location.hash||'#/',m=h.match(/^(.*?)(?:\/i\/([^/]+))?$/),b=m[1]||'#/',it=m[2];let p;
-  if((p=b.match(/^#\/h\/(.+)$/))){V='shelf';charId=p[1]}
-  else if((p=b.match(/^#\/s\/(.+)$/))){const c=S.cats.find(x=>x.id===p[1]);if(c){V='cat';catId=c.id;charId=c.char}else V='home'}
-  else if((p=b.match(/^#\/fav\/(.+)$/))){V='all';favAll=true;charId=p[1]}
-  else if((p=b.match(/^#\/find\/(.+)$/))){V='find';charId=p[1]}
-  else if(b==='#/all'){V='all';favAll=false}
-  else if(b==='#/favall'){V='all';favAll=true}
+  const h=location.hash||'#/',m=h.match(/^(.*?)(?:\/i\/([^/]+))?$/),b=m[1]||'#/',it=m[2];let p;const mode=b.match(/\/(missing|nai)$/);F.completion=mode?mode[1]:'';const base=mode?b.slice(0,-mode[0].length):b;
+  if((p=base.match(/^#\/h\/(.+)$/))){V='shelf';charId=p[1]}
+  else if((p=base.match(/^#\/s\/(.+)$/))){const c=S.cats.find(x=>x.id===p[1]);if(c){V='cat';catId=c.id;charId=c.char}else V='home'}
+  else if((p=base.match(/^#\/fav\/(.+)$/))){V='all';favAll=true;charId=p[1]}
+  else if((p=base.match(/^#\/find\/(.+)$/))){V='find';charId=p[1]}
+  else if(base==='#/all'){V='all';favAll=false}
+  else if(base==='#/favall'){V='all';favAll=true}
   else V='home';
-  const key=V+'|'+charId+'|'+catId+'|'+favAll,changed=key!==lastKey;lastKey=key;
+  const key=V+'|'+charId+'|'+catId+'|'+favAll+'|'+(F.completion||''),changed=key!==lastKey;lastKey=key;
   if(!it&&!$('det').hidden){flush();$('det').hidden=true;document.body.style.overflow='';detPushed=false;if(!changed){refreshTiles();return}}
   if(changed||!$('view').innerHTML){render();scrollTo(0,0)}
   if(it&&($('det').hidden||openId!==it))showDet(it);
@@ -1483,7 +1485,7 @@ function render(){
   const navK=V==='cat'?'shelf':V;qsa('[data-go]').forEach(b=>b.classList.toggle('on',b.dataset.go===navK));
   if(V==='home')(sky?sHome:oly?oHome:vHeroes)();else if(V==='shelf')(sky?sChar:oly?oChar:vChar)();else vList();
   qsa('.thb').forEach(b=>b.title='Тема: '+TH_N[THM]+' · выбрать оформление');
-  refreshGlobalNavigation();mark(dirty);syncHash();lastKey=V+'|'+charId+'|'+catId+'|'+favAll;
+  refreshGlobalNavigation();mark(dirty);syncHash();lastKey=V+'|'+charId+'|'+catId+'|'+favAll+'|'+(F.completion||'');
 }
 
 /* ---------- 1. choose a hero ---------- */
@@ -1693,7 +1695,7 @@ function applyOriginalTheme(t){
 }
 window.wardrobeApplyTheme=applyOriginalTheme;
 window.wardrobeFlushTheme=()=>{if(!$('det').hidden)flush()};
-window.wardrobeThemeRoute=()=>({view:V==='home'?'chars':V,charId,catId,favAll,query:F.q});
+window.wardrobeThemeRoute=()=>({view:V==='home'?'chars':V,charId,catId,favAll,query:F.q,completion:F.completion});
 const T_THEME=SV('<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 0 0 17z" fill="currentColor"/>');
 function oFlow({key,kicker,title,cards,onOpen,extra}){
   const html=`<section class="o-hero"><div class="o-hello"><div class="k">${kicker}</div><h1>${title}</h1><div class="o-mea"></div>${extra||''}</div>
@@ -2080,7 +2082,10 @@ function wdScopeItems(){return (V==='shelf'?itemsOf(charId):LIST).filter(match)}
 function wdSelectAll(){if(!can())return;selOn=true;sel.clear();for(const i of wdScopeItems())sel.add(i.id);render()}
 function wdSmartSelected(){if(!sel.size)return toast('Выбери наряды');window.smartImportExisting(S.items.filter(i=>sel.has(i.id)))}
 function wdQuickImport(){const list=wdScopeItems();if(!list.length)return toast('Нет нарядов для импорта');window.smartImportExisting(list)}
-function wdSelectionUI(){for(const b of $('sb').querySelectorAll('[data-needs-selection]'))b.disabled=!sel.size;if(!can()||!['all','fav','cat','find','shelf'].includes(V))return;const root=$('view');if(root.querySelector('.wd-quick-actions'))return;const row=document.createElement('div');row.className='wd-quick-actions ed';for(const [label,fn] of [['+ Добавить',()=>openAdd(V==='cat'?catId:undefined)],['Умный импорт',wdQuickImport],['Выбрать',()=>{if(V==='shelf'){V='find';render();syncHash();}if(!selOn)toggleSel()}],['Выбрать всё',()=>{if(V==='shelf'){V='find';render();syncHash();}wdSelectAll()}]]){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;row.append(b)}const grid=$('g');if(grid)grid.before(row);else {const form=root.querySelector('main .find');if(form)form.after(row);else root.querySelector('main')?.prepend(row)}}
+function wdCompleteMatch(i){return F.completion==='missing'?!String(i.desc||'').trim():F.completion==='nai'?!String(i.naiPrompt||i.nai||'').trim():true}
+function wdCompletionButtons(){const row=document.createElement('div');row.className='wd-completion-tools';for(const [id,label] of [['all','Все'],['missing','Без описания'],['nai','Без NovelAI']]){const b=document.createElement('button');b.type='button';b.textContent=label;b.classList.toggle('on',(F.completion||'all')===id);b.setAttribute('aria-pressed',String((F.completion||'all')===id));b.onclick=()=>wdSetCompletion(id);row.append(b)}return row}
+function wdSetCompletion(id){if(V==='shelf'){V='find';F.q='';F.c.clear()}F.completion=id==='all'?'':id;archiveAllLimit=60;sel.clear();selOn=false;render();syncHash()}
+function wdSelectionUI(){for(const b of $('sb').querySelectorAll('[data-needs-selection]'))b.disabled=!sel.size;if(!['all','fav','cat','find','shelf'].includes(V))return;const root=$('view');if(!root.querySelector('.wd-completion-tools')){const anchor=root.querySelector('#g')||root.querySelector('main .find');if(anchor){if(anchor.id==='g')anchor.before(wdCompletionButtons());else anchor.after(wdCompletionButtons())}}if(!can())return;if(root.querySelector('.wd-quick-actions'))return;const row=document.createElement('div');row.className='wd-quick-actions ed';for(const [label,fn] of [['+ Добавить',()=>openAdd(V==='cat'?catId:undefined)],['Умный импорт',wdQuickImport],['Выбрать',()=>{if(V==='shelf'){V='find';render();syncHash();}if(!selOn)toggleSel()}],['Выбрать всё',()=>{if(V==='shelf'){V='find';render();syncHash();}wdSelectAll()}]]){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;row.append(b)}const grid=$('g');if(grid)grid.before(row);else {const form=root.querySelector('main .find');if(form)form.after(row);else root.querySelector('main')?.prepend(row)}}
 {const b=document.createElement('button');b.type='button';b.textContent='•••';b.setAttribute('aria-label','Все действия с выбранными');b.dataset.needsSelection='';b.onclick=()=>wdArchiveActions([...sel]);$('sb').insertBefore(b,$('sb').lastElementChild);const prev=render;render=function(){prev();wdSelectionUI()};const old=pick;pick=function(id,el){old(id,el);wdSelectionUI()};wdSelectionUI()}
 </script>
 <script src="wardrobe-import.js?v=1"></script>
@@ -2203,5 +2208,6 @@ const photo=el('input');photo.type='file';photo.accept='image/*';photo.hidden=tr
 })();
 </script>
 <script>for(const id of ['vDesc','vNai'])$(id).addEventListener('input',fit);</script>
+<link rel="stylesheet" href="wardrobe-maison.css?v=1">
 </body>
 </html>

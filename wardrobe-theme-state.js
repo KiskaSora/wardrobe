@@ -34,7 +34,7 @@ function hashFor(route={}){
  else if(route.view==='fav')h='#/favall';
  else if(route.view==='find'&&char)h='#/find/'+encodeURIComponent(char);
  else if(route.view==='all')h=route.favAll?'#/favall':'#/all';
- return h;
+ return h+(['missing','nai'].includes(route.completion)&&h!=='#/'?'/'+route.completion:'');
 }
 const choices=t=>themes.map(([id,name,colors,note])=>({id,name,colors,note,active:active(t)===id}));
 const valid=id=>themes.some(t=>t[0]===id);

@@ -151,3 +151,5 @@ test('archive uses one persistent toolbar, including character selection',()=>{
 test('original smart import opens inside the original surface',()=>{const a=fs.readFileSync(path.join(__dirname,'../archive.html'),'utf8');assert.match(a,/function wdSmartSelected\(\).*window\.smartImportExisting/);assert.match(a,/bridge\.saveImportedFields\(mapped\)/);assert.doesNotMatch(a,/bridge\.selectionTool\('smart'/);});
 
 test('legacy magazine interface settings migrate to one rounded style',()=>{const t=themes.migrate({sty:'mag',journal:'paper'});assert.equal(t.sty,'cl');assert.equal(t.journal,'theme');const index=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');const archive=fs.readFileSync(path.join(__dirname,'../archive.html'),'utf8');for(const html of [index,archive])assert.match(html,/wardrobe-ui\.css/);assert.doesNotMatch(index,/top\.append\(modeControl\(\)\)/);});
+
+test('completion routes include all or collection filters',()=>{assert.equal(themes.hashFor({view:'all',completion:'missing'}),'#/all/missing');assert.equal(themes.hashFor({view:'cat',catId:'c1',completion:'nai'}),'#/s/c1/nai');});

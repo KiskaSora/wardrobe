@@ -269,7 +269,7 @@ dialog{border:1px solid var(--bd);box-shadow:0 20px 60px rgba(0,0,0,.45)}
 <div id="st"></div>
 
 <script src="wardrobe-sync.js?v=3"></script>
-<script src="wardrobe-theme-state.js?v=6"></script>
+<script src="wardrobe-theme-state.js?v=7"></script>
 <script src="wardrobe-theme-menu.js?v=2"></script>
 <script>
 const $=id=>document.getElementById(id);
@@ -369,8 +369,9 @@ const COL=[
 ];
 const colSrc=d=>{d=d||'';const m=d.match(/main colou?r:\s*([^.]*)/i);return m?m[1]:d.slice(0,160)};
 const colorsOf=i=>{const t=colSrc(i.desc);return COL.filter(c=>c[3].test(t)).map(c=>c[0])};
-const filterOn=()=>!!(F.q||F.c.size||window.w26FilterActive?.());
+const filterOn=()=>!!(F.q||F.c.size||F.completion||window.w26FilterActive?.());
 function match(i){
+  if(!wdCompleteMatch(i))return false;
   if(F.q){
     const c=S.cats.find(c=>c.id===i.cat);
     const hay=[i.name,i.desc,i.naiPrompt,catName(i.cat),c?.magazine?.title,charName(c?.char),...(Array.isArray(i.tags)?i.tags:[])].filter(Boolean).join(' ').toLowerCase();
@@ -1109,7 +1110,7 @@ function parseWardrobeImport(raw,mode='auto'){return WardrobeImport.parse(raw,mo
  function coverItems(c){return (Array.isArray(c.coverIds)?c.coverIds:[]).map(id=>S.items.find(i=>i.id===id&&i.cat===c.id)).filter(Boolean).slice(0,3)}
  function showCover(cid){const c=S.cats.find(x=>x.id===cid);if(!c||!can())return;const selected=new Set(coverItems(c).map(i=>i.id));coverBox.body.replaceChildren(el('p','note','Выбери от одной до трёх картинок этой категории. Новые файлы не создаются.'));for(const i of S.items.filter(x=>x.cat===cid)){const {r,d}=row(i);const b=el('input');b.type='checkbox';b.style.width='22px';b.checked=selected.has(i.id);b.onchange=()=>{if(b.checked&&selected.size>=3){b.checked=false;return toast('Максимум 3 картинки')}b.checked?selected.add(i.id):selected.delete(i.id)};r.prepend(b);coverBox.body.append(r)}coverBox.body.append(btn('Убрать обложку',async()=>{if(await change({...S,cats:S.cats.map(x=>x.id===cid?{...x,coverIds:[]}:x)}))coverBox.d.close()}),btn('Сохранить обложку',async()=>{if(await change({...S,cats:S.cats.map(x=>x.id===cid?{...x,coverIds:[...selected]}:x)}))coverBox.d.close()},true));coverBox.d.showModal()}
  function coverNode(c){const imgs=coverItems(c);if(!imgs.length)return null;const r=el('div','w26cover');for(const i of imgs){const im=el('img');im.src=i.img;im.loading='lazy';r.append(im)}r.append(el('span','',S.items.filter(i=>i.cat===c.id).length+' нарядов'));return r}
- function setup(){toolRow.replaceChildren();if(V!=='chars'&&V!=='looks'){toolRow.append(btn('Теги'+(activeTags.size?' · '+activeTags.size:''),showFilters),btn(blank?'✓ Без описания':'Без описания',()=>{blank=!blank;render()}),btn('⚄ Случайный',randomOutfit));if(can()&&V==='cat'){toolRow.append(btn('Порядок',showOrder),btn('Обложка',()=>showCover(catId)),btn(sorting?'✓ Перетаскивание':'Перетаскивание',()=>{if(filterOn())return toast('Сбрось фильтры для сортировки');sorting=!sorting;render()}))}if(can()&&selOn){toolRow.append(btn('Теги выбранных',()=>metaEdit(S.items.filter(i=>sel.has(i.id)))),btn('В черновики',()=>toDraft(S.items.filter(i=>sel.has(i.id)))))} } if(V==='cat'){const c=S.cats.find(x=>x.id===catId);const cover=c&&coverNode(c);if(cover)$('main').querySelector('.cb')?.after(cover)}else if(V==='shelf'&&!filterOn()){for(const sh of $('main').querySelectorAll('.sh')){const link=sh.querySelector('.hd .lk');const c=S.cats.find(x=>link?.getAttribute('onclick')===`go('cat','${x.id}')`);const cover=c&&coverNode(c);if(cover)sh.querySelector('.hd')?.after(cover)}}if(sorting&&V==='cat'&&!filterOn()&&!selOn&&can()){for(const t of $('main').querySelectorAll('.t[data-w22-id]')){t.draggable=true;t.classList.add('w26grab');t.ondragstart=e=>{dragId=t.dataset.w22Id;e.dataTransfer.setData('text/plain',dragId)};t.ondragover=e=>{if(dragId){e.preventDefault();t.classList.add('w26over')}};t.ondragleave=()=>t.classList.remove('w26over');t.ondragend=()=>{dragId='';document.querySelectorAll('.w26over').forEach(x=>x.classList.remove('w26over'))};t.ondrop=async e=>{e.preventDefault();const ids=S.items.filter(i=>i.cat===catId).map(i=>i.id),a=ids.indexOf(dragId),b=ids.indexOf(t.dataset.w22Id);dragId='';if(a>=0&&b>=0&&a!==b){ids.splice(b,0,ids.splice(a,1)[0]);await reorder(ids)}}}}}
+ function setup(){toolRow.replaceChildren();if(V!=='chars'&&V!=='looks'){toolRow.append(btn('Теги'+(activeTags.size?' · '+activeTags.size:''),showFilters),btn('⚄ Случайный',randomOutfit));if(can()&&V==='cat'){toolRow.append(btn('Порядок',showOrder),btn('Обложка',()=>showCover(catId)),btn(sorting?'✓ Перетаскивание':'Перетаскивание',()=>{if(filterOn())return toast('Сбрось фильтры для сортировки');sorting=!sorting;render()}))}if(can()&&selOn){toolRow.append(btn('Теги выбранных',()=>metaEdit(S.items.filter(i=>sel.has(i.id)))),btn('В черновики',()=>toDraft(S.items.filter(i=>sel.has(i.id)))))} } if(V==='cat'){const c=S.cats.find(x=>x.id===catId);const cover=c&&coverNode(c);if(cover)$('main').querySelector('.cb')?.after(cover)}else if(V==='shelf'&&!filterOn()){for(const sh of $('main').querySelectorAll('.sh')){const link=sh.querySelector('.hd .lk');const c=S.cats.find(x=>link?.getAttribute('onclick')===`go('cat','${x.id}')`);const cover=c&&coverNode(c);if(cover)sh.querySelector('.hd')?.after(cover)}}if(sorting&&V==='cat'&&!filterOn()&&!selOn&&can()){for(const t of $('main').querySelectorAll('.t[data-w22-id]')){t.draggable=true;t.classList.add('w26grab');t.ondragstart=e=>{dragId=t.dataset.w22Id;e.dataTransfer.setData('text/plain',dragId)};t.ondragover=e=>{if(dragId){e.preventDefault();t.classList.add('w26over')}};t.ondragleave=()=>t.classList.remove('w26over');t.ondragend=()=>{dragId='';document.querySelectorAll('.w26over').forEach(x=>x.classList.remove('w26over'))};t.ondrop=async e=>{e.preventDefault();const ids=S.items.filter(i=>i.cat===catId).map(i=>i.id),a=ids.indexOf(dragId),b=ids.indexOf(t.dataset.w22Id);dragId='';if(a>=0&&b>=0&&a!==b){ids.splice(b,0,ids.splice(a,1)[0]);await reorder(ids)}}}}}
  const oldRender=render;render=function(){oldRender();setup()};
  const prevOpenAdd=openAdd;openAdd=function(cat){const cb=$('w26AsDraft');if(cb)cb.checked=false;prevOpenAdd(cat)};
  const bulk=$('wdBulk');if(bulk){const label=el('label','w26line');const cb=el('input');cb.type='checkbox';cb.id='w26AsDraft';cb.style.width='22px';label.append(cb,el('span','','Сохранить как черновики'));bulk.querySelector('.wb-foot').before(label);label.style.padding='0 16px 8px';}
@@ -1159,7 +1160,7 @@ html,dialog,#det .db{scrollbar-width:thin;scrollbar-color:#d6a0b7 transparent}
 @media(max-width:899px){#det.w27-reading{display:block;padding:10px 10px calc(66px + env(safe-area-inset-bottom,0px));overflow-y:auto}#det.w27-reading .dp{height:64dvh;min-height:230px;border-radius:6px 6px 0 0!important}#det.w27-reading .db{width:100%;max-width:none;height:auto;max-height:none;overflow:visible;margin:0;border-radius:0 0 6px 6px!important;padding:20px}#det.w27-reading .w273-footer{position:fixed;left:10px;right:10px;bottom:env(safe-area-inset-bottom,0px);border-radius:6px 6px 0 0;grid-template-columns:1fr auto;gap:5px;padding:8px}.w273-footer>.w273-caption{display:none}.w273-footer .w273-pages{gap:6px}.w273-footer button{padding:7px 8px}}
 
 </style>
-<script src="living-archive.js?v=4.0"></script>
+<script src="living-archive.js?v=4.1"></script>
 <!-- Phantom Vinyl standalone mode retired; vinyl artwork remains in Living Archive. -->
 <script>
 (()=>{'use strict';
@@ -1215,7 +1216,7 @@ html,dialog,#det .db{scrollbar-width:thin;scrollbar-color:#d6a0b7 transparent}
  const priorEnter=enterChar;enterChar=function(id){editorial=null;priorEnter(id)};
  function openEditorialItem(i){if(!i||!owner(i))return;charId=owner(i);clearF();V='chars';openItem(i.id)}
  function openIssue(c){if(!c)return;editorial=null;charId=c.char;clearF();go('cat',c.id)}
- window.wardrobeHostRoute=()=>V==='fav'?{view:'all',favAll:true,charId}:editorial==='home'||editorial==='showcase'?{view:editorial,charId}:editorial==='favorites'?{view:'all',favAll:true}:editorial==='journals'?{view:'journals',charId}:{view:V,charId,catId,query:F.q};
+ window.wardrobeHostRoute=()=>V==='fav'?{view:'all',favAll:true,charId,completion:F.completion}:editorial==='home'||editorial==='showcase'?{view:editorial,charId}:editorial==='favorites'?{view:'all',favAll:true}:editorial==='journals'?{view:'journals',charId}:{view:V,charId,catId,query:F.q,completion:F.completion};
  window.wardrobeRestoreRoute=(route)=>{
    window.wardrobeLeaveVinyl?.();
    const c=S.cats.find(x=>x.id===route.catId),ch=S.chars.find(x=>x.id===route.charId);
@@ -1227,6 +1228,7 @@ html,dialog,#det .db{scrollbar-width:thin;scrollbar-color:#d6a0b7 transparent}
    else if(route.view==='looks'){go('looks')}
    else if(route.view==='home'||route.view==='showcase'){showEditorial(route.view)}
    else go('chars');
+   if(route.completion&&['missing','nai'].includes(route.completion))wdSetCompletion(route.completion);
  };
  window.wardrobeHostNavigate=(section,character)=>{
    if(character&&S.chars.some(c=>c.id===character))charId=character;
@@ -1253,111 +1255,33 @@ html,dialog,#det .db{scrollbar-width:thin;scrollbar-color:#d6a0b7 transparent}
   return frame;
  }
 
+ let maisonFeatured=0,maisonOwner='Sora',maisonPins=[];
+ try{maisonOwner=localStorage.getItem('wd-owner-name')||'Sora';maisonPins=JSON.parse(localStorage.getItem('wd-home-pins')||'[]');if(!Array.isArray(maisonPins))maisonPins=[]}catch(_){}
+ const emptyDesc=i=>!String(i.desc||'').trim(),emptyNai=i=>!String(i.naiPrompt||i.nai||'').trim();
+ function homeRoute(view,c,completion){const r={view,charId:c?.char,catId:c?.id,completion};if(WardrobeThemes.original(TH.view)){window.selectWardrobeTheme(TH.view,WardrobeThemes.hashFor(r),false);return}window.wardrobeRestoreRoute(r)}
+ function homePerson(c){if(WardrobeThemes.original(TH.view))window.selectWardrobeTheme(TH.view,'#/h/'+encodeURIComponent(c.id),false);else enterChar(c.id)}
  function drawOverview(root,items,cats){
-  root.classList.add('wd-overview');
-  const categories=new Map(cats.map(c=>[c.id,c]));
-  const latest=items.slice().reverse().sort((a,b)=>dateId(b)-dateId(a));
-  const featured=latest.find(i=>i.img);
-  const recentItems=latest.filter(i=>i!==featured).slice(0,5);
-
-  const summary=el('section','wd-overview-summary');
-  const title=el('div','wd-overview-title');
-  title.append(el('h2','','Мой гардероб'));
-  const actions=el('div','wd-overview-actions');
-  if(featured){
-   const collection=categories.get(featured.cat);
-   const preview=el('div','wd-overview-preview');
-   preview.append(el('span','wd-overview-label','Свежий образ'),el('h3','',featured.name||collection.name));
-   const subtitle=featured.name?charName(collection.char)+' · '+collection.name:charName(collection.char);
-   preview.append(el('p','',subtitle));
-   title.append(preview);
-   actions.append(button('Смотреть образ',()=>openEditorialItem(featured),true));
-   const coverButton=button('',()=>openEditorialItem(featured));
-   coverButton.className='wd-overview-cover';
-   coverButton.setAttribute('aria-label','Открыть '+(featured.name||collection.name));
-   coverButton.append(overviewImage(featured.img,'wd-overview-cover-frame',true));
-   summary.classList.add('wd-overview-with-cover');
-   summary.append(coverButton);
-  }
-  if(items.length)actions.append(button('Случайный наряд',()=>{
-   const other=items.filter(i=>i.id!==lastSurprise);
-   const pool=other.length?other:items;
-   const outfit=pool[Math.floor(Math.random()*pool.length)];
-   lastSurprise=outfit.id;
-   openEditorialItem(outfit);
-  }));
-  title.append(actions);
-
-  const totals=el('dl','wd-overview-totals');
-  const counts=[
-   ['Наряды',items.length],
-   ['Коллекции',cats.length],
-   ['Персонажи',S.chars.length],
-   ['Избранное',items.filter(i=>i.fav).length]
-  ];
-  for(const [label,value] of counts){
-   const stat=el('div','wd-overview-stat');
-   stat.append(el('dt','',label),el('dd','',overviewNumber.format(value)));
-   totals.append(stat);
-  }
-  summary.prepend(title);
-  summary.append(totals);
-  root.append(summary);
-
-  const recent=el('section','wd-overview-panel wd-overview-new');
-  const recentHeading=el('div','wd-overview-section-head');
-  recentHeading.append(el('h2','','Последние добавления'));
-  const now=Date.now();
-  const weekCount=items.filter(i=>dateId(i)<=now&&isNew(i)).length;
-  if(weekCount)recentHeading.append(el('span','wd-overview-week',overviewNumber.format(weekCount)+' за 7 дней'));
-  recent.append(recentHeading);
-  if(recentItems.length){
-   const list=el('ul','wd-overview-recent');
-   for(const i of recentItems){
-    const c=categories.get(i.cat);
-    const row=el('li');
-    const entry=button('',()=>openEditorialItem(i));
-    entry.className='wd-overview-entry';
-    const text=el('span','wd-overview-entry-label');
-    text.append(el('strong','',i.name||c.name),el('small','',charName(c.char)));
-    const timestamp=dateId(i);
-    if(timestamp>=1e12&&timestamp<1e13){
-     const date=new Date(timestamp);
-     const time=el('time','',shortDate.format(date));
-     time.dateTime=date.toISOString();
-     text.append(time);
-    }
-    entry.append(overviewImage(i.img,'wd-overview-thumb'),text);
-    row.append(entry);
-    list.append(row);
-   }
-   recent.append(list);
-  }else if(!featured)recent.append(el('p','we-empty','Добавленные наряды появятся здесь.'));
-  if(recentItems.length||!featured)root.append(recent);
-
-  const breakdown=el('details','wd-overview-panel wd-overview-distribution');
-  breakdown.append(el('summary','','Наряды по персонажам'));
-  const byCharacter=new Map(S.chars.map(c=>[c.id,0]));
-  for(const i of items){
-   const id=categories.get(i.cat).char;
-   byCharacter.set(id,byCharacter.get(id)+1);
-  }
-  const ranked=S.chars.map(c=>({name:c.name,count:byCharacter.get(c.id)})).sort((a,b)=>b.count-a.count);
-  if(ranked.length){
-   const list=el('ul','wd-overview-breakdown');
-   for(const {name,count} of ranked){
-    const row=el('li','wd-overview-person');
-    const bar=el('div','wd-overview-track');
-    const fill=el('span');
-    fill.style.width=(items.length?100*count/items.length:0)+'%';
-    bar.setAttribute('aria-hidden','true');
-    bar.append(fill);
-    row.append(el('span','',name),el('strong','',overviewNumber.format(count)),bar);
-    list.append(row);
-   }
-   breakdown.append(list);
-  }else breakdown.append(el('p','we-empty','Персонажей пока нет.'));
-  root.append(breakdown);
+  root.classList.add('wd-overview','wd-maison');
+  const groups=new Map(cats.map(c=>[c.id,[]]));for(const i of items)groups.get(i.cat)?.push(i);
+  const counts=c=>{const a=groups.get(c.id)||[];return {n:a.length,m:a.filter(emptyDesc).length,p:a.filter(emptyNai).length}};
+  const sorted=cats.slice().sort((a,b)=>Math.max(dateId(b),...(groups.get(b.id)||[]).map(dateId))-Math.max(dateId(a),...(groups.get(a.id)||[]).map(dateId)));
+  const byPerson=new Map(S.chars.map(c=>[c.id,{n:0,m:0}]));for(const c of cats){const r=byPerson.get(c.char),x=counts(c);if(r){r.n+=x.n;r.m+=x.m}}
+  const missing=items.filter(emptyDesc).length,nai=items.filter(emptyNai).length,pct=items.length?Math.round((items.length-missing)*100/items.length):0;
+  const btn=(label,fn,cls='mh-btn')=>{const b=button(label,fn);b.className=cls;return b};
+  const txt=(tag,cls,value)=>el(tag,cls,value);
+  const row=cls=>el('div',cls);
+  const bar=(n,m)=>{const a=row('mh-progress'),fill=el('i');fill.style.width=(n?100*(n-m)/n:0)+'%';a.append(fill);return a};
+  const section=(title,sub,fn)=>{const s=el('section','mh-section'),h=row('mh-section-head'),d=row('');d.append(txt('span','mh-kicker',sub),txt('h2','',title));h.append(d);if(fn)h.append(btn('Смотреть все ↗',fn));s.append(h);return s};
+  const card=c=>{const x=counts(c),box=el('article','mh-collection'),hit=btn('',()=>homeRoute('cat',c),'mh-cover');hit.append(cover(c));const info=row('mh-collection-info');info.append(txt('strong','',c.name),txt('small','',charName(c.char)));const r=row('mh-count-row');r.append(txt('span','',x.n+' образов'),btn(x.m?x.m+' без описания':'✓ Готово',()=>homeRoute('cat',c,'missing'),'mh-mini'+(x.m?' mh-warn':'')));info.append(r,bar(x.n,x.m));box.append(hit,info);return box};
+  const rail=()=>row('mh-rail');
+  const hero=el('section','mh-hero'),intro=row('mh-intro'),k=row('mh-brandline');k.append(txt('span','mh-kicker','THE PRIVATE FASHION HOUSE · Nº 01'),btn('✎',()=>{const name=prompt('Имя владельца гардероба',maisonOwner);if(name===null)return;maisonOwner=name.trim().slice(0,40)||'Sora';try{localStorage.setItem('wd-owner-name',maisonOwner)}catch(_){}render()},'mh-mini'));intro.append(k);const h=el('h2');h.append(document.createTextNode(maisonOwner+'’s'),el('br'),txt('em','','Wardrobe'));intro.append(h,txt('p','', 'Личный гардероб, в котором у каждого мира своя история. '+cats.length+' коллекций · '+items.length+' образов.'));
+  const controls=row('mh-controls');if(sorted.length){const c=sorted[maisonFeatured%sorted.length];controls.append(btn('Открыть выпуск ↗',()=>homeRoute('cat',c),'mh-btn mh-primary'),btn('Следующий ✦',()=>{maisonFeatured=(maisonFeatured+1)%sorted.length;render()}));const visual=row('mh-visual');for(const [idx,cls] of [[-1,'left'],[1,'right'],[0,'center']]){const x=sorted[(maisonFeatured+idx+sorted.length)%sorted.length],b=btn('',()=>homeRoute('cat',x),'mh-feature '+cls);b.append(cover(x));visual.append(b)}visual.append(txt('span','mh-ribbon',c.name+' · '+counts(c).n+' образов'));hero.append(intro,visual)}else hero.append(intro);intro.append(controls);root.append(hero);
+  const stats=row('mh-stats');for(const [num,label,fn] of [[items.length,'Все наряды',()=>homeRoute('all')],[cats.length,'Коллекции',()=>showEditorial('journals')],[missing,'Без описания',()=>homeRoute('all',null,'missing')],[nai,'Без NovelAI',()=>homeRoute('all',null,'nai')]]){const b=btn('',fn,'mh-stat');b.append(txt('b','',String(num)),txt('span','',label+' ↗'));stats.append(b)}root.append(stats);
+  const people=section('Мои музы','THE MUSES',()=>{if(WardrobeThemes.original(TH.view))window.selectWardrobeTheme(TH.view,'#/',false);else go('chars')});const pr=rail();pr.classList.add('mh-people');for(const c of S.chars){const x=byPerson.get(c.id),b=btn('',()=>homePerson(c),'mh-person');if(c.img)b.append(photo(c.img));else b.append(txt('span','mh-initial',c.name[0]||'✦'));b.append(txt('strong','',c.name),txt('small','',x.n+' образов'+(x.m?' · '+x.m+' ✎':'')));pr.append(b)}people.append(pr);root.append(people);
+  const atelier=row('mh-atelier'),work=section('На рабочем столе','ATELIER',()=>homeRoute('all',null,'missing'));work.classList.add('mh-work');work.append(txt('p','mh-muted','Коллекции, которые ждут описаний'));const pending=sorted.filter(c=>counts(c).m).sort((a,b)=>counts(b).m-counts(a).m);for(const c of pending.slice(0,4)){const x=counts(c),b=btn('',()=>homeRoute('cat',c,'missing'),'mh-workrow');const src=coverSource(c).src;if(src)b.append(photo(src));const d=row('mh-work-info');d.append(txt('strong','',c.name),txt('small','',charName(c.char)+' · '+x.n+' образов'),bar(x.n,x.m));b.append(d,txt('b','mh-warn',String(x.m)));work.append(b)}if(!pending.length)work.append(txt('p','mh-muted','Все описания заполнены ✦'));
+  const progress=row('mh-work mh-progress-panel');progress.append(txt('span','mh-kicker','МОЙ АРХИВ · ЗАПОЛНЕННОСТЬ'));const circle=row('mh-circle');circle.style.setProperty('--pct',pct+'%');const inner=row('');inner.append(txt('b','',pct+'%'),txt('small','','описано'));circle.append(inner);progress.append(circle,txt('p','', (items.length-missing)+' из '+items.length+' нарядов с описанием'),btn('Продолжить работу ↗',()=>homeRoute('all',null,'missing')));atelier.append(work,progress);root.append(atelier);
+  const recent=section('Свежие коллекции','LATEST EDITIONS',()=>showEditorial('journals')),rr=rail();for(const c of sorted.slice(0,9))rr.append(card(c));recent.append(rr);root.append(recent);
+  const pinned=section('Мои любимые полки','PRIVATE DRAWERS'),drawers=row('mh-drawers');for(const [label,sub,fn] of [['♡ Любимое',items.filter(i=>i.fav).length+' образов',()=>homeRoute('fav')],['✎ В работе',missing+' без описания',()=>homeRoute('all',null,'missing')],['✦ Случайный образ','Открыть неожиданную находку',()=>{if(items.length){const i=items[Math.floor(Math.random()*items.length)];if(WardrobeThemes.original(TH.view))window.selectWardrobeTheme(TH.view,'#/s/'+encodeURIComponent(i.cat)+'/i/'+encodeURIComponent(i.id),false);else openEditorialItem(i)}}]]){const b=btn('',fn,'mh-drawer');b.append(txt('b','',label),txt('small','',sub));drawers.append(b)}pinned.append(drawers);root.append(pinned);
  }
 
  function drawEditorial(){
@@ -1621,7 +1545,7 @@ body.we-active:has(.wd-overview) nav button.on {background:var(--ac2);color:var(
 </style>
 <script src="wardrobe-themes.js?v=6"></script>
 <link rel="stylesheet" href="wardrobe-shared-pages.css?v=2">
-<script src="wardrobe-archive.js?v=23"></script>
+<script src="wardrobe-archive.js?v=24"></script>
 <style id="wd-main-menu-stability">
 header{min-width:0}header #title{min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}header button.ic{flex:none}
 body nav{width:min(94vw,560px);box-sizing:border-box;gap:3px;z-index:24}body nav button{min-width:0;flex:1;white-space:normal;line-height:1.15}
@@ -1643,10 +1567,14 @@ function wdScopeItems(){const source=V==='all'?S.items:V==='fav'?S.items.filter(
 function wdSelectAll(){if(!can())return;selOn=true;sel.clear();for(const i of wdScopeItems())sel.add(i.id);render()}
 function wdSmartSelected(){if(!sel.size)return toast('Выбери наряды');window.smartImportExisting(S.items.filter(i=>sel.has(i.id)))}
 function wdQuickImport(){const list=wdScopeItems();if(!list.length)return toast('Нет нарядов для импорта');window.smartImportExisting(list)}
-function wdSelectionUI(){const bar=$('sb');for(const b of bar.querySelectorAll('[data-needs-selection]'))b.disabled=!sel.size;if(!can()||!['all','fav','cat','shelf'].includes(V))return;const root=$('main');if(!root||root.querySelector('.wd-quick-actions'))return;const row=document.createElement('div');row.className='wd-quick-actions ed';for(const [label,fn] of [['+ Добавить',()=>openAdd(V==='cat'?catId:undefined)],['Умный импорт',wdQuickImport],['Выбрать',()=>{if(!selOn)toggleSel()}],['Выбрать всё',wdSelectAll]]){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;row.append(b)}{const anchor=root.querySelector('.cb');if(anchor)anchor.after(row);else root.prepend(row)}}
+function wdCompleteMatch(i){return F.completion==='missing'?!String(i.desc||'').trim():F.completion==='nai'?!String(i.naiPrompt||i.nai||'').trim():true}
+function wdCompletionButtons(){const row=document.createElement('div');row.className='wd-completion-tools';for(const [id,label] of [['all','Все'],['missing','Без описания'],['nai','Без NovelAI']]){const b=document.createElement('button');b.type='button';b.textContent=label;b.classList.toggle('on',(F.completion||'all')===id);b.setAttribute('aria-pressed',String((F.completion||'all')===id));b.onclick=()=>wdSetCompletion(id);row.append(b)}return row}
+function wdSetCompletion(id){F.completion=id==='all'?'':id;sel.clear();selOn=false;wdAllLimit=60;render()}
+function wdSelectionUI(){const bar=$('sb');for(const b of bar.querySelectorAll('[data-needs-selection]'))b.disabled=!sel.size;if(!['all','fav','cat','shelf'].includes(V))return;const root=$('main');if(!root.querySelector('.wd-completion-tools')){const anchor=root.querySelector('.cb');if(anchor)anchor.after(wdCompletionButtons())}if(!can())return;if(!root||root.querySelector('.wd-quick-actions'))return;const row=document.createElement('div');row.className='wd-quick-actions ed';for(const [label,fn] of [['+ Добавить',()=>openAdd(V==='cat'?catId:undefined)],['Умный импорт',wdQuickImport],['Выбрать',()=>{if(!selOn)toggleSel()}],['Выбрать всё',wdSelectAll]]){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;row.append(b)}{const anchor=root.querySelector('.cb');if(anchor)anchor.after(row);else root.prepend(row)}}
 {const prev=render;render=function(){prev();wdSelectionUI()};const old=pick;pick=function(id,el){old(id,el);wdSelectionUI()};wdSelectionUI()}
 window.wdHostSelectionTool=(kind,ids,route)=>{if(!can())return;window.wardrobeRestoreRoute(route);if(kind==='add'){openAdd(route.view==='cat'?route.catId:undefined);return}const list=S.items.filter(i=>ids.includes(i.id));if(!list.length)return toast('Выбери наряды');if(kind==='smart'){window.smartImportExisting(list);return}selOn=true;sel.clear();list.forEach(i=>sel.add(i.id));render();window.wardrobeOpenManagement()};
 </script>
 <link rel="stylesheet" href="wardrobe-ui.css?v=2">
+<link rel="stylesheet" href="wardrobe-maison.css?v=1">
 </body>
 </html>
