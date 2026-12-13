@@ -198,7 +198,7 @@ body[data-sty="mag"] .ch span{text-transform:uppercase;letter-spacing:1px;font-s
   <button class="ghost ic" onclick="openWardrobeMenu(this)" aria-label="Меню гардероба" aria-haspopup="menu" aria-expanded="false"><svg class="i"><use href="#i-gear"/></svg></button>
  </header>
  <div id="bar" hidden>
-  <div class="sr"><div class="sw"><svg class="i si"><use href="#i-search"/></svg><input id="q" type="text" name="wd-filter" inputmode="search" enterkeyhint="search" placeholder="Поиск по описанию…" oninput="setQ(this.value)" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other"><button class="clr" id="qc" onclick="clrQ()" aria-label="Очистить поиск" hidden><svg class="fa"><use href="#fa-circle-xmark"/></svg></button></div><button class="ghost ic" onclick="openSz()" aria-label="Размер карточек"><svg class="i"><use href="#i-grid"/></svg></button></div>
+  <div class="sr"><div class="sw"><svg class="i si"><use href="#i-search"/></svg><input id="q" type="text" name="wd-filter" inputmode="search" enterkeyhint="search" placeholder="Поиск по нарядам, именам, NovelAI…" oninput="setQ(this.value)" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other"><button class="clr" id="qc" onclick="clrQ()" aria-label="Очистить поиск" hidden><svg class="fa"><use href="#fa-circle-xmark"/></svg></button></div><button class="ghost ic" onclick="openSz()" aria-label="Размер карточек"><svg class="i"><use href="#i-grid"/></svg></button></div>
   <div class="chips" id="chips" hidden></div>
  </div>
  <div id="main"></div>
@@ -359,7 +359,7 @@ const wdBeta=/\.workers\.dev$/i.test(location.hostname);
 const can=()=>wdBeta||!!(G.u&&G.r&&G.t);
 function mode(){document.body.classList.toggle('ro',!can())}
 function go(v,c){
-  selOn=false;sel.clear();
+  WardrobeThemeMenu.close();selOn=false;sel.clear();
   if(v==='chars'||v==='looks'||v==='fav'||v==='all')clearF();
   else if(!charId){toast('Сначала выбери персонажа');v='chars'}
   V=v;if(c)catId=c;render();scrollTo(0,0)
@@ -1224,12 +1224,12 @@ html,dialog,#det .db{scrollbar-width:thin;scrollbar-color:#d6a0b7 transparent}
  const sortedCats=()=>S.cats.filter(c=>S.chars.some(ch=>ch.id===c.char)).slice().sort((a,b)=>Math.max(dateId(b),...outfits(b).map(dateId))-Math.max(dateId(a),...outfits(a).map(dateId)));
  const photo=(src,cls='',alt='')=>{const im=el('img',cls);im.src=src;im.alt=alt;im.loading='lazy';return im};
  const action=(label,fn,primary=false)=>{const b=button(label,fn,primary);b.classList.add('we-action');return b};
- function showEditorial(view){if(view==='favorites'){go('fav');return}if(view==='showcase')view='home';editorial=view;selOn=false;sel.clear();clearF();V='chars';render();scrollTo(0,0)}
+ function showEditorial(view){WardrobeThemeMenu.close();if(view==='favorites'){go('fav');return}if(view==='showcase')view='home';editorial=view;selOn=false;sel.clear();clearF();V='chars';render();scrollTo(0,0)}
  const priorGo=go;go=function(v,c){editorial=null;priorGo(v,c)};
  const priorEnter=enterChar;enterChar=function(id){editorial=null;priorEnter(id)};
  function openEditorialItem(i){if(!i||!owner(i))return;charId=owner(i);clearF();V='chars';openItem(i.id)}
  function openIssue(c){if(!c)return;editorial=null;charId=c.char;clearF();modes[charId]='magazine';try{localStorage.setItem(key,JSON.stringify(modes))}catch(_){}go('cat',c.id)}
- window.wardrobeHostRoute=()=>V==='fav'?{view:'all',favAll:true,charId}:editorial==='home'||editorial==='showcase'?{view:editorial,charId}:editorial==='favorites'?{view:'all',favAll:true}:editorial==='journals'?{view:'all'}:{view:V,charId,catId,query:F.q};
+ window.wardrobeHostRoute=()=>V==='fav'?{view:'all',favAll:true,charId}:editorial==='home'||editorial==='showcase'?{view:editorial,charId}:editorial==='favorites'?{view:'all',favAll:true}:editorial==='journals'?{view:'journals',charId}:{view:V,charId,catId,query:F.q};
  window.wardrobeRestoreRoute=(route)=>{
    window.wardrobeLeaveVinyl?.();
    const c=S.cats.find(x=>x.id===route.catId),ch=S.chars.find(x=>x.id===route.charId);
@@ -1237,6 +1237,7 @@ html,dialog,#det .db{scrollbar-width:thin;scrollbar-color:#d6a0b7 transparent}
    else if(route.view==='fav'||(route.view==='all'&&route.favAll)){go('fav')}
    else if(['shelf','find'].includes(route.view)&&ch){enterChar(ch.id);if(route.query){F.q=route.query;render()}}
    else if(route.view==='all'){go('all')}
+   else if(route.view==='journals'){showEditorial('journals')}
    else if(route.view==='looks'){go('looks')}
    else if(route.view==='home'||route.view==='showcase'){showEditorial(route.view)}
    else go('chars');
@@ -1645,6 +1646,11 @@ body.we-active:has(.wd-overview) nav button.on {background:var(--ac2);color:var(
 </style>
 <script src="wardrobe-themes.js?v=6"></script>
 <link rel="stylesheet" href="wardrobe-shared-pages.css?v=2">
-<script src="wardrobe-archive.js?v=17"></script>
+<script src="wardrobe-archive.js?v=18"></script>
+<style id="wd-main-menu-stability">
+header{min-width:0}header #title{min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}header button.ic{flex:none}
+body nav{width:min(94vw,560px);box-sizing:border-box;gap:3px;z-index:24}body nav button{min-width:0;flex:1;white-space:normal;line-height:1.15}
+@media(max-width:500px){header{gap:4px;padding-inline:8px}header button.ic{width:32px;height:32px}body nav button{font-size:10px;padding:5px 2px}}
+</style>
 </body>
 </html>
