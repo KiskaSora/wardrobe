@@ -89,7 +89,13 @@
    "id": "ch1796210683711",
    "name": "Сори",
    "desc": "",
-   "img": "images/ch1796210683711.jpg"
+   "img": "images/ch1796210683711.jpg",
+   "archiveArt": {
+    "img": "images/asset-b50a17ced7e5f637413ea4c9c84610d9179b8e79caa02db09e8f8c4c121fc47f.jpg",
+    "fit": "cover",
+    "x": 50,
+    "y": 20
+   }
   },
   {
    "id": "ch1796634962828",
