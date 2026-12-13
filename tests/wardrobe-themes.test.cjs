@@ -45,15 +45,15 @@ function mockSurface(){
   close(){this.open=false;this.events.close?.()},
   contentWindow:tag==='iframe'?{wardrobeApplyTheme(id){applied.push(id)},wardrobeFlushTheme(){},wardrobeThemeRoute(){return {view:'cat',catId:'c1',charId:'h1'}}}:undefined
  });
- let applied=[],restored=[],navigated=[],frames=0,showcase=true;
+ let applied=[],restored=[],navigated=[],opened=[],frames=0,showcase=true;
  const dialog=mockNode('dialog');
- const window={WardrobeThemes:themes,wardrobeHostRoute:()=>({view:'cat',catId:'c1',charId:'h1'}),wardrobeRestoreRoute:r=>restored.push(r),wardrobeHostNavigate:(section,character)=>navigated.push({section,character}),wardrobeShowcaseEnabled:()=>showcase,wardrobeSetShowcase:on=>{showcase=on}};
+ const window={WardrobeThemes:themes,wardrobeHostRoute:()=>({view:'cat',catId:'c1',charId:'h1'}),wardrobeRestoreRoute:r=>restored.push(r),wardrobeHostNavigate:(section,character)=>navigated.push({section,character}),wardrobeShowcaseEnabled:()=>showcase,wardrobeSetShowcase:on=>{showcase=on},wardrobeMenuEntries:()=>['all','appearance','atelier','github','trash','drafts','duplicates'].map(id=>({id,name:id,run:()=>opened.push(id)}))};
  const TH=themes.migrate({pal:'cherry'});
  const location={href:'https://example.test/wardrobe/',hash:''};
  const history={state:null,replaceState(_,__,url){location.href=String(url);location.hash=new URL(url).hash}};
  const context={window,TH,location,history,URL,document:{body:{append(){}},createElement(tag){if(tag==='dialog')return dialog;if(tag==='iframe')frames++;return mockNode(tag)}},saveTh(){},render(){},toast(){},$:()=>({hidden:true}),wardrobeReady:new Promise(()=>{})};
  vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../wardrobe-archive.js'),'utf8'),context);
- return {window,dialog,TH,location,applied,restored,navigated,frames:()=>frames};
+ return {window,dialog,TH,location,applied,restored,navigated,opened,frames:()=>frames};
 }
 test('original theme switching uses one surface and native theme restores category',()=>{
  const m=mockSurface();
@@ -103,7 +103,7 @@ test('favorites resume the global route regardless of selected character',()=>{
 test('all catalog views use global favorites rather than per-character lists',()=>{
  const archive=fs.readFileSync(path.join(__dirname,'../archive.html'),'utf8');
  const index=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
- assert.ok(index.includes("const all=S.items.filter(i=>i.fav),f=all.filter(match)"));
+ assert.ok(index.includes("const all=V==='fav'?S.items.filter(i=>i.fav):S.items,f=all.filter(match)"));
  assert.ok(index.includes("if(V==='fav')l=S.items.filter(x=>x.fav)"));
  assert.ok(index.includes("const scopeItems=()=>V==='fav'?S.items.filter(i=>i.fav)"));
  assert.ok(archive.includes("if(section==='fav'){openFavAll();return}"));
@@ -126,4 +126,24 @@ test('showcases live only on the homepage, with all magazines and compact custom
  assert.ok(living.includes("shelfLayout:shelfFormat(x.shelfLayout)"));
  assert.ok(living.includes("['vinyl','Винил']"));
  assert.ok(living.includes("wd-shelf-track"));
+});
+
+test('original themes expose all shared tools without changing selected theme',()=>{
+ for(const theme of ['arc','oly','sky']){
+  const m=mockSurface();m.window.selectWardrobeTheme(theme);
+  assert.deepEqual(Array.from(m.window.wardrobeArchive.menuEntries(),x=>x.id),['all','appearance','atelier','github','trash','drafts','duplicates']);
+  assert.ok(m.window.wardrobeArchive.openTool('drafts'));
+  assert.equal(m.dialog.open,false);assert.equal(m.TH.view,theme);
+  assert.deepEqual(m.opened,['drafts']);assert.equal(m.restored[0].catId,'c1');
+ }
+});
+test('archive uses one persistent toolbar, including character selection',()=>{
+ const archive=fs.readFileSync(path.join(__dirname,'../archive.html'),'utf8');
+ const index=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
+ assert.equal([...archive.matchAll(/class="tb thb"/g)].length,1);
+ assert.ok(archive.includes('body.select .bar{display:flex;position:fixed'));
+ assert.doesNotMatch(archive,/\$\{tools\(\)\}/);
+ assert.ok(archive.includes('openWardrobeMenu(this)'));
+ assert.ok(index.includes('openWardrobeMenu(this)'));
+ assert.ok(index.includes("if(section==='all')go('all')"));
 });
