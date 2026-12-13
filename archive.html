@@ -851,7 +851,7 @@ body.select .hs .vig{background:linear-gradient(90deg,rgba(18,13,9,.12),transpar
   <button data-section="shelf" onclick="navigateSection('shelf')"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></span>Шкаф</button>
   <button data-section="fav" onclick="navigateSection('fav')"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></span>Любимое</button>
   <button data-section="looks" onclick="navigateSection('looks')"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg></span>Внешности</button>
-  <button data-section="showcase" onclick="navigateSection('showcase')"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg></span>Витрина</button>
+
 </div>
 
 <div id="det" hidden onclick="if(event.target===this)closeDet()">
@@ -2031,7 +2031,7 @@ if(bridge){
     row.className='ml';
     for(const [text,action] of [
       ['Выбрать тему',()=>{settings.close();const trigger=document.querySelector('.thb');if(trigger)thMenu(trigger)}],
-      [bridge.showcaseEnabled?.()===false?'Показать витрину':'Скрыть витрину',()=>{bridge.setShowcase?.(bridge.showcaseEnabled?.()===false);settings.close();refreshGlobalNavigation()}],
+      [bridge.showcaseEnabled?.()===false?'Показать полки на главной':'Скрыть полки на главной',()=>{bridge.setShowcase?.(bridge.showcaseEnabled?.()===false);settings.close();refreshGlobalNavigation()}],
       ...(can()?[['Стартовая тема сайта',()=>{settings.close();bridge.defaultThemeSettings?.()}]]:[]),
       ['Настройки GitHub',()=>{if(!$('det').hidden)flush();bridge.settings()}],
       ['Закрыть',()=>settings.close()]
