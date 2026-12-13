@@ -12,7 +12,7 @@ const native=id=>themes.some(t=>t[0]===id)&&!original(id);
 const color=id=>native(id)?id:['oly','arc','sky','amber','ink','got','cherry'].includes(id)?'pud':'';
 const css=id=>native(id)?id:'pud';
 function migrate(saved={}){
- const t={...saved,ch:{...saved.ch}};
+ const t={...saved,ch:{...saved.ch},sty:'cl',journal:'theme'};delete t.journalExplicit;
  t.pal=color(saved.pal)||'pud';
  t.view=original(saved.view)?saved.view:original(saved.pal)?saved.pal:'wardrobe';
  // Old per-character settings remain color accents, not a second layout switch.

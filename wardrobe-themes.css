@@ -14,12 +14,12 @@
 :is(html,body)[data-pal][data-pal="oly"] {
   --bg:#432b20; --card:#56382a; --tx:#fff8ec; --mut:#ebcdb5;
   --ac:#f5d69f; --ac2:#694734; --bd:#a07656; --on:#382417;
-  --wt-halo:#c68959; --wt-edge:#dfb687; --wt-radius:24px; color-scheme:dark;
+  --wt-halo:#c68959; --wt-edge:#dfb687; --wt-radius:18px; color-scheme:dark;
 }
 :is(html,body)[data-pal][data-pal="arc"] {
   --bg:#201a14; --card:#33281e; --tx:#f4e8d2; --mut:#cfbda3;
   --ac:#eed09b; --ac2:#423327; --bd:#6b543b; --on:#2a2118;
-  --wt-halo:#976745; --wt-edge:#a8835b; --wt-radius:4px; color-scheme:dark;
+  --wt-halo:#976745; --wt-edge:#a8835b; --wt-radius:18px; color-scheme:dark;
 }
 
 html[data-pal] {background:var(--bg)}

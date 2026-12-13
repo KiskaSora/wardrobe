@@ -1,0 +1,20 @@
+/* Shared control geometry: theme changes colors and artwork, never navigation shape. */
+body :is(nav,.wd-global-nav){position:fixed!important;left:50%!important;right:auto!important;bottom:calc(12px + env(safe-area-inset-bottom,0px))!important;transform:translateX(-50%)!important;width:min(94vw,620px)!important;max-width:620px!important;box-sizing:border-box!important;display:flex!important;align-items:stretch!important;justify-content:space-between!important;gap:4px!important;padding:7px!important;border-radius:22px!important;border:1px solid color-mix(in srgb,var(--wd-nav-ink) 26%,transparent)!important;background:var(--wd-nav-bg)!important;box-shadow:0 10px 32px #0005!important;backdrop-filter:blur(16px);z-index:44!important}
+body :is(nav,.wd-global-nav)>button{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important;flex:1 1 0!important;min-width:0!important;min-height:52px!important;padding:6px 3px!important;border:0!important;border-radius:15px!important;background:transparent!important;color:var(--wd-nav-ink)!important;font:600 11px/1.2 Manrope,system-ui,sans-serif!important;white-space:nowrap!important;box-shadow:none!important;opacity:.76}
+body :is(nav,.wd-global-nav)>button.on{background:color-mix(in srgb,var(--wd-nav-ink) 15%,transparent)!important;opacity:1}
+body :is(nav,.wd-global-nav)>button[hidden]{display:none!important}
+body :is(nav,.wd-global-nav)>button :is(.ic,.i){display:grid!important;place-items:center!important;width:22px!important;height:22px!important;min-width:0!important;padding:0!important;border:0!important;background:none!important;color:inherit!important}
+body :is(nav,.wd-global-nav)>button svg{width:20px!important;height:20px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.55!important;stroke-linecap:round;stroke-linejoin:round}
+body{--wd-nav-bg:color-mix(in srgb,var(--card,#17130f) 94%,transparent);--wd-nav-ink:var(--tx,#e8d5b9);--wt-radius:18px!important}
+body[data-pal="arc"]{--wd-nav-bg:#17130feb;--wd-nav-ink:#e8d5b9}
+body[data-pal="oly"]{--wd-nav-bg:color-mix(in srgb,var(--card,#56382a) 94%,transparent);--wd-nav-ink:#fff1df}
+body[data-pal="sky"]{--wd-nav-bg:#242740f5;--wd-nav-ink:#eee9ff}
+body.wd-original-surface{--wd-nav-bg:#17130feb;--wd-nav-ink:#e8d5b9}
+body.wd-original-surface.oly{--wd-nav-bg:color-mix(in srgb,var(--og,#33261e) 94%,transparent);--wd-nav-ink:var(--ink,#fff1df)}
+body.wd-original-surface.sky{--wd-nav-bg:#242740f5;--wd-nav-ink:#eee9ff}
+body :is(button,input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),select,textarea){border-radius:11px!important}
+body :is(dialog,.wd-quick-actions button,#sb,.cb,.wd-look-card,.w22-row,.si-row){border-radius:16px!important}
+body :is(.p,.cv,.cd,.w27-cover,.we-panel,.we-art,.addt,.addc,.newshelf,.paper,.photo,.shead){border-radius:16px!important}
+body :is(.chip,.tag,.ck,.hb){border-radius:999px!important}
+body #originalArchive{border-radius:0!important}
+@media(max-width:500px){body :is(nav,.wd-global-nav)>button{font-size:10px!important;min-height:48px!important;white-space:normal!important}}
