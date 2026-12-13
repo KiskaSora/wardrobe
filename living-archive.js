@@ -154,7 +154,9 @@ function drawShowcase(){const e=getEx();active=e.id;const page=isShowcase();let 
  const imp=el('input');imp.type='file';imp.accept='.json,application/json';imp.hidden=true;imp.onchange=async()=>{try{const file=imp.files[0];if(!file)return;const parsed=JSON.parse(await file.text());if(parsed.format!=='wardrobe-living-archive-v1'||!parsed.data)throw Error('Неверный формат');if(!confirm('Заменить текущие локальные витрины и оформление из файла?'))return;data=normalize(parsed.data);active=data.exhibits[0].id;if(persist()){api.refresh();drawShowcase();api.toast('Настройки импортированы')}}catch(err){api.toast('Ошибка импорта: '+err.message)}};b.append(row(btn('Экспорт оформления',()=>{const blob=new Blob([JSON.stringify({format:key,data},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=el('a');a.href=url;a.download='wardrobe-living-archive.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)}),btn('Импорт',()=>imp.click()),imp));}
 function openShowcase(){if(!showcaseEnabled())return;if(typeof api.showEditorial==='function'){api.showEditorial('showcase');return}drawShowcase();show(showcase)}
 const navButton=btn('Витрина',openShowcase);navButton.id='nLivingShowcase';navButton.classList.remove('ghost');const navIcon=document.createElementNS('http://www.w3.org/2000/svg','svg');navIcon.setAttribute('class','i');navIcon.setAttribute('viewBox','0 0 24 24');navIcon.setAttribute('aria-hidden','true');navIcon.setAttribute('fill','none');navIcon.setAttribute('stroke','currentColor');navIcon.setAttribute('stroke-width','1.6');for(const [x,y] of [[3,3],[13,3],[3,13],[13,13]]){const rect=document.createElementNS('http://www.w3.org/2000/svg','rect');rect.setAttribute('x',x);rect.setAttribute('y',y);rect.setAttribute('width','8');rect.setAttribute('height','8');rect.setAttribute('rx','1');navIcon.append(rect)}navButton.prepend(navIcon);document.querySelector('nav')?.append(navButton);
+let gridObserver=null;
 function afterRender(){
+ gridObserver?.disconnect();gridObserver=null;
  const main=document.getElementById('main');if(!main)return;navButton.hidden=!showcaseEnabled();navButton.style.display=showcaseEnabled()?'':'none';navButton.classList.toggle('on',isShowcase());document.body.classList.toggle('la-showcase-active',isShowcase());if(isShowcase()){drawShowcase();return}
  const overview=main.querySelector('.wd-overview');
  if(overview){
@@ -166,7 +168,15 @@ function afterRender(){
   }
   return;
  }
- const s=api.state();for(const t of main.querySelectorAll('.t')){const id=t.dataset.w22Id||(t.getAttribute('onclick')||'').match(/(?:pick|openItem)\('([^']+)'/)?.[1];if(id&&!api.selecting()&&s.items.some(i=>i.id===id))decorate(t.querySelector('.p'),'item:'+id)}
+ const ids=new Set(api.state().items.map(i=>i.id));
+ const decorateTile=t=>{const id=t.dataset.w22Id||(t.getAttribute('onclick')||'').match(/(?:pick|openItem)\('([^']+)'/)?.[1];if(id&&ids.has(id)&&t.isConnected&&!api.selecting())decorate(t.querySelector('.p'),'item:'+id)};
+ if(!api.selecting()){
+   const tiles=main.querySelectorAll('.t');
+   if(typeof IntersectionObserver==='function'){
+     gridObserver=new IntersectionObserver((entries,observer)=>{for(const entry of entries)if(entry.isIntersecting){observer.unobserve(entry.target);decorateTile(entry.target)}},{rootMargin:'220px'});
+     for(const tile of tiles)gridObserver.observe(tile);
+   }else for(const tile of tiles)decorateTile(tile);
+ }
  const top=el('div','la-row la-header-actions');top.append(btn('✧ Ателье',()=>edit()));const editorial=main.querySelector('.we-editorial'),mast=editorial?.querySelector('.we-mast');if(mast)mast.after(top);else main.prepend(top);
  if(api.view()==='cat'&&!api.selecting()){const c=s.cats.find(c=>c.id===api.category());if(c){const r=row(btn('✧ Оформление обложки',()=>edit('cover:'+c.id)),...(showcaseEnabled()?[btn('＋ Обложку в витрину',()=>addTo('cover:'+c.id))]:[]),btn('↻ Карточка выпуска',()=>openCard('cover:'+c.id)));const controls=main.querySelector('.w27-hero .w27-controls');if(controls)controls.append(r);else top.after(r)}}
 }
