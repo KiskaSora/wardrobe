@@ -33,7 +33,7 @@ function hashFor(route={}){
  let h='#/';
  if(route.view==='cat'&&cat)h='#/s/'+encodeURIComponent(cat);
  else if(route.view==='shelf'&&char)h='#/h/'+encodeURIComponent(char);
- else if(route.view==='fav'&&char)h='#/fav/'+encodeURIComponent(char);
+ else if(route.view==='fav')h='#/favall';
  else if(route.view==='find'&&char)h='#/find/'+encodeURIComponent(char);
  else if(route.view==='all')h=route.favAll?'#/favall':'#/all';
  return h;
