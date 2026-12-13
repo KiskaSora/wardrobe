@@ -39,6 +39,14 @@ function hashFor(route={}){
  return h;
 }
 const choices=t=>themes.map(([id,name,colors,note])=>({id,name,colors,note,active:active(t)===id}));
-const api={themes,original,native,color,css,migrate,active,select,hashFor,choices};
+const valid=id=>themes.some(t=>t[0]===id);
+const siteDefault=site=>valid(site?.defaultTheme)?site.defaultTheme:null;
+// The published default controls new visitors; an explicit personal choice remains local.
+function startupTheme(t,site,requested){
+ if(valid(requested))return requested;
+ if(t.personalTheme===true)return active(t);
+ return siteDefault(site)||active(t);
+}
+const api={themes,original,native,color,css,migrate,active,select,hashFor,choices,valid,siteDefault,startupTheme};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.WardrobeThemes=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
