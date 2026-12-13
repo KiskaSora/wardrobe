@@ -279,7 +279,7 @@ body[data-sty="mag"] .ch span{text-transform:uppercase;letter-spacing:1px;font-s
 <div id="st"></div>
 
 <script src="wardrobe-sync.js?v=3"></script>
-<script src="wardrobe-theme-state.js?v=3"></script>
+<script src="wardrobe-theme-state.js?v=4"></script>
 <script src="wardrobe-theme-menu.js?v=1"></script>
 <script>
 const $=id=>document.getElementById(id);
@@ -360,7 +360,7 @@ const can=()=>wdBeta||!!(G.u&&G.r&&G.t);
 function mode(){document.body.classList.toggle('ro',!can())}
 function go(v,c){
   selOn=false;sel.clear();
-  if(v==='chars'||v==='looks')clearF();
+  if(v==='chars'||v==='looks'||v==='fav')clearF();
   else if(!charId){toast('Сначала выбери персонажа');v='chars'}
   V=v;if(c)catId=c;render();scrollTo(0,0)
 }
@@ -392,7 +392,7 @@ function clrQ(){clearTimeout(wdSearchTimer);F.q='';$('q').value='';$('qc').hidde
 function toggleCol(k){F.c.has(k)?F.c.delete(k):F.c.add(k);render()}
 function resetF(){clearF();render()}
 function chips(){
-  const has=new Set();(V==='chars'?[]:itemsOf(charId)).forEach(i=>colorsOf(i).forEach(k=>has.add(k)));
+  const has=new Set();(V==='fav'?S.items.filter(i=>i.fav):V==='chars'?[]:itemsOf(charId)).forEach(i=>colorsOf(i).forEach(k=>has.add(k)));
   let h=COL.filter(c=>has.has(c[0])).map(c=>`<button class="cc${F.c.has(c[0])?' on':''}" onclick="toggleCol('${c[0]}')"><b style="background:${c[2]}"></b>${c[1]}</button>`).join('');
   if(h&&filterOn())h+=`<button class="cc" onclick="resetF()"><svg class="fa"><use href="#fa-xmark"/></svg> Сбросить</button>`;
   $('chips').innerHTML=h;$('chips').hidden=!h;
@@ -412,7 +412,7 @@ try{
 }catch(e){}
 function applyTh(override){
   const original=WardrobeThemes.original(TH.view)?TH.view:null;
-  const selected=original||override||(!['chars','looks'].includes(V)&&charId&&TH.ch[charId])||TH.pal;
+  const selected=original||override||(!['chars','looks','fav'].includes(V)&&charId&&TH.ch[charId])||TH.pal;
   const p=original||WardrobeThemes.css(selected);
   if(original)document.body.dataset.wdOriginal=original;else delete document.body.dataset.wdOriginal;
   document.documentElement.dataset.pal=p;
@@ -490,7 +490,7 @@ const charTile=c=>{const n=itemsOf(c.id).length;const l=[...(c.name||'?')][0].to
 function render(){
   mode();
   document.body.classList.toggle('so',selOn);$('sb').hidden=!selOn;$('sbn').textContent=sel.size;
-  if(V!=='chars'&&V!=='looks'&&!S.chars.find(c=>c.id===charId)){V='chars';charId=null}
+  if(!['chars','looks','fav'].includes(V)&&!S.chars.find(c=>c.id===charId)){V='chars';charId=null}
   if(V==='cat'&&!S.cats.find(c=>c.id===catId&&c.char===charId))V='shelf';
   applyTh();
   const home=V==='chars';
@@ -508,9 +508,9 @@ function render(){
     const L=S.looks||[];
     m.innerHTML=`<section class="wd-looks-head"><div><span class="wd-looks-kicker">PRIVATE CHARACTER INDEX</span><h2>Внешности</h2><p>${L.length} сохранённых описаний</p></div><button class="ed" onclick="openLook()">${ICON('plus')} Новая внешность</button></section>`+(L.length?`<section class="wd-looks-grid">${L.map(lookCard).join('')}</section>`:`<div class="empty" style="margin-top:18px">Здесь будут внешности персонажей: имя и описание, которые можно быстро скопировать.<button class="ed" onclick="openLook()">${ICON('plus')} Добавить внешность</button></div>`);
   }else if(V==='fav'){
-    $('title').textContent='Любимое · '+charName(charId);
-    const f=itemsOf(charId).filter(i=>i.fav&&match(i));
-    m.innerHTML=`<div class="cb">${selBtn()}</div><div class="gr">${f.length?f.map(tile).join(''):(on?none:'<div class="empty">Здесь будут вещи, которые ты отметишь сердечком.</div>')}</div>`;
+    $('title').textContent='Любимое';
+    const all=S.items.filter(i=>i.fav),f=all.filter(match);
+    m.innerHTML=`<div class="cb"><span class="note">Все персонажи · ${on?f.length+' из ':''}${all.length} образов</span>${selBtn()}</div><div class="gr">${f.length?f.map(tile).join(''):(on?none:'<div class="empty">Здесь будут вещи, которые ты отметишь сердечком.</div>')}</div>`;
   }else if(V==='cat'){
     $('title').textContent=catName(catId);
     const its=itemsOf(charId).filter(i=>i.cat===catId&&match(i));
@@ -606,7 +606,7 @@ function fit(){const t=$('vDesc');t.style.height='auto';t.style.height=Math.max(
 function paint(dir){
   const i=item();$('vDesc').readOnly=!can();$('vImg').src=i.img;$('vDesc').value=i.desc||'';
   const k=navL.indexOf(openId);
-  $('vCat').textContent=catName(i.cat)+(navL.length>1?' · '+(k+1)+'/'+navL.length:'');
+  $('vCat').textContent=catName(i.cat)+(V==='fav'?' · '+charName(S.cats.find(c=>c.id===i.cat)?.char):'')+(navL.length>1?' · '+(k+1)+'/'+navL.length:'');
   $('bFav').classList.toggle('on',!!i.fav);
   $('nvL').hidden=$('nvR').hidden=navL.length<2;
   if(dir){const im=$('vImg');im.style.setProperty('--dx',(dir*40)+'px');im.classList.remove('sl');void im.offsetWidth;im.classList.add('sl')}
@@ -614,7 +614,7 @@ function paint(dir){
 }
 function navIds(id){
   const i=S.items.find(x=>x.id===id),base=itemsOf(charId);let l;
-  if(V==='fav')l=base.filter(x=>x.fav);
+  if(V==='fav')l=S.items.filter(x=>x.fav);
   else if(V==='shelf'&&filterOn())l=base.slice();
   else l=base.filter(x=>x.cat===i.cat);
   l=l.filter(match).map(x=>x.id);
@@ -1087,7 +1087,7 @@ function parseWardrobeImport(raw,mode='auto'){return WardrobeImport.parse(raw,mo
  function dialog(id,title){const d=el('dialog','w26dlg');d.id=id;const h=el('div','w22-head');h.append(el('b','',title),btn('✕',()=>{if(!locked)d.close()}));const body=el('div','w22-body');d.append(h,body);d.addEventListener('cancel',e=>{if(locked)e.preventDefault()});document.body.append(d);return {d,body}}
  const filters=dialog('w26Filters','Теги и фильтры'),meta=dialog('w26EditMeta','Теги и промпт'),draftBox=dialog('w26Drafts','Черновики'),orderBox=dialog('w26Order','Порядок нарядов'),coverBox=dialog('w26Cover','Обложка категории'),imageBox=dialog('w26Image','Редактор изображения');
  async function change(next){if(!can()||locked)return false;locked=true;try{await persistWardrobe(next,true);S=next;mark(true);render();return true}catch(e){toast('Не удалось сохранить: '+e.message);return false}finally{locked=false}}
- const scopeItems=()=>itemsOf(charId).filter(i=>(V!=='cat'||i.cat===catId)&&(V!=='fav'||i.fav));
+ const scopeItems=()=>V==='fav'?S.items.filter(i=>i.fav):itemsOf(charId).filter(i=>V!=='cat'||i.cat===catId);
  const visible=()=>scopeItems().filter(match);
  function randomOutfit(){const a=visible();if(!a.length)return toast('Нет нарядов по этим фильтрам');const others=a.filter(i=>i.id!==openId);const pool=others.length?others:a;openItem(pool[Math.floor(Math.random()*pool.length)].id)}
  function showFilters(){filters.body.replaceChildren(el('p','note','Автоматические теги определяются по английским и русским описаниям. Можно выбрать несколько тегов одновременно.'));const row=el('div','w26line');row.append(btn(blank?'✓ Без описания':'Без описания',()=>{blank=!blank;render();showFilters()}),btn('Сбросить всё',()=>{resetF();showFilters()}));filters.body.append(row);const bag=new Map();for(const i of scopeItems())for(const t of tags(i)){const k=norm(t);const v=bag.get(k)||{label:t,n:0};v.n++;bag.set(k,v)}for(const t of activeTags)if(!bag.has(t))bag.set(t,{label:t,n:0});const chips=el('div','w26tags');for(const [k,v] of [...bag].sort((a,b)=>a[1].label.localeCompare(b[1].label,'ru'))){const b=btn(v.label+' · '+v.n,()=>{activeTags.has(k)?activeTags.delete(k):activeTags.add(k);render();showFilters()});b.className='cc'+(activeTags.has(k)?' on':'');chips.append(b)}filters.body.append(chips,el('p','note',`Найдено: ${visible().length}`));if(!filters.d.open)filters.d.showModal()}
@@ -1206,17 +1206,17 @@ html,dialog,#det .db{scrollbar-width:thin;scrollbar-color:#d6a0b7 transparent}
  const sortedCats=()=>S.cats.filter(c=>S.chars.some(ch=>ch.id===c.char)).slice().sort((a,b)=>Math.max(dateId(b),...outfits(b).map(dateId))-Math.max(dateId(a),...outfits(a).map(dateId)));
  const photo=(src,cls='',alt='')=>{const im=el('img',cls);im.src=src;im.alt=alt;im.loading='lazy';return im};
  const action=(label,fn,primary=false)=>{const b=button(label,fn,primary);b.classList.add('we-action');return b};
- function showEditorial(view){if(view==='showcase'&&!window.wardrobeShowcaseEnabled())view='home';editorial=view;selOn=false;sel.clear();clearF();V='chars';render();scrollTo(0,0)}
+ function showEditorial(view){if(view==='favorites'){go('fav');return}if(view==='showcase'&&!window.wardrobeShowcaseEnabled())view='home';editorial=view;selOn=false;sel.clear();clearF();V='chars';render();scrollTo(0,0)}
  const priorGo=go;go=function(v,c){editorial=null;priorGo(v,c)};
  const priorEnter=enterChar;enterChar=function(id){editorial=null;priorEnter(id)};
  function openEditorialItem(i){if(!i||!owner(i))return;charId=owner(i);clearF();V='chars';openItem(i.id)}
  function openIssue(c){if(!c)return;editorial=null;charId=c.char;clearF();modes[charId]='magazine';try{localStorage.setItem(key,JSON.stringify(modes))}catch(_){}go('cat',c.id)}
- window.wardrobeHostRoute=()=>editorial==='home'||editorial==='showcase'?{view:editorial,charId}:editorial==='favorites'?{view:'all',favAll:true}:editorial==='journals'?{view:'all'}:{view:V,charId,catId,query:F.q};
+ window.wardrobeHostRoute=()=>V==='fav'?{view:'all',favAll:true,charId}:editorial==='home'||editorial==='showcase'?{view:editorial,charId}:editorial==='favorites'?{view:'all',favAll:true}:editorial==='journals'?{view:'all'}:{view:V,charId,catId,query:F.q};
  window.wardrobeRestoreRoute=(route)=>{
    window.wardrobeLeaveVinyl?.();
    const c=S.cats.find(x=>x.id===route.catId),ch=S.chars.find(x=>x.id===route.charId);
    if(route.view==='cat'&&c){enterChar(c.char);go('cat',c.id)}
-   else if(route.view==='fav'&&ch){enterChar(ch.id);go('fav')}
+   else if(route.view==='fav'||(route.view==='all'&&route.favAll)){go('fav')}
    else if(['shelf','find'].includes(route.view)&&ch){enterChar(ch.id);if(route.query){F.q=route.query;render()}}
    else if(route.view==='all'){showEditorial(route.favAll?'favorites':'journals')}
    else if(route.view==='looks'){go('looks')}
@@ -1229,7 +1229,7 @@ html,dialog,#det .db{scrollbar-width:thin;scrollbar-color:#d6a0b7 transparent}
    if(section==='looks'){go('looks');return}
    if(section==='characters'){go('chars');return}
    if(section==='shelf'){if(charId&&S.chars.some(c=>c.id===charId)){enterChar(charId)}else showEditorial('journals');return}
-   if(section==='fav'){if(charId&&S.chars.some(c=>c.id===charId))go('fav');else showEditorial('favorites')}
+   if(section==='fav')go('fav');
  };
  const heading=(title,sub)=>{const h=el('div','we-section-head'),text=el('div');text.append(el('span','we-kicker',sub),el('h2','',title));h.append(text);return h};
  function issueCard(c){const b=el('button','we-issue');b.type='button';b.onclick=()=>openIssue(c);b.append(cover(c));const caption=el('div','we-issue-meta');caption.append(el('strong','',issue(c).title||c.name),el('small','',charName(c.char)+' · '+outfits(c).length+' обр.'));b.append(caption);return b}
@@ -1397,7 +1397,7 @@ html,dialog,#det .db{scrollbar-width:thin;scrollbar-color:#d6a0b7 transparent}
  const editRender=render;render=function(){editRender();$('main').classList.remove('we-main');document.body.classList.toggle('we-active',!!editorial);homeNav.classList.toggle('on',!!editorial&&editorial==='home');navText('nShelf','Шкаф');navText('nFav','Любимое');if(editorial&&editorial!=='showcase'&&editorial!=='vinyl')drawEditorial()};
  // On editorial screens, the existing shelf/favorites buttons become global shortcuts.
  $('nShelf').onclick=()=>editorial||!charId?showEditorial('journals'):go('shelf');
- $('nFav').onclick=()=>editorial||!charId?showEditorial('favorites'):go('fav');
+ $('nFav').onclick=()=>go('fav');
  // Keep the same six destinations accessible even on the character selection screen.
  nav.addEventListener('click',e=>{
    const id=e.target.closest('button')?.id;
@@ -1625,6 +1625,6 @@ body.we-active:has(.wd-overview) nav button.on {background:var(--ac2);color:var(
 </style>
 <script src="wardrobe-themes.js?v=6"></script>
 <link rel="stylesheet" href="wardrobe-shared-pages.css?v=2">
-<script src="wardrobe-archive.js?v=14"></script>
+<script src="wardrobe-archive.js?v=15"></script>
 </body>
 </html>
