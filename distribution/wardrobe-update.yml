@@ -1,0 +1,89 @@
+name: Wardrobe updates
+on:
+  workflow_dispatch:
+    inputs:
+      initialize_empty:
+        description: 'Create a blank wardrobe ONLY if wardrobe.json does not exist'
+        type: boolean
+        default: false
+  schedule:
+    - cron: '37 5 * * *'
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: wardrobe-code-updates
+  cancel-in-progress: false
+jobs:
+  update:
+    if: github.repository != 'KiskaSora/wardrobe' && (github.event_name == 'workflow_dispatch' || vars.WARDROBE_AUTO_UPDATE == 'true')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - name: Fetch and verify published code only
+        env:
+          INIT_EMPTY: ${{ inputs.initialize_empty || false }}
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, re, urllib.request
+          root = pathlib.Path('.')
+          upstream = 'https://raw.githubusercontent.com/KiskaSora/wardrobe/'
+          allowed = set(["index.html","archive.html","living-archive.js","wardrobe-archive.js","wardrobe-chat-export.js","wardrobe-cover-editor.js","wardrobe-import.js","wardrobe-maison.css","wardrobe-performance.js","wardrobe-shared-pages.css","wardrobe-sync.js","wardrobe-theme-menu.css","wardrobe-theme-menu.js","wardrobe-theme-state.js","wardrobe-themes.css","wardrobe-themes.js","wardrobe-ui.css","wardrobe-updates.js"])
+          def get(url):
+              with urllib.request.urlopen(url, timeout=30) as r:
+                  return r.read()
+          manifest = json.loads(get(upstream + 'main/wardrobe-release.json'))
+          ref = manifest['ref']
+          if not re.fullmatch(r'[0-9a-f]{40}', ref):
+              raise SystemExit('Invalid release reference')
+          names = set(manifest['files'])
+          if names != allowed:
+              raise SystemExit('Unexpected release file set; review updater before proceeding')
+          cat = root / 'wardrobe.json'
+          if not cat.is_file() and os.environ.get('INIT_EMPTY', '').lower() != 'true':
+              raise SystemExit('Catalog missing; initialize_empty must be explicitly enabled for a new wardrobe')
+          payloads = {}
+          for name, digest in manifest['files'].items():
+              p = root / name
+              if p.is_symlink():
+                  raise SystemExit('Refusing symlink: ' + name)
+              content = get(upstream + ref + '/' + name)
+              if hashlib.sha256(content).hexdigest() != digest:
+                  raise SystemExit('Checksum mismatch: ' + name)
+              payloads[name] = content
+          # Never copy upstream catalog, user media, thumbnail map, credentials or workflows.
+          for name, content in payloads.items():
+              (root / name).write_bytes(content)
+          if not cat.exists():
+              cat.write_text(json.dumps({k: [] for k in ['chars','cats','items','looks','trash','drafts']})+'\n')
+          thumb = root / 'wardrobe-thumbnails.js'
+          if not thumb.exists():
+              thumb.write_text('window.WardrobeThumbs={};\n')
+          (root / 'wardrobe-release.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
+          print('Prepared release ' + manifest['version'])
+          PY
+      - name: Commit only allowed application files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "wardrobe-update[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- index.html archive.html living-archive.js wardrobe-archive.js wardrobe-chat-export.js wardrobe-cover-editor.js wardrobe-import.js wardrobe-maison.css wardrobe-performance.js wardrobe-shared-pages.css wardrobe-sync.js wardrobe-theme-menu.css wardrobe-theme-menu.js wardrobe-theme-state.js wardrobe-themes.css wardrobe-themes.js wardrobe-ui.css wardrobe-updates.js wardrobe-release.json
+          # Add empty catalog or thumbnail map only when newly initialized.
+          for f in wardrobe.json wardrobe-thumbnails.js; do
+            if ! git ls-files --error-unmatch "$f" >/dev/null 2>&1; then git add -- "$f"; fi
+          done
+          if ! git diff --cached --quiet; then
+            git commit -m "Update Wardrobe application"
+            git push origin HEAD
+          fi
+          # GITHUB_TOKEN pushes do not automatically build branch-based Pages.
+          if gh api "repos/$GITHUB_REPOSITORY/pages" > /tmp/wardrobe-pages.json 2>/dev/null; then
+            if jq -e '.build_type == "legacy"' /tmp/wardrobe-pages.json >/dev/null; then
+              gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || echo "::warning::Code updated; request a Pages build manually."
+            else
+              echo "::notice::Custom deployment: run your usual deployment workflow if needed."
+            fi
+          fi
