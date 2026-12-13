@@ -228,6 +228,17 @@ body[data-sty="mag"] .ch span{text-transform:uppercase;letter-spacing:1px;font-s
  </div>
 </div>
 
+<dialog id="dHomeArt"><b>Главный фон сайта</b>
+ <p class="note">Общий стартовый экран для всех посетителей. Изображение не заменяет фоны персонажей. Чтобы его увидели другие, сохрани изменения на GitHub.</p>
+ <input id="wdHomeFile" type="file" accept="image/*">
+ <img id="wdHomePreview" alt="Предпросмотр главного фона">
+ <label>Заголовок <input id="wdHomeTitle" maxlength="90" value="MY UNIVERSE"></label>
+ <label>Кадрирование <select id="wdHomeFit"><option value="cover">Заполнить</option><option value="contain">Показать целиком</option></select></label>
+ <label>Фокус по горизонтали <input id="wdHomeX" type="range" min="0" max="100" value="50"></label>
+ <label>Фокус по вертикали <input id="wdHomeY" type="range" min="0" max="100" value="50"></label>
+ <p class="note" id="wdHomeStatus" role="status"></p>
+ <div class="row"><button id="wdHomeSave" onclick="saveHomeArt()">Сохранить</button><button class="ghost" onclick="resetHomeArt()">Убрать фон</button><button class="ghost" onclick="$('dHomeArt').close()">Закрыть</button></div>
+</dialog>
 <dialog id="dTh"><b>Настройки оформления</b><div id="thBody"></div><div class="row"><button class="ghost" onclick="dTh.close()">Закрыть</button></div></dialog>
 <dialog id="dSz"><b>Размер карточек</b><div class="ml" id="szList"></div><div class="row"><button class="ghost" onclick="dSz.close()">Закрыть</button></div></dialog>
 <dialog id="dMove"><b>Перенести в категорию</b><div class="ml" id="mList"></div><div class="row"><button class="ghost" onclick="dMove.close()">Отмена</button></div></dialog>
@@ -278,7 +289,7 @@ body[data-sty="mag"] .ch span{text-transform:uppercase;letter-spacing:1px;font-s
 <dialog id="dCM"><b>Передать полку персонажу</b><div class="ml" id="cmList"></div><div class="row"><button class="ghost" onclick="dCM.close()">Отмена</button></div></dialog>
 <div id="st"></div>
 
-<script src="wardrobe-sync.js?v=2"></script>
+<script src="wardrobe-sync.js?v=3"></script>
 <script src="wardrobe-theme-state.js?v=2"></script>
 <script src="wardrobe-theme-menu.js?v=1"></script>
 <script>
@@ -411,8 +422,10 @@ try{
   if(!TH.journalExplicit)TH.journal='theme';
 }catch(e){}
 function applyTh(override){
-  const selected=override||(V!=='chars'&&charId&&TH.ch[charId])||TH.pal;
-  const p=WardrobeThemes.css(selected);
+  const original=WardrobeThemes.original(TH.view)?TH.view:null;
+  const selected=original||override||(!['chars','looks'].includes(V)&&charId&&TH.ch[charId])||TH.pal;
+  const p=original||WardrobeThemes.css(selected);
+  if(original)document.body.dataset.wdOriginal=original;else delete document.body.dataset.wdOriginal;
   document.documentElement.dataset.pal=p;
   document.body.dataset.pal=p;
   document.body.dataset.sty=TH.sty;
@@ -434,10 +447,55 @@ function openAppearance(focus){
     const c=TH.ch[charId]||'';
     h+=`<div class="note">Цветовой акцент для «${esc(charName(charId))}»</div>`+b(!c,"setTh('ch','')",'Как на всём сайте')+PALS.filter(p=>WardrobeThemes.native(p[0])).map(p=>palette(p,c===p[0],'ch')).join('');
   }
+  if(can())h+='<div class="note">Публичное оформление сайта</div><button onclick="dTh.close();openHomeArt()">Главный фон для всех посетителей</button>';
   $('thBody').innerHTML=h+'</div>';
   if(!dTh.open)dTh.showModal();
   if(focus)$('thBody').querySelector(`[data-choice="${focus}"]`)?.focus({preventScroll:true});
 }
+let wdHomeDraft='',wdHomeTicket=0,wdHomeBusy=false;
+function homeArt(){const a=S.siteAppearance?.homeArt;return a&&typeof a.img==='string'&&a.img?a:null}
+function homeCoord(v){return Number.isFinite(Number(v))?Math.max(0,Math.min(100,Number(v))):50}
+function refreshHomePreview(){
+ const im=$('wdHomePreview');if(wdHomeDraft)im.src=wdHomeDraft;else im.removeAttribute('src');
+ im.style.objectFit=$('wdHomeFit').value;im.style.objectPosition=homeCoord($('wdHomeX').value)+'% '+homeCoord($('wdHomeY').value)+'%';
+}
+function openHomeArt(){
+ if(!can())return toast('Для изменения общего фона нужен доступ на редактирование');
+ const a=homeArt();wdHomeTicket++;wdHomeBusy=false;wdHomeDraft=a?.img||'';
+ $('wdHomeFile').value='';$('wdHomeTitle').value=a?.title||'MY UNIVERSE';$('wdHomeFit').value=a?.fit==='contain'?'contain':'cover';$('wdHomeX').value=homeCoord(a?.x??50);$('wdHomeY').value=homeCoord(a?.y??50);$('wdHomeStatus').textContent=wdBeta?'Бета: изменения только в этом браузере.':'Сохрани, затем нажми «Сохранить на GitHub» на главной.';
+ $('wdHomeSave').disabled=false;refreshHomePreview();$('dHomeArt').showModal();
+}
+async function loadHomeArt(file){
+ if(!file||!file.type.startsWith('image/'))return;
+ const ticket=++wdHomeTicket;wdHomeBusy=true;$('wdHomeSave').disabled=true;$('wdHomeStatus').textContent='Подготовка изображения…';
+ const url=URL.createObjectURL(file);
+ try{
+  const im=new Image();im.src=url;await im.decode();
+  if(!im.naturalWidth||!im.naturalHeight)throw Error('Пустое изображение');
+  const scale=Math.min(1,2560/Math.max(im.naturalWidth,im.naturalHeight)),canvas=document.createElement('canvas');
+  canvas.width=Math.max(1,Math.round(im.naturalWidth*scale));canvas.height=Math.max(1,Math.round(im.naturalHeight*scale));
+  const ctx=canvas.getContext('2d');ctx.fillStyle='#201c25';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(im,0,0,canvas.width,canvas.height);
+  const data=canvas.toDataURL('image/jpeg',.94);
+  if(ticket!==wdHomeTicket)return;wdHomeDraft=data;refreshHomePreview();$('wdHomeStatus').textContent=canvas.width+' × '+canvas.height+' · готово';
+ }catch(e){if(ticket===wdHomeTicket)$('wdHomeStatus').textContent='Не удалось открыть: '+e.message}
+ finally{URL.revokeObjectURL(url);if(ticket===wdHomeTicket){wdHomeBusy=false;$('wdHomeSave').disabled=false}}
+}
+async function saveHomeArt(reset=false){
+ if(!can()||wdHomeBusy||wdSyncBusy)return;
+ if(!reset&&!wdHomeDraft)return toast('Выбери изображение');
+ const next={...S,siteAppearance:{...S.siteAppearance}};
+ if(reset)delete next.siteAppearance.homeArt;
+ else next.siteAppearance.homeArt={img:wdHomeDraft,title:$('wdHomeTitle').value.trim()||'MY UNIVERSE',fit:$('wdHomeFit').value==='contain'?'contain':'cover',x:homeCoord($('wdHomeX').value),y:homeCoord($('wdHomeY').value)};
+ wdHomeBusy=true;$('wdHomeSave').disabled=true;
+ try{
+  await persistWardrobe(next,true);S=next;mark(true);$('dHomeArt').close();window.wardrobeHostNavigate('home');toast(wdBeta?'Сохранено в браузере':'Главный фон сохранён локально · опубликуй на GitHub');
+ }catch(e){$('wdHomeStatus').textContent='Не сохранено: '+e.message}
+ finally{wdHomeBusy=false;$('wdHomeSave').disabled=false}
+}
+function resetHomeArt(){if(confirm('Убрать общий главный фон? Фоны персонажей не изменятся.'))saveHomeArt(true)}
+$('wdHomeFile').onchange=e=>loadHomeArt(e.target.files[0]);
+for(const id of ['wdHomeFit','wdHomeX','wdHomeY'])$(id).oninput=refreshHomePreview;
+$('dHomeArt').addEventListener('close',()=>{wdHomeTicket++;wdHomeDraft='';wdHomeBusy=false});
 function setShowcaseAppearance(on){window.wardrobeSetShowcase(on);openAppearance()}
 function setTh(k,v){
   if(k==='pal'){
@@ -476,7 +534,7 @@ function render(){
   }else if(V==='looks'){
     $('title').textContent='Внешности';
     const L=S.looks||[];
-    m.innerHTML=`<div class="cb"><button class="ed" onclick="openLook()">${ICON('plus')} Новая внешность</button></div>`+(L.length?L.map(lookCard).join(''):`<div class="empty" style="margin-top:18px">Здесь будут внешности персонажей: имя и описание, которые можно быстро скопировать.<button class="ed" onclick="openLook()">${ICON('plus')} Добавить внешность</button></div>`);
+    m.innerHTML=`<section class="wd-looks-head"><div><span class="wd-looks-kicker">PRIVATE CHARACTER INDEX</span><h2>Внешности</h2><p>${L.length} сохранённых описаний</p></div><button class="ed" onclick="openLook()">${ICON('plus')} Новая внешность</button></section>`+(L.length?`<section class="wd-looks-grid">${L.map(lookCard).join('')}</section>`:`<div class="empty" style="margin-top:18px">Здесь будут внешности персонажей: имя и описание, которые можно быстро скопировать.<button class="ed" onclick="openLook()">${ICON('plus')} Добавить внешность</button></div>`);
   }else if(V==='fav'){
     $('title').textContent='Любимое · '+charName(charId);
     const f=itemsOf(charId).filter(i=>i.fav&&match(i));
@@ -499,7 +557,7 @@ function render(){
 }
 /* внешности */
 let lkEdit=null;const lkOpen=new Set();
-const lookCard=l=>`<div class="cd${lkOpen.has(l.id)?' open':''}"><div class="hd" style="margin-bottom:6px"><h2 style="font-size:24px">${esc(l.name)}</h2></div><div class="ct" onclick="toggleLk('${l.id}')">${esc(l.desc||'Без описания')}</div><div class="cr"><button class="lk" onclick="toggleLk('${l.id}')">${lkOpen.has(l.id)?'Свернуть':'Развернуть'}</button><button class="lk" onclick="copyLook('${l.id}')">${ICON('copy')} Копировать</button><button class="lk ed" onclick="openLook('${l.id}')">${ICON('edit')} Изменить</button></div></div>`;
+const lookCard=(l,n)=>`<article class="cd wd-look-card${lkOpen.has(l.id)?' open':''}"><span class="wd-look-number">DOSSIER ${String(n+1).padStart(2,'0')}</span><div class="hd"><h2>${esc(l.name)}</h2></div><div class="ct" onclick="toggleLk('${l.id}')">${esc(l.desc||'Без описания')}</div><div class="cr"><button class="lk" onclick="toggleLk('${l.id}')">${lkOpen.has(l.id)?'Свернуть':'Развернуть'}</button><button class="lk" onclick="copyLook('${l.id}')">${ICON('copy')} Копировать</button><button class="lk ed" onclick="openLook('${l.id}')">${ICON('edit')} Изменить</button></div></article>`;
 function toggleLk(id){lkOpen.has(id)?lkOpen.delete(id):lkOpen.add(id);render()}
 function fitLk(){const t=$('lkDesc');t.style.height='auto';t.style.height=Math.min(Math.max(140,t.scrollHeight),innerHeight*.45)+'px'}
 function openLook(id){
@@ -1219,6 +1277,15 @@ html,dialog,#det .db{scrollbar-width:thin;scrollbar-color:#d6a0b7 transparent}
 
  function drawOverview(root,items,cats){
   root.classList.add('wd-overview');
+  const landing=homeArt();
+  if(landing){
+   const hero=el('section','wd-public-cover'),im=el('img');
+   im.alt='';im.decoding='async';im.fetchPriority='high';im.src=landing.img;im.style.objectFit=landing.fit==='contain'?'contain':'cover';im.style.objectPosition=homeCoord(landing.x??50)+'% '+homeCoord(landing.y??50)+'%';
+   const copy=el('div','wd-public-cover-copy');copy.append(el('span','','PRIVATE FASHION ARCHIVE'),el('h2','',landing.title||'MY UNIVERSE'));
+   copy.append(button('Персонажи →',()=>{if(!window.wardrobeResumeOriginal?.('characters'))go('chars')},true));
+   if(can()){const edit=button('Изменить фон',()=>openHomeArt());edit.classList.add('ed');copy.append(edit)}
+   hero.append(im,copy);root.append(hero);
+  }
   const categories=new Map(cats.map(c=>[c.id,c]));
   const latest=items.slice().reverse().sort((a,b)=>dateId(b)-dateId(a));
   const featured=latest.find(i=>i.img);
@@ -1594,6 +1661,7 @@ body.we-active:has(.wd-overview) nav button.on {background:var(--ac2);color:var(
 }
 </style>
 <script src="wardrobe-themes.js?v=6"></script>
-<script src="wardrobe-archive.js?v=10"></script>
+<link rel="stylesheet" href="wardrobe-shared-pages.css?v=1">
+<script src="wardrobe-archive.js?v=11"></script>
 </body>
 </html>
