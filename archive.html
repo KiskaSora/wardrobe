@@ -1429,8 +1429,9 @@ const CAM={};
 
 function mark(v){dirty=v;try{localStorage.setItem('wdd',v?'1':'0')}catch(e){}qsa('.pushb').forEach(b=>b.classList.toggle('dot',v))}
 function clearF(){F={q:'',c:new Set()};const q=$('q');if(q)q.value=''}
-let archiveSearchTimer=0;
-function setQ(v){F.q=v.trim().toLowerCase();clearTimeout(archiveSearchTimer);const key=V+'|'+charId+'|'+catId;archiveSearchTimer=setTimeout(()=>{if(key===V+'|'+charId+'|'+catId)drawGrid()},100)}
+let archiveSearchTimer=0,archiveAllLimit=60;
+function moreArchiveOutfits(){archiveAllLimit+=60;drawGrid()}
+function setQ(v){archiveAllLimit=60;F.q=v.trim().toLowerCase();clearTimeout(archiveSearchTimer);const key=V+'|'+charId+'|'+catId;archiveSearchTimer=setTimeout(()=>{if(key===V+'|'+charId+'|'+catId)drawGrid()},100)}
 function clrQ(){clearTimeout(archiveSearchTimer);F.q='';const q=$('q');if(q)q.value='';drawGrid()}
 function toggleCol(k){F.c.has(k)?F.c.delete(k):F.c.add(k);qsa('.tag').forEach(b=>b.classList.toggle('on',F.c.has(b.dataset.c)));drawGrid()}
 function resetF(){clearF();render()}
@@ -1441,7 +1442,7 @@ function hashFor(){switch(V){case 'shelf':return '#/h/'+charId;case 'cat':return
 let PENDING=null;
 function syncHash(){if(!S.chars.length||PENDING)return;const h=hashFor()+(openId&&!$('det').hidden?'/i/'+openId:'');if(location.hash!==h)history.replaceState(null,'',h);bridge?.syncRoute?.(h)}
 function navTo(h){if(location.hash===h)route();else location.hash=h}
-function go(v,c){selOn=false;sel.clear();
+function go(v,c){archiveAllLimit=60;selOn=false;sel.clear();
   if(v==='fav'){openFavAll();return}
   if(v==='chars'||v==='home'){clearF();v='home';favAll=false}
   favAll=false;
@@ -1743,9 +1744,9 @@ function oChar(){
 /* ---------- 3. lists: a shelf, favourites, search, everything ---------- */
 function card(i){const on=selOn&&sel.has(i.id);
   return `<div class="it paper${on?' sel':''}" onclick="${selOn?`pick('${i.id}',this)`:`openItem('${i.id}')`}"><div class="ph photo"><img src="${esc(i.img||'')}" alt="" loading="lazy" decoding="async"></div>${isNew(i)&&!selOn?'<div class="nw">NEW</div>':''}${i.fav&&!selOn?'<div class="fv">♥</div>':''}${selOn?`<div class="ck">${on?ICON('check'):''}</div>`:''}<div class="cap">${esc(fld(i.desc,'Main color')||ttl(i)||catName(i.cat))}</div></div>`}
-function drawGrid(){const g=$('g');if(!g)return;if(V==='fav'||(V==='all'&&favAll))LIST=S.items.filter(i=>i.fav);const f=LIST.filter(match);
+function drawGrid(){const g=$('g');if(!g)return;if(V==='fav'||(V==='all'&&favAll))LIST=S.items.filter(i=>i.fav);const f=LIST.filter(match),visible=V==='all'&&!favAll?f.slice(0,archiveAllLimit):f;
   const add=V==='cat'&&!filterOn()?`<button class="addt ed" onclick="openAdd('${catId}')" aria-label="Добавить образ">+</button>`:'';
-  g.innerHTML=add+f.map(card).join('')+(f.length||add?'':`<div class="empty">${filterOn()?'Ничего не нашлось (；´∀｀)':V==='fav'||favAll?'Здесь будут образы, отмеченные сердечком.':'Пока пусто.'}</div>`);
+  g.innerHTML=add+visible.map(card).join('')+(visible.length<f.length?`<button class="pbtn" style="grid-column:1/-1;justify-self:center" onclick="moreArchiveOutfits()">Ещё наряды · ${visible.length} из ${f.length}</button>`:'')+(f.length||add?'':`<div class="empty">${filterOn()?'Ничего не нашлось (；´∀｀)':V==='fav'||favAll?'Здесь будут образы, отмеченные сердечком.':'Пока пусто.'}</div>`);
   const m=$('lMeta');if(m)m.textContent=(filterOn()?'найдено '+f.length+' из '+LIST.length:LIST.length+' '+pl(LIST.length,'образ','образа','образов')+' в архиве')}
 function vList(){
   const c=S.chars.find(x=>x.id===charId);let title,kick,cover='',back,tools2='';
