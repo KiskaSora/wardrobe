@@ -1,4 +1,7 @@
 {
+ "siteAppearance": {
+  "defaultTheme": "arc"
+ },
  "chars": [
   {
    "id": "ch1",
