@@ -152,7 +152,7 @@ dialog{border:1px solid var(--bd);box-shadow:0 20px 60px rgba(0,0,0,.45)}
 /* темы */
 </style>
 <link rel="stylesheet" href="wardrobe-themes.css?v=6">
-<link rel="stylesheet" href="wardrobe-theme-menu.css?v=2">
+<link rel="stylesheet" href="wardrobe-theme-menu.css?v=8">
 <script src="wardrobe-thumbnails.js"></script>
 <script src="wardrobe-performance.js?v=2"></script>
 <script src="wardrobe-cover-editor.js?v=1"></script>
@@ -274,7 +274,7 @@ dialog{border:1px solid var(--bd);box-shadow:0 20px 60px rgba(0,0,0,.45)}
 
 <script src="wardrobe-sync.js?v=3"></script>
 <script src="wardrobe-theme-state.js?v=7"></script>
-<script src="wardrobe-theme-menu.js?v=2"></script>
+<script src="wardrobe-theme-menu.js?v=8"></script>
 <script>
 const $=id=>document.getElementById(id);
 const ICON=n=>`<svg class="i"><use href="#i-${n}"/></svg>`;
@@ -428,13 +428,13 @@ function openWardrobeMenu(trigger){
  WardrobeThemeMenu.actions(trigger,window.wardrobeMenuEntries());
 }
 window.wardrobeMenuEntries=()=>{
- const action=(id,name,icon,run)=>({id,name,icon,run});
+ const action=(id,name,icon,run,group)=>({id,name,icon,run,group});
  return [
-  action('all','Все образы / поиск','⌕',()=>{if(!window.wardrobeResumeOriginal?.('all'))go('all')}),
-  action('appearance','Настройки оформления','◐',()=>openAppearance()),
-  action('atelier','Ателье карточек','✧',()=>window.wardrobeOpenAtelier?.()),
-  action('github','GitHub и резервные копии','⚙',()=>openGh()),
-  ...(can()?[action('trash','Корзина','⌫',()=>window.wardrobeOpenManagement?.('trash')),action('duplicates','Поиск дубликатов','≋',()=>window.wardrobeOpenManagement?.('duplicates'))]:[])
+  action('all','Все образы / поиск','⌕',()=>{if(!window.wardrobeResumeOriginal?.('all'))go('all')},'Гардероб'),
+  action('appearance','Настройки оформления','◐',()=>openAppearance(),'Оформление'),
+  action('atelier','Ателье карточек','✧',()=>window.wardrobeOpenAtelier?.(),'Оформление'),
+  ...(can()?[action('trash','Корзина','⌫',()=>window.wardrobeOpenManagement?.('trash'),'Управление'),action('duplicates','Поиск дубликатов','≋',()=>window.wardrobeOpenManagement?.('duplicates'),'Управление')]:[]),
+  action('github','GitHub и резервные копии','⚙',()=>openGh(),'Хранилище')
  ];
 };
 window.wardrobeShowcaseEnabled=()=>TH.showcase!==false;
@@ -1551,7 +1551,7 @@ body.we-active:has(.wd-overview) nav button.on {background:var(--ac2);color:var(
 </style>
 <script src="wardrobe-themes.js?v=6"></script>
 <link rel="stylesheet" href="wardrobe-shared-pages.css?v=2">
-<script src="wardrobe-archive.js?v=28"></script>
+<script src="wardrobe-archive.js?v=29"></script>
 <style id="wd-main-menu-stability">
 header{min-width:0}header #title{min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}header button.ic{flex:none}
 body nav{width:min(94vw,560px);box-sizing:border-box;gap:3px;z-index:24}body nav button{min-width:0;flex:1;white-space:normal;line-height:1.15}

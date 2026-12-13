@@ -8,7 +8,9 @@ function toggle(trigger,choices,onSelect,kind='theme'){
  if(!trigger?.isConnected||!Array.isArray(choices)||!choices.length)return;
  activeTrigger=trigger;
  const m=document.createElement('div');m.className='wd-theme-menu';m.setAttribute('role','menu');m.setAttribute('aria-label',kind==='theme'?'Тема гардероба':'Меню гардероба');
+ let group='';
  for(const t of choices){
+   if(kind==='actions'&&t.group&&t.group!==group){group=t.group;const label=document.createElement('div');label.className='wd-menu-group';label.textContent=group;label.setAttribute('role','presentation');m.append(label)}
    const b=document.createElement('button');b.type='button';b.className=t.active?'on':'';b.setAttribute('role',kind==='theme'?'menuitemradio':'menuitem');if(kind==='theme')b.setAttribute('aria-checked',String(t.active));
    if(kind==='theme'){const dot=document.createElement('i');dot.style.background=t.colors[2]||t.colors[0];b.append(dot)}
    else{const icon=document.createElement('span');icon.className='wd-menu-icon';icon.setAttribute('aria-hidden','true');icon.textContent=t.icon||'·';b.append(icon)}

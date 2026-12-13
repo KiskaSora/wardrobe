@@ -7,3 +7,5 @@
 @media(max-width:420px){.wd-theme-menu button{font-size:13px;padding:10px 12px;min-height:40px}}
 
 .wd-theme-menu .wd-menu-icon{display:grid;place-items:center;width:22px;flex:none;font:600 19px/1 Georgia,serif;color:#d9c4a4}.wd-theme-menu[aria-label="Меню гардероба"]{min-width:242px}.wd-theme-menu[aria-label="Меню гардероба"] button{min-height:40px}
+
+.wd-theme-menu .wd-menu-group{padding:7px 9px 3px;color:var(--mut,#b9a898);font:500 10px/1.2 system-ui;letter-spacing:.07em;text-transform:uppercase;pointer-events:none}.wd-theme-menu .wd-menu-group:not(:first-child){border-top:1px solid color-mix(in srgb,currentColor 18%,transparent);margin-top:3px}
