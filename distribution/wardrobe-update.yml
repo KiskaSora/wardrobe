@@ -42,6 +42,10 @@ jobs:
           if names != allowed:
               raise SystemExit('Unexpected release file set; review updater before proceeding')
           cat = root / 'wardrobe.json'
+          for name in ['wardrobe.json', 'wardrobe-thumbnails.js', 'wardrobe-release.json']:
+              if (root / name).is_symlink():
+                  raise SystemExit('Refusing symlink: ' + name)
+          original_catalog = cat.read_bytes() if cat.is_file() else None
           if not cat.is_file() and os.environ.get('INIT_EMPTY', '').lower() != 'true':
               raise SystemExit('Catalog missing; initialize_empty must be explicitly enabled for a new wardrobe')
           payloads = {}
@@ -52,6 +56,8 @@ jobs:
               content = get(upstream + ref + '/' + name)
               if hashlib.sha1(b'blob ' + str(len(content)).encode() + b'\x00' + content).hexdigest() != digest:
                   raise SystemExit('Checksum mismatch: ' + name)
+              if re.search(rb'\b(?:ghp_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{40,}|gh[ousr]_[A-Za-z0-9]{30,})\b', content):
+                  raise SystemExit('Possible embedded credential in application file: ' + name)
               payloads[name] = content
           # Never copy upstream catalog, user media, thumbnail map, credentials or workflows.
           for name, content in payloads.items():
@@ -62,6 +68,8 @@ jobs:
           if not thumb.exists():
               thumb.write_text('window.WardrobeThumbs={};\n')
           (root / 'wardrobe-release.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
+          if original_catalog is not None and cat.read_bytes() != original_catalog:
+              raise SystemExit('Existing catalog changed unexpectedly')
           print('Prepared release ' + manifest['version'])
           PY
       - name: Commit only allowed application files
@@ -75,6 +83,18 @@ jobs:
           for f in wardrobe.json wardrobe-thumbnails.js; do
             if ! git ls-files --error-unmatch "$f" >/dev/null 2>&1; then git add -- "$f"; fi
           done
+          # Abort if anything other than the application or brand-new empty data is staged.
+          python3 - <<'PY'
+          import json, subprocess
+          from pathlib import Path
+          allowed = set(json.loads(Path('wardrobe-release.json').read_text())['files']) | {'wardrobe-release.json'}
+          for name in ['wardrobe.json', 'wardrobe-thumbnails.js']:
+              if subprocess.run(['git','cat-file','-e','HEAD:'+name],capture_output=True).returncode != 0:
+                  allowed.add(name)
+          changed = set(subprocess.check_output(['git','diff','--cached','--name-only','-z']).decode().split('\x00')) - {''}
+          if not changed <= allowed:
+              raise SystemExit('Unexpected staged files; no update committed')
+          PY
           if ! git diff --cached --quiet; then
             git commit -m "Update Wardrobe application"
             git push origin HEAD

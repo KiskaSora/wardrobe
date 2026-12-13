@@ -23,6 +23,7 @@ jobs:
         with:
           ref: main
       - run: node --test tests/*.test.cjs
+      - run: python3 tests/test_distribution.py
       - run: npm install --no-save --ignore-scripts playwright
       - run: npx playwright install --with-deps chromium
       - run: |
@@ -42,6 +43,9 @@ jobs:
           files = ["index.html","archive.html","living-archive.js","wardrobe-archive.js","wardrobe-chat-export.js","wardrobe-cover-editor.js","wardrobe-import.js","wardrobe-maison.css","wardrobe-performance.js","wardrobe-shared-pages.css","wardrobe-sync.js","wardrobe-theme-menu.css","wardrobe-theme-menu.js","wardrobe-theme-state.js","wardrobe-themes.css","wardrobe-themes.js","wardrobe-ui.css","wardrobe-updates.js"]
           def git(*args):
               return subprocess.check_output(['git',*args],text=True).strip()
+          for p in files:
+              if re.search(rb'\b(?:ghp_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{40,}|gh[ousr]_[A-Za-z0-9]{30,})\b', pathlib.Path(p).read_bytes()):
+                  raise SystemExit('Possible embedded credential: '+p)
           ref = git('rev-parse','HEAD')
           manifest = {'version': version, 'ref': ref, 'notes': [s.strip() for s in os.environ['NOTES'].splitlines() if s.strip()], 'files': {p: git('rev-parse',ref+':'+p) for p in files}}
           pathlib.Path('wardrobe-release.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
