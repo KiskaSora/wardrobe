@@ -6547,72 +6547,92 @@
   {
    "id": "i1797341974887",
    "cat": "c1791882466077",
-   "desc": "",
+   "desc": "Main color: Espresso brown, washed denim blue, jet black and antique gold.\n\nTop: A fitted black cropped tank top featuring a deep rounded neckline, slender shoulder straps and a softly gathered waist.\n\nOuterwear: A cropped vintage brown leather jacket with wide lapels, distressed leather texture, decorative seams and metallic zipper detailing. Worn open over the black top.\n\nBottoms: Mid-rise washed blue denim jeans featuring fitted upper legs, subtly flared lower legs, faded denim detailing and ankle-length hems.\n\nFootwear: Black leather ankle boots with pointed toes, fitted shafts and low heels.\n\nAccessories: A small structured black leather shoulder bag with metallic hardware, several delicate layered gold necklaces and small gold earrings.\n\nHairstyle: Loose cascading waves with softly parted face-framing strands.\n\nMakeup: Soft brown eyeshadow, delicate black eyeliner, peach-rose blush and natural rosy lipstick.",
    "img": "images/asset-7a3958057055f052ee989b1833e59ba20fe38755eb928008b98c7135df63873f.jpg",
-   "fav": false
+   "fav": false,
+   "name": "Espresso Denim",
+   "naiPrompt": "fitted black cropped tank top, deep rounded neckline, slender shoulder straps, softly gathered waist, exposed midriff, cropped vintage espresso-brown leather jacket, wide lapels, distressed leather texture, decorative seams, metallic zipper detailing, open jacket, mid-rise washed blue denim jeans, fitted upper trouser legs, subtly flared lower legs, faded denim detailing, ankle-length hems, black leather ankle boots, pointed toes, fitted boot shafts, low heels, small structured black leather shoulder bag, metallic hardware, delicate layered gold necklaces, small gold earrings, loose cascading waves, softly parted face-framing strands, soft brown eyeshadow, delicate black eyeliner, peach-rose blush, natural rosy lipstick"
   },
   {
    "id": "i1797341974888",
    "cat": "c1791882466077",
-   "desc": "",
+   "desc": "Main color: Dusty rose, warm ivory, oatmeal beige and soft gold.\n\nTop: A fitted ivory cropped tank top with a rounded neckline, broad shoulder straps and a softly ribbed texture.\n\nOuterwear: An oversized dusty-rose zip-up hoodie featuring a relaxed open front, dropped shoulders, voluminous sleeves, gathered cuffs and a large soft hood.\n\nBottoms: Extremely relaxed oatmeal-beige sweatpants featuring a gathered elastic waistband, adjustable drawstrings, exceptionally wide legs and softly pooled hems.\n\nFootwear: Chunky cream athletic sneakers featuring layered panels, matching laces and thick sculpted soles.\n\nAccessories: A small ivory quilted shoulder handbag with diamond stitching, gold hardware, a decorative rectangular clasp and a slender chain strap.\n\nHairstyle: Loose voluminous waves with softly swept front strands.\n\nMakeup: Natural pink eyeshadow, subtle eyeliner, delicate peach blush and glossy pink lipstick.",
    "img": "images/asset-b09d2b5a027d5c8b1a9203bac95a41e4925b8e0d2fe7a93fc446a6207c7a32e5.jpg",
-   "fav": false
+   "fav": false,
+   "name": "Rose Milk",
+   "naiPrompt": "fitted ivory cropped tank top, rounded neckline, broad shoulder straps, soft ribbed texture, exposed midriff, oversized dusty-rose zip-up hoodie, open hoodie, large soft hood, dropped shoulders, voluminous sleeves, gathered cuffs, 1.3::extremely relaxed oatmeal-beige wide-leg sweatpants, gathered elastic waistband, adjustable drawstrings, exceptionally wide trouser legs, softly pooled hems::, chunky cream athletic sneakers, layered shoe panels, matching cream laces, thick sculpted soles, small ivory quilted shoulder handbag, diamond stitching, gold hardware, decorative rectangular clasp, slender gold chain strap, loose voluminous waves, softly swept front strands, natural pink eyeshadow, subtle eyeliner, delicate peach blush, glossy pink lipstick"
   },
   {
    "id": "i1797341974889",
    "cat": "c1791882466077",
-   "desc": "",
+   "desc": "Main color: Chocolate brown, creamy ivory, caramel leather and warm gold.\n\nTop: A fitted dark chocolate-brown sleeveless crop top featuring a broad square neckline, wide shoulder straps, fine vertical ribbing and a closely fitted lower edge.\n\nBottoms: High-waisted ivory palazzo trousers featuring delicate gathers around the waistband, subtle front pleats and exceptionally wide flowing legs that fall over the footwear.\n\nWaistwear: A narrow dark brown leather belt with a small rectangular gold buckle.\n\nFootwear: Warm caramel-brown open-toe sandals featuring simple crossing leather straps.\n\nAccessories: An oversized rectangular caramel-brown leather tote bag with long handles, tortoiseshell sunglasses resting on top of the head, golden wrist jewelry and delicate earrings.\n\nHairstyle: Loose sun-kissed waves with a naturally parted crown.\n\nMakeup: Warm bronze eyeshadow, soft eyeliner, sun-kissed peach blush and glossy caramel-pink lipstick.",
    "img": "images/asset-7ba60c61a6a2edc0543042c8834e365eb0e41a4310441f799d3df212ce50879e.jpg",
-   "fav": false
+   "fav": false,
+   "name": "Caramel Riviera",
+   "naiPrompt": "fitted dark chocolate-brown sleeveless crop top, broad square neckline, wide shoulder straps, fine vertical ribbing, closely fitted lower edge, high-waisted ivory palazzo trousers, gathered waistband, subtle front pleats, 1.3::exceptionally wide flowing trouser legs, floor-length trousers, softly pooled hems::, narrow dark brown leather belt, small rectangular gold buckle, caramel-brown open-toe sandals, crossing leather straps, oversized rectangular caramel-brown leather tote bag, long leather handles, tortoiseshell sunglasses resting on top of head, golden wrist jewelry, delicate earrings, loose sun-kissed waves, naturally parted crown, warm bronze eyeshadow, soft eyeliner, sun-kissed peach blush, glossy caramel-pink lipstick"
   },
   {
    "id": "i1797342537957",
    "cat": "c1791882466077",
-   "desc": "",
+   "desc": "Main color: Dusty sky blue, champagne ivory, natural straw and antique gold.\n\nTop: A cropped dusty-blue blouse featuring an off-the-shoulder neckline, delicate vertical fabric gathers and a twisted sweetheart-shaped front. Thin adjustable ties descend from the gathered center.\n\nSleeves: Short puffed blue sleeves with gathered elastic edges, resting below the shoulders.\n\nBottoms: A high-waisted champagne-ivory ankle-length skirt featuring a broad fitted waistband, delicate gathers and flowing lightweight fabric.\n\nFootwear: Tan open-toe leather sandals featuring slender crossing straps and delicate ankle ties.\n\nAccessories: A rounded woven straw handbag with long narrow handles, sculptural gold bracelets and long ornamental gold earrings.\n\nHairstyle: Loose windswept waves with softly curled front strands.\n\nMakeup: Subtle champagne eyeshadow, soft black eyeliner, warm peach blush and rosy coral lipstick.",
    "img": "images/asset-67c8e6ce5f08e16b95ce6de8e3e3d5cc15dbb74f23d5e4990a9064f7c702feef.jpg",
-   "fav": false
+   "fav": false,
+   "name": "Mediterranean Breeze",
+   "naiPrompt": "1.3::cropped dusty-sky-blue off-the-shoulder blouse, twisted sweetheart-shaped front, delicate vertical fabric gathers, gathered center, thin dangling adjustable front ties::, short puffed blue sleeves, gathered elastic sleeve edges, exposed shoulders, exposed midriff, high-waisted champagne-ivory ankle-length skirt, broad fitted waistband, delicate gathers, flowing lightweight skirt fabric, tan open-toe leather sandals, slender crossing straps, delicate ankle ties, rounded woven straw handbag, long narrow bag handles, sculptural gold bracelets, long ornamental gold earrings, loose windswept waves, softly curled front strands, champagne eyeshadow, soft black eyeliner, warm peach blush, rosy coral lipstick"
   },
   {
    "id": "i1797342537958",
    "cat": "c1791882466077",
-   "desc": "",
+   "desc": "Main color: Dusty rose satin, dark cherry burgundy and polished gold.\n\nDress: A fitted sleeveless dusty-rose satin minidress featuring a deeply curved sweetheart neckline, gathered bust panels and an elegant central twist. The fitted skirt features subtle horizontal draping and an oversized dark burgundy polka-dot pattern distributed across the fabric.\n\nNeckwear: A narrow matching dusty-rose satin scarf wrapped around the neck and tied into a small decorative knot with pointed ends.\n\nFootwear: Glossy dark cherry-red pointed-toe pumps featuring slender ankle straps.\n\nAccessories: A miniature structured burgundy handbag with short handles, broad sculptural gold bracelets and delicate earrings.\n\nHairstyle: Loose romantic waves with a softly parted crown.\n\nMakeup: Dusty-rose eyeshadow, delicate eyeliner, warm pink blush and cherry-rose lipstick.",
    "img": "images/asset-189a57f549bc9ca1dbab98f00a4fbd92910daa258080032aa5f34be35cd2b5a3.jpg",
-   "fav": false
+   "fav": false,
+   "name": "Cherry Polka",
+   "naiPrompt": "fitted sleeveless dusty-rose satin minidress, deeply curved sweetheart neckline, gathered bust panels, elegant central fabric twist, closely fitted waist, fitted short skirt, subtle horizontal satin draping, 1.4::oversized dark burgundy polka-dot pattern across dusty-rose fabric::, narrow matching dusty-rose satin neck scarf, decorative scarf knot, pointed scarf ends, glossy dark cherry-red pointed-toe pumps, slender ankle straps, miniature structured burgundy handbag, short handles, broad sculptural gold bracelets, delicate earrings, loose romantic waves, softly parted crown, dusty-rose eyeshadow, delicate eyeliner, warm pink blush, cherry-rose lipstick"
   },
   {
    "id": "i1797342537959",
    "cat": "c1791882466077",
-   "desc": "",
+   "desc": "Main color: Champagne taupe, rich mocha brown and polished antique gold.\n\nTop: A sleeveless champagne-taupe wrap top featuring a deep V-neckline and sculptural overlapping fabric panels. Numerous diagonal folds cross the front and gather tightly around the waist. An exceptionally long asymmetrical fabric panel descends from the waist to ankle level.\n\nBottoms: Tailored high-waisted mocha-brown trousers featuring subtle pressed creases, straight fitted upper legs, slightly flared lower legs and cropped ankle-length hems.\n\nFootwear: Dark chocolate-brown pointed-toe high-heeled pumps.\n\nAccessories: Oversized polished gold cuff bracelets worn on both wrists, long ornamental gold earrings and a small rectangular brown textured clutch bag.\n\nHairstyle: Loose cascading waves with a naturally parted crown.\n\nMakeup: Bronze eyeshadow, delicate smoky eyeliner, warm neutral blush and rose-brown lipstick.",
    "img": "images/asset-1070ff6f354f526e0c26a7e81dcacfa7976ccec72c8df136eb3f4935607f4063.jpg",
-   "fav": false
+   "fav": false,
+   "name": "Mocha Sculpture",
+   "naiPrompt": "sleeveless champagne-taupe wrap top, deep V-neckline, sculptural overlapping fabric panels, numerous diagonal fabric folds, gathered fitted waist, 1.4::exceptionally long asymmetrical champagne fabric panel descending from waist to ankle level::, tailored high-waisted mocha-brown trousers, subtle pressed creases, straight fitted upper trouser legs, slightly flared lower legs, cropped ankle-length hems, dark chocolate-brown pointed-toe high-heeled pumps, oversized polished gold cuff bracelets on both wrists, long ornamental gold earrings, small rectangular brown textured clutch bag, loose cascading waves, naturally parted crown, bronze eyeshadow, delicate smoky eyeliner, warm neutral blush, rose-brown lipstick"
   },
   {
    "id": "i1797342537960",
    "cat": "c1791882466077",
-   "desc": "",
+   "desc": "Main color: Dusty blush pink, dark indigo denim, glossy black and metallic silver.\n\nTop: A sleeveless dusty-pink halter-style wrap top featuring a deep V-neckline and overlapping fabric panels crossing diagonally around the torso. Two long narrow matching fabric ends descend from the neck along the front of the outfit.\n\nBottoms: Low-rise dark indigo wide-leg jeans featuring faded denim detailing, relaxed tailoring, decorative seams and exceptionally broad turned-up cuffs exposing the pale reverse side of the denim.\n\nWaistwear: A black leather belt featuring a sculptural oval silver buckle.\n\nFootwear: Metallic silver pointed-toe pumps.\n\nAccessories: A structured glossy black leather shoulder bag with a long strap, oversized silver ornamental earrings and delicate rings.\n\nHairstyle: Loose voluminous waves with softly parted front strands.\n\nMakeup: Soft pink-gray eyeshadow, delicate black eyeliner, cool rose blush and glossy nude-pink lipstick.",
    "img": "images/asset-8f797ab93b10dc4e3e2274c115bed2eb3e5ca401e0c05f1d7e47f4c6a8ad39f2.jpg",
-   "fav": false
+   "fav": false,
+   "name": "Pink Rendezvous",
+   "naiPrompt": "sleeveless dusty-blush-pink halter wrap top, deep V-neckline, overlapping diagonal fabric panels, cross-wrapped torso, exposed midriff, 1.3::two long narrow matching pink fabric ends descending from neck along front of outfit::, low-rise dark indigo wide-leg jeans, faded denim detailing, relaxed tailoring, decorative denim seams, 1.4::exceptionally broad turned-up denim cuffs, pale reverse denim fabric visible::, black leather belt, sculptural oval silver buckle, metallic silver pointed-toe pumps, structured glossy black leather shoulder bag, long shoulder strap, oversized silver ornamental earrings, delicate rings, loose voluminous waves, softly parted front strands, pink-gray eyeshadow, delicate black eyeliner, cool rose blush, glossy nude-pink lipstick"
   },
   {
    "id": "i1797342537961",
    "cat": "c1791882466077",
-   "desc": "",
+   "desc": "Main color: Dark burgundy, muted dusty rose, charcoal black and antique gold.\n\nTop: A fitted dusty-rose cropped camisole featuring a V-shaped neckline, delicate floral lace edging and a scalloped lace lower hem.\n\nOuterwear: An oversized dark burgundy cable-knit cardigan featuring exceptionally voluminous balloon sleeves, thick ribbed cuffs, a broad knitted front border and three oversized decorative gold buttons. Worn loosely open.\n\nBottoms: Very short charcoal-black wrap-style shorts featuring overlapping asymmetrical front panels and a narrow decorative waistband.\n\nLegwear: Sheer charcoal-black tights.\n\nFootwear: Glossy black knee-high leather boots with softly gathered shafts, rounded toes and substantial soles.\n\nAccessories: A soft dusty-burgundy gathered pouch handbag with short matching handles and delicate metallic jewelry.\n\nHairstyle: Loose romantic waves with softly swept face-framing strands.\n\nMakeup: Smoky rose eyeshadow, delicate eyeliner, muted berry blush and dusty-pink lipstick.",
    "img": "images/asset-b258e7c13b7a2008a3b38af6bbdd7dcac2ab0b2e645fd42acb5559088ccdb9df.jpg",
-   "fav": false
+   "fav": false,
+   "name": "Burgundy Cocoon",
+   "naiPrompt": "fitted dusty-rose cropped camisole, V-shaped neckline, delicate floral lace neckline edging, scalloped lace lower hem, exposed midriff, 1.4::oversized dark burgundy cable-knit cardigan, exceptionally voluminous balloon sleeves, thick ribbed cuffs, broad knitted front border, three oversized decorative gold buttons, open cardigan::, very short charcoal-black wrap-style shorts, overlapping asymmetrical front panels, narrow decorative waistband, sheer charcoal-black tights, glossy black knee-high leather boots, softly gathered boot shafts, rounded toes, substantial black soles, soft dusty-burgundy gathered pouch handbag, short matching handles, delicate metallic jewelry, loose romantic waves, softly swept face-framing strands, smoky rose eyeshadow, delicate eyeliner, muted berry blush, dusty-pink lipstick"
   },
   {
    "id": "i1797342537962",
    "cat": "c1791882466077",
-   "desc": "",
+   "desc": "Main color: Pistachio green, peach pink, creamy ivory and pastel gold.\n\nTop: A fitted peach-pink cropped top featuring a deep V-neckline, numerous soft horizontal folds and a gathered central seam creating a twisted front effect.\n\nOuterwear: A cropped pistachio-green bomber jacket featuring quilted diamond-patterned front panels, glossy satin balloon sleeves, cream ribbed cuffs and a matching ribbed collar.\n\nBottoms: Extremely wide cream cargo trousers featuring a gathered drawstring waistband, oversized dimensional cargo pockets on both thighs, decorative fabric ties and exceptionally long relaxed legs.\n\nFootwear: Chunky pastel-pink athletic sneakers with matching laces and layered sculpted soles.\n\nAccessories: A miniature pistachio-green quilted handbag with gold hardware, colorful stacked bracelets and delicate earrings.\n\nHairstyle: Loose voluminous waves with softly curled front strands.\n\nMakeup: Soft peach eyeshadow, delicate eyeliner, coral-pink blush and glossy peach lipstick.",
    "img": "images/asset-7111d04ced2433813f2d81acd086fdb7ec192fa1fb5063139f18f92d85df8ca6.jpg",
-   "fav": false
+   "fav": false,
+   "name": "Pistachio Sorbet",
+   "naiPrompt": "fitted peach-pink cropped top, deep V-neckline, soft horizontal fabric folds, gathered central seam, twisted front effect, exposed midriff, 1.3::cropped pistachio-green bomber jacket, quilted diamond-patterned front panels, glossy satin balloon sleeves, cream ribbed cuffs, matching ribbed collar::, extremely wide cream cargo trousers, gathered drawstring waistband, oversized dimensional cargo pockets on both thighs, decorative dangling fabric ties, exceptionally long relaxed trouser legs, softly pooled hems, chunky pastel-pink athletic sneakers, matching pink laces, layered sculpted soles, miniature pistachio-green quilted handbag, gold hardware, colorful stacked bracelets, delicate earrings, loose voluminous waves, softly curled front strands, soft peach eyeshadow, delicate eyeliner, coral-pink blush, glossy peach lipstick"
   },
   {
    "id": "i1797342537963",
    "cat": "c1791882466077",
-   "desc": "",
+   "desc": "Main color: Warm champagne ivory, glossy obsidian black and antique gold.\n\nDress: A fitted champagne-ivory ribbed-knit minidress featuring an asymmetrical one-shoulder neckline, diagonal overlapping fabric panels and sculptural gathering around the waist. An ornate antique-gold floral ornament secures the draped fabric at one hip.\n\nOuterwear: A dramatically cropped glossy black leather bomber jacket featuring exceptionally oversized balloon sleeves, dropped shoulders and a rounded voluminous silhouette.\n\nFootwear: Black knee-high leather boots featuring pointed toes, softly gathered shafts and elegant heels.\n\nAccessories: An oversized circular glossy black handbag featuring decorative stitched panels, short handles, antique-gold hardware and several hanging gold chains. Large ornamental gold earrings.\n\nHairstyle: Loose cascading waves with a softly swept side part.\n\nMakeup: Champagne-gold eyeshadow, smoky black eyeliner, warm rose blush and glossy beige-pink lipstick.",
    "img": "images/asset-c64d0ffd18f5a7f5b2c3d0726e5e7f067b793d053c84e5aa09b12c39b1d4a2fd.jpg",
-   "fav": false
+   "fav": false,
+   "name": "Champagne Noir",
+   "naiPrompt": "1.3::fitted champagne-ivory ribbed-knit minidress, asymmetrical one-shoulder neckline, diagonal overlapping fabric panels, sculptural waist gathering, ornate antique-gold floral ornament securing draped fabric at one hip::, 1.4::dramatically cropped glossy black leather bomber jacket, exceptionally oversized balloon sleeves, dropped shoulders, rounded voluminous jacket silhouette::, black knee-high leather boots, pointed toes, softly gathered boot shafts, elegant heels, oversized circular glossy black handbag, decorative stitched bag panels, short handles, antique-gold hardware, hanging decorative gold chains, large ornamental gold earrings, loose cascading waves, softly swept side part, champagne-gold eyeshadow, smoky black eyeliner, warm rose blush, glossy beige-pink lipstick"
   },
   {
    "id": "i1797342537964",
