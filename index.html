@@ -391,7 +391,7 @@ function match(i){
 }
 function clearF(){F={q:'',c:new Set()};$('q').value='';$('qc').hidden=true}
 let wdSearchTimer=0,wdAllLimit=60;
-function wdMoreButton(n,total){return '<button class="ghost" style="display:block;margin:20px auto" onclick="moreAllOutfits()">Ещё наряды · '+n+' из '+total+'</button>'}
+function wdMoreButton(n,total){return '<button type="button" class="wd-more-outfits" onclick="moreAllOutfits()">Ещё наряды · '+n+' из '+total+'</button>'}
 function moreAllOutfits(){wdAllLimit+=60;render()}
 function setQ(v){wdAllLimit=60;F.q=v.trim().toLowerCase();$('qc').hidden=!v;clearTimeout(wdSearchTimer);const route=V+'|'+charId+'|'+catId;wdSearchTimer=setTimeout(()=>{if(route===V+'|'+charId+'|'+catId)render()},100)}
 function clrQ(){clearTimeout(wdSearchTimer);F.q='';$('q').value='';$('qc').hidden=true;render()}
@@ -527,7 +527,7 @@ function render(){
   }else if(V==='fav'||V==='all'){
     $('title').textContent=V==='fav'?'Любимое':'Все образы';
     const all=V==='fav'?S.items.filter(i=>i.fav):S.items,f=all.filter(match),visible=f.slice(0,wdAllLimit);
-    m.innerHTML=`<div class="cb"><span class="note">Все персонажи · ${on?f.length+' из ':''}${all.length} образов</span>${selBtn()}</div><div class="gr">${f.length?visible.map(tile).join(''):(on||V==='all'?none:'<div class="empty">Здесь будут вещи, которые ты отметишь сердечком.</div>')}</div>${visible.length<f.length?`<button class="ghost" style="display:block;margin:20px auto" onclick="moreAllOutfits()">Ещё наряды · ${visible.length} из ${f.length}</button>`:''}`;
+    m.innerHTML=`<div class="cb"><span class="note">Все персонажи · ${on?f.length+' из ':''}${all.length} образов</span>${selBtn()}</div><div class="gr">${f.length?visible.map(tile).join(''):(on||V==='all'?none:'<div class="empty">Здесь будут вещи, которые ты отметишь сердечком.</div>')}</div>${visible.length<f.length?wdMoreButton(visible.length,f.length):''}`;
   }else if(V==='cat'){
     $('title').textContent=catName(catId);
     const its=itemsOf(charId).filter(i=>i.cat===catId&&match(i)),visible=its.slice(0,wdAllLimit);
@@ -1591,5 +1591,18 @@ window.wdHostSelectionTool=(kind,ids,route)=>{if(!can())return;window.wardrobeRe
 <script>
 window.wdUpdateDialog=WardrobeUpdates.create({repo:()=>{if(G.u&&G.r&&/^[\w.-]+$/.test(G.u)&&/^[\w.-]+$/.test(G.r))return G.u+'/'+G.r;const m=location.hostname.match(/^([\w-]+)\.github\.io$/i),p=location.pathname.split('/').filter(Boolean)[0];return m&&p&&/^[\w.-]+$/.test(p)?m[1]+'/'+p:null},backup:()=>wdExport()});
 </script>
+<style id="wd-more-outfits-style">
+/* Pagination lives on the gallery background, not on the outfit-card paper. */
+body #main button.wd-more-outfits{
+  appearance:none;display:flex!important;align-items:center!important;justify-content:center!important;
+  width:fit-content!important;max-width:100%!important;min-height:44px!important;margin:22px auto 28px!important;padding:10px 20px!important;
+  background:var(--wd-nav-bg,#211c1a)!important;color:var(--wd-nav-ink,#fff1df)!important;
+  border:1px solid color-mix(in srgb,var(--wd-nav-ink,#fff1df) 50%,transparent)!important;
+  border-radius:14px!important;font:600 13px/1.35 Manrope,system-ui,sans-serif!important;
+  text-shadow:none!important;opacity:1!important;box-shadow:0 4px 14px #0003!important;cursor:pointer!important;
+}
+body #main button.wd-more-outfits:hover{outline:1px solid currentColor;outline-offset:2px}
+body #main button.wd-more-outfits:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+</style>
 </body>
 </html>
