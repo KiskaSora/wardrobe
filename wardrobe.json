@@ -3225,9 +3225,11 @@
   {
    "id": "i1795598217532",
    "cat": "c1795597584612",
-   "desc": "",
+   "desc": "Main color: Mint turquoise, charcoal black, pearl white and metallic silver.\n\nTop: A fitted white satin blouse with a deeply curved neckline, gathered bust panels and a pointed fitted waist. A narrow silver-gray necktie hangs down the center.\n\nOuterwear: A cropped mint-turquoise plaid jacket featuring structured pointed shoulders, contrasting black lapels and fitted long sleeves.\n\nBottoms: An asymmetrical pleated patchwork miniskirt assembled from black, gray and silver fabric panels, connected by decorative metallic stitching and small chains.\n\nLegwear: Mismatched tights. One leg features mint-green fabric with oversized black lightning bolts, while the other features black-and-white horizontal stripes transitioning into solid black below the knee.\n\nFootwear: Black patent-leather platform Mary Janes with silver soles, metallic ankle straps and sculptural lightning-bolt ornaments.\n\nAccessories: A miniature metallic-gray utility shoulder bag, layered silver necklaces, oversized metallic bracelets, decorative rings and silver chain hair ornaments.\n\nHairstyle: A high ponytail with loose face-framing strands and metallic hair clips.\n\nMakeup: Dark smoky eyeshadow, sharp black eyeliner and deep burgundy lipstick.",
    "img": "images/i1795598217532.jpg",
-   "fav": false
+   "fav": false,
+   "name": "Electric Doll",
+   "naiPrompt": "fitted white satin blouse, deeply curved neckline, gathered bust panels, pointed fitted waist, narrow silver-gray necktie, cropped mint-turquoise plaid jacket, structured pointed shoulders, contrasting black lapels, fitted long sleeves, asymmetrical pleated patchwork miniskirt, black and gray fabric panels, decorative metallic stitching, small chains, 1.5::mismatched tights, mint-green tights on one leg with oversized black lightning bolts, black-and-white horizontally striped tights on other leg, solid black lower leg::, black patent-leather platform Mary Janes, metallic silver platform soles, silver ankle straps, sculptural lightning-bolt shoe ornaments, miniature metallic-gray utility shoulder bag, layered silver necklaces, oversized metallic bracelets, decorative rings, high ponytail, loose face-framing strands, silver chain hair ornaments, metallic hair clips, dark smoky eyeshadow, sharp black eyeliner, deep burgundy lipstick"
   },
   {
    "id": "i1795598367830",
@@ -3241,58 +3243,74 @@
   {
    "id": "i1795782695965",
    "cat": "c1795782661018",
-   "desc": "",
+   "desc": "Main color: Warm ivory, champagne satin and delicate pearl white.\n\nDress: An elegant floor-length champagne-ivory bridal gown with a sculpturally draped sweetheart bodice, overlapping diagonal satin folds and a closely fitted waist. The skirt is gathered asymmetrically at one hip, creating a dramatic thigh-high opening and a flowing mermaid-like silhouette.\n\nSleeves: Exceptionally voluminous off-the-shoulder puff sleeves constructed from luminous ivory satin.\n\nTrain: A magnificent floor-sweeping satin train spreading outward behind the fitted skirt in broad luxurious folds.\n\nFootwear: Ivory pointed-toe satin bridal pumps.\n\nAccessories: Delicate elbow-length ivory lace gloves, tiny pearl earrings and numerous miniature pearls woven into the hair.\n\nHairstyle: Loose romantic cascading waves with delicate pearl decorations distributed throughout the crown.\n\nMakeup: Luminous champagne eyeshadow, delicate eyeliner, soft peach blush and rosy bridal lipstick.",
    "img": "images/i1795782695965.jpg",
-   "fav": false
+   "fav": false,
+   "name": "Champagne Vows",
+   "naiPrompt": "1.3::elegant floor-length champagne-ivory satin wedding gown, sculpturally draped sweetheart bodice, overlapping diagonal satin folds, closely fitted waist, asymmetrical hip gathering, thigh-high skirt slit, fitted mermaid-like silhouette::, 1.4::exceptionally voluminous off-the-shoulder ivory satin puff sleeves::, exposed shoulders, magnificent floor-sweeping satin train, broad luxurious fabric folds, elbow-length ivory lace gloves, ivory pointed-toe satin bridal pumps, tiny pearl earrings, miniature pearls woven into hair, pearl-decorated crown, loose romantic cascading waves, luminous champagne eyeshadow, delicate eyeliner, soft peach blush, rosy bridal lipstick"
   },
   {
    "id": "i1795782891900",
    "cat": "c1795782661018",
-   "desc": "",
+   "desc": "Main color: Pale lavender, pearl mauve, moonlit silver and soft ivory.\n\nDress: A luxurious pale-lavender satin bridal gown featuring an elaborate sculptural corset bodice inspired by overlapping flower petals and seashells. The bodice has a deeply curved sweetheart neckline, intricate silver boning, a pointed lower edge and delicate botanical embroidery around the waist and hips.\n\nSkirt: A fitted floor-length lavender satin skirt with an asymmetrical high slit, softly gathered fabric and a sweeping train.\n\nVeil: An exceptionally long translucent lavender bridal veil cascading from the crown to the floor, decorated with silver floral embroidery along its outer edges.\n\nFootwear: Metallic lavender pointed-toe pumps.\n\nAccessories: An intricate silver floral tiara, amethyst drop earrings and delicate sheer embroidered arm decorations.\n\nHairstyle: Loose cascading waves beneath the bridal veil.\n\nMakeup: Soft lavender eyeshadow, luminous pink blush and muted rose lipstick.",
    "img": "images/i1795782891900.jpg",
-   "fav": false
+   "fav": false,
+   "name": "Amethyst Reverie",
+   "naiPrompt": "1.4::pale-lavender satin bridal gown, elaborate sculptural flower-petal corset bodice, seashell-inspired corset construction, deeply curved sweetheart neckline, intricate silver boning, pointed corset lower edge, silver botanical embroidery around waist and hips::, fitted floor-length lavender satin skirt, asymmetrical thigh-high slit, softly gathered satin fabric, sweeping bridal train, 1.3::exceptionally long translucent lavender bridal veil, floor-length veil, silver floral embroidery along veil edges::, delicate sheer embroidered arm decorations, metallic lavender pointed-toe pumps, intricate silver floral tiara, amethyst drop earrings, loose cascading waves beneath veil, soft lavender eyeshadow, luminous pink blush, muted rose lipstick"
   },
   {
    "id": "i1795782899553",
    "cat": "c1795782661018",
-   "desc": "",
+   "desc": "Main color: Antique rose pink, blush champagne and rose gold.\n\nDress: A romantic rose-pink couture bridal gown featuring a structured sweetheart corset bodice with intricate floral embroidery, decorative central fastening, visible boning and a pointed waistline.\n\nSleeves: Two enormous sculptural satin roses positioned over the shoulders, forming elaborate floral puff sleeves with individually folded fabric petals.\n\nSkirt: A flowing blush-pink satin skirt composed of dramatically parted front panels, a pointed central drape and long translucent outer layers. The fabric extends into a magnificent floor-sweeping train.\n\nVeil: A delicate blush bridal veil featuring scalloped floral lace edging and narrow trailing pink ribbons.\n\nFootwear: Rose-pink satin pointed-toe pumps with delicate crossing ankle ribbons.\n\nAccessories: A delicate lace choker, floral bridal hair ornaments and embroidered lace wrist cuffs.\n\nHairstyle: Loose cascading curls with romantic rose decorations around the crown.\n\nMakeup: Shimmering rose-gold eyeshadow, delicate eyeliner, pink blush and soft rose lipstick.",
    "img": "images/i1795782899553.jpg",
-   "fav": false
+   "fav": false,
+   "name": "Rose Couture",
+   "naiPrompt": "rose-pink couture bridal gown, structured sweetheart corset bodice, intricate floral embroidery, decorative central fastening, visible corset boning, pointed waistline, 1.5::two enormous sculptural satin rose shoulder ornaments, floral puff sleeves shaped like giant blooming roses, individually folded fabric petals::, blush-pink satin skirt, dramatically parted front skirt panels, pointed central fabric drape, high front openings, long translucent outer skirt layers, magnificent floor-sweeping pink train, delicate blush bridal veil, scalloped floral lace edging, narrow trailing pink ribbons, rose-pink satin pointed-toe pumps, crossing ankle ribbons, delicate lace choker, floral bridal hair ornaments, embroidered lace wrist cuffs, loose cascading curls, shimmering rose-gold eyeshadow, delicate eyeliner, pink blush, soft rose lipstick"
   },
   {
    "id": "i1795782911741",
    "cat": "c1795782661018",
-   "desc": "",
+   "desc": "Main color: Liquid silver, icy blue, pearl gray and crystal white.\n\nDress: A sculptural silver bridal gown featuring an intricately decorated corset bodice with a sweetheart neckline, ornate metallic filigree, raised floral embellishments and a pointed fitted waist.\n\nSkirt: A shimmering liquid-silver satin skirt gathered diagonally across the hips, creating an elegant asymmetrical thigh-high slit.\n\nTrain: A spectacular translucent icy-blue and silver train cascading from the hips to the floor, covered with sparkling crystals, miniature stars and delicate hanging silver beadwork.\n\nFootwear: Metallic silver open-toe high-heeled sandals featuring delicate crossing ankle straps.\n\nAccessories: An ornate silver crescent-moon hair ornament, crystal hair decorations, dangling blue gemstone earrings and delicate silver jewelry.\n\nHairstyle: Loose voluminous waves with the upper sections delicately pinned beneath the celestial hair ornaments.\n\nMakeup: Metallic silver eyeshadow, cool pink blush, delicate eyeliner and luminous rose lipstick.",
    "img": "images/i1795782911741.jpg",
-   "fav": false
+   "fav": false,
+   "name": "Moonlit Empress",
+   "naiPrompt": "1.4::sculptural liquid-silver bridal gown, intricately decorated silver corset bodice, sweetheart neckline, ornate metallic filigree, raised silver floral embellishments, pointed fitted waist::, shimmering liquid-silver satin skirt, diagonal gathering across hips, asymmetrical thigh-high slit, 1.4::spectacular translucent icy-blue and silver floor-sweeping train, sparkling crystal embellishments, miniature stars, delicate hanging silver beadwork::, metallic silver open-toe high-heeled sandals, delicate crossing ankle straps, ornate silver crescent-moon hair ornament, crystal hair decorations, dangling blue gemstone earrings, delicate silver jewelry, loose voluminous waves, partially pinned hair, metallic silver eyeshadow, cool pink blush, delicate eyeliner, luminous rose lipstick"
   },
   {
    "id": "i1795782922292",
    "cat": "c1795782661018",
-   "desc": "",
+   "desc": "Main color: Ivory, pale celadon green, champagne and botanical silver.\n\nDress: An ethereal ivory bridal gown inspired by lilies and enchanted woodland gardens. The fitted corset bodice features sculptural overlapping leaves, delicate flower petals, silver botanical embroidery and subtle pale-green accents.\n\nSkirt: A softly draped ivory satin skirt with an asymmetrical pointed waistline, a dramatic thigh-high slit and a flowing pale-celadon underskirt. Long translucent outer panels form a magnificent botanical bridal train.\n\nVeil: A delicate translucent ivory veil decorated with embroidered branches, miniature leaves and three-dimensional butterfly ornaments.\n\nFootwear: Pale-green pointed-toe bridal pumps with ornate floral embellishments and delicate ankle straps.\n\nAccessories: Silver botanical hair ornaments, miniature butterflies, delicate crystal earrings and subtle floral jewelry.\n\nHairstyle: Loose cascading waves flowing beneath the embroidered bridal veil.\n\nMakeup: Soft champagne eyeshadow, subtle pearlescent highlights, peach-pink blush and natural rosy lipstick.",
    "img": "images/i1795782922292.jpg",
-   "fav": false
+   "fav": false,
+   "name": "Lily of Eden",
+   "naiPrompt": "ethereal ivory and pale-celadon bridal gown, botanical fantasy couture, 1.4::fitted sculptural corset bodice constructed from overlapping ivory leaves and lily petals, silver botanical embroidery, delicate pale-green accents, floral shoulder decorations, pointed corset waist::, softly draped ivory satin skirt, asymmetrical gathering, dramatic thigh-high slit, flowing pale-celadon underskirt, long translucent outer skirt panels, magnificent floor-sweeping botanical train, translucent ivory bridal veil, embroidered branches, miniature leaves, three-dimensional butterfly ornaments, pale-green pointed-toe bridal pumps, ornate floral shoe embellishments, delicate ankle straps, silver botanical hair ornaments, miniature butterflies, delicate crystal earrings, loose cascading waves beneath veil, soft champagne eyeshadow, pearlescent highlights, peach-pink blush, natural rosy lipstick"
   },
   {
    "id": "i1795783004944",
    "cat": "c1795782661018",
-   "desc": "",
+   "desc": "Main color: Pure ivory, warm pearl white and soft champagne.\n\nDress: A refined minimalist ivory satin wedding gown featuring a gently gathered sweetheart neckline, delicate overlapping bust panels and a structured fitted corset with a pointed lower edge.\n\nSleeves: Small off-the-shoulder puff sleeves made from delicate ivory floral lace.\n\nSkirt: An elegant fitted floor-length satin skirt with diagonal fabric draping, a narrow front opening and a softly flared lower silhouette.\n\nVeil: An exceptionally long cathedral-length ivory bridal veil cascading from the crown and spreading broadly across the floor in luminous translucent folds.\n\nFootwear: Classic ivory pointed-toe bridal pumps.\n\nAccessories: A delicate lace bridal headpiece and small pearl earrings.\n\nHairstyle: Loose romantic waves with a naturally parted crown.\n\nMakeup: Soft neutral eyeshadow, delicate eyeliner, luminous pink blush and natural rose lipstick.",
    "img": "images/i1795783004944.jpg",
-   "fav": false
+   "fav": false,
+   "name": "Ivory Eternity",
+   "naiPrompt": "refined minimalist ivory satin wedding gown, gently gathered sweetheart neckline, overlapping bust panels, structured fitted corset, visible delicate corset seams, pointed corset lower edge, small off-the-shoulder ivory floral lace puff sleeves, fitted floor-length ivory satin skirt, diagonal fabric draping, narrow front skirt opening, softly flared lower silhouette, 1.5::exceptionally long cathedral-length ivory bridal veil, translucent veil spreading broadly across floor, luminous flowing veil folds::, classic ivory pointed-toe bridal pumps, delicate lace bridal headpiece, small pearl earrings, loose romantic waves, naturally parted crown, soft neutral eyeshadow, delicate eyeliner, luminous pink blush, natural rose lipstick"
   },
   {
    "id": "i1795783432970",
    "cat": "c1795782661018",
-   "desc": "",
+   "desc": "Main color: Antique ivory, muted champagne and pearl beige.\n\nDress: A luxurious ivory satin bridal gown featuring a sculpturally folded sweetheart neckline, overlapping diagonal bust panels, long fitted sleeves and a broad structured corset-like waistband.\n\nSkirt: A fitted satin skirt with soft diagonal draping, a central front slit and dramatic sculptural bow-like fabric arrangements positioned along both sides of the lower hips and thighs.\n\nTrain: A voluminous floor-sweeping satin train spreading outward in broad champagne-colored folds.\n\nVeil: A long translucent ivory bridal veil secured beneath an enormous floral crown.\n\nHeadwear: A magnificent halo-shaped bridal headdress composed of oversized three-dimensional ivory roses, intricate lace and delicate pearl decorations.\n\nFootwear: Ivory pointed-toe satin bridal pumps.\n\nAccessories: Subtle pearl earrings and delicate bridal jewelry.\n\nHairstyle: Loose cascading waves beneath the sculptural rose headdress.\n\nMakeup: Champagne eyeshadow, soft eyeliner, warm pink blush and muted rose lipstick.",
    "img": "images/i1795783432970.jpg",
-   "fav": false
+   "fav": false,
+   "name": "Cathedral of Roses",
+   "naiPrompt": "luxurious antique-ivory satin bridal gown, sculpturally folded sweetheart neckline, overlapping diagonal bust panels, long fitted ivory sleeves, broad structured corset-like waistband, fitted satin skirt, soft diagonal skirt draping, central front slit, 1.4::dramatic oversized sculptural bow-like satin fabric arrangements on both sides of lower hips and thighs::, voluminous floor-sweeping satin train, broad champagne-colored fabric folds, long translucent ivory bridal veil, 1.5::magnificent halo-shaped bridal headdress composed of enormous three-dimensional ivory roses, intricate lace, delicate pearl decorations::, ivory pointed-toe satin bridal pumps, subtle pearl earrings, loose cascading waves beneath floral headdress, champagne eyeshadow, soft eyeliner, warm pink blush, muted rose lipstick"
   },
   {
    "id": "i1795783443989",
    "cat": "c1795782661018",
-   "desc": "",
+   "desc": "Main color: Snow white, antique silver, pearl ivory and crystal gray.\n\nDress: A regal floor-length ivory satin wedding gown featuring a high closed neckline, an intricate floral lace upper bodice, a closely fitted waist and long elegant sleeves. Delicate embroidered lace decorates the collar, shoulders and waist.\n\nSkirt: A fitted satin skirt with overlapping diagonal front panels, soft gathering around the hips and a narrow front opening revealing the footwear.\n\nTrain: A magnificent translucent ivory and silver bridal train with shimmering floral lace embroidery and softly flowing fabric panels.\n\nVeil: A long silver-white bridal veil secured beneath an elaborate Gothic royal crown.\n\nAccessories: A tall antique-silver filigree crown featuring ornate pointed architectural details, delicate crystals and long silver chandelier earrings.\n\nFootwear: Classic ivory pointed-toe bridal pumps.\n\nHairstyle: Loose cascading waves flowing down beneath the royal crown.\n\nMakeup: Cool silver eyeshadow, delicate black eyeliner, porcelain-pink blush and rosy lipstick.",
    "img": "images/i1795783443989.jpg",
-   "fav": false
+   "fav": false,
+   "name": "Sovereign of Winter",
+   "naiPrompt": "regal floor-length snow-white satin wedding gown, 1.3::high closed neckline, intricate floral lace upper bodice, embroidered lace collar, delicate lace shoulder decorations, closely fitted waist, long fitted ivory sleeves::, fitted satin skirt, overlapping diagonal front panels, soft hip gathering, narrow front skirt opening, magnificent translucent ivory and silver bridal train, shimmering floral lace embroidery, softly flowing fabric panels, long silver-white bridal veil, 1.5::tall antique-silver gothic royal crown, ornate pointed architectural filigree, intricate crystal decorations::, long silver chandelier earrings, classic ivory pointed-toe bridal pumps, loose cascading waves beneath royal crown, cool silver eyeshadow, delicate black eyeliner, porcelain-pink blush, rosy lipstick"
   },
   {
    "id": "i1795783454531",
@@ -3306,9 +3324,11 @@
   {
    "id": "i1795784325022",
    "cat": "c1795782661018",
-   "desc": "",
+   "desc": "Main color: Pearlescent blush pink, champagne gold and luminous ivory.\n\nDress: An ethereal blush-pink silk gown featuring a deeply curved sweetheart neckline, delicately pleated shell-shaped bust panels and a sculpturally gathered high waist.\n\nWaistwear: An elaborate antique-gold floral belt positioned beneath the bust, decorated with intricate filigree, miniature crystals and pearl embellishments.\n\nSkirt: A floor-length blush satin skirt composed of overlapping draped panels, luminous diagonal folds and a narrow central opening.\n\nTrain: Exceptionally long translucent blush-pink fabric panels cascading from the shoulders and arms, spreading into a magnificent floor-sweeping train.\n\nHeadwear: An elaborate celestial bridal crown featuring a central arrangement of ivory flowers, radiant golden sunburst spikes, intricate botanical ornaments and numerous dangling pearl chains.\n\nAccessories: Delicate gold earrings, pearl hair chains and subtle golden wrist jewelry.\n\nFootwear: Barefoot.\n\nHairstyle: Loose romantic cascading waves decorated with pearls and miniature golden ornaments.\n\nMakeup: Luminous rose-gold eyeshadow, delicate eyeliner, soft pink blush and glossy rose lipstick.",
    "img": "images/i1795784325022.jpg",
-   "fav": false
+   "fav": false,
+   "name": "Celestial Aphrodite",
+   "naiPrompt": "ethereal pearlescent blush-pink silk bridal gown, deeply curved sweetheart neckline, delicately pleated shell-shaped bust panels, sculpturally gathered high waist, elaborate antique-gold floral underbust belt, intricate golden filigree, miniature crystals, pearl embellishments, floor-length blush satin skirt, overlapping draped skirt panels, luminous diagonal fabric folds, narrow central front opening, 1.4::exceptionally long translucent blush-pink shoulder drapes, flowing sheer fabric panels cascading from arms, magnificent floor-sweeping bridal train::, 1.5::elaborate celestial bridal crown, radiant golden sunburst spikes, central arrangement of ivory flowers, intricate golden botanical ornaments, numerous dangling pearl chains::, delicate gold earrings, pearl hair chains, subtle golden wrist jewelry, barefoot, loose romantic cascading waves, miniature pearl hair decorations, luminous rose-gold eyeshadow, delicate eyeliner, soft pink blush, glossy rose lipstick"
   },
   {
    "id": "i1795784331861",
