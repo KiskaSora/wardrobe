@@ -872,7 +872,7 @@ body.select .hs .hero-side{top:clamp(84px,12vh,112px)}
   <div class="left"><div id="anno"></div>
    <button class="nv l" id="nvL" onclick="step(-1)" aria-label="Предыдущий">‹</button><button class="nv r" id="nvR" onclick="step(1)" aria-label="Следующий">›</button></div>
   <div class="info">
-   <div class="kick" id="vCat"></div><h3 id="vTtl"></h3><div class="ot" id="vOt"></div>
+   <div class="kick" id="vCat"></div><h3 id="vTtl"></h3>
    <dl class="facts" id="vFacts"></dl>
    <div class="mact"><button class="pri ed" id="bFav" onclick="toggleFav()">♡ в любимое</button><button onclick="copyImg()">копировать фото</button><button onclick="saveImg()">скачать</button><button onclick="copyDesc()">копировать описание</button></div>
    <div class="blk" id="naiB"><div class="kick">промпт NovelAI <button onclick="copyNai()">копировать</button></div><textarea id="vNai" rows="3" spellcheck="false" autocomplete="off" data-lpignore="true" data-form-type="other" placeholder="Теги NovelAI через запятую…"></textarea></div>
@@ -1784,16 +1784,16 @@ function anno(i,d){
   return `<div class="anno"><div class="ph photo" style="left:${IX}%;width:${IW}%;background-image:url('${i.img}')"></div>
     <svg class="ln" viewBox="0 0 100 100" preserveAspectRatio="none">${zs.map(z=>z.svg).join('')}</svg>${zs.map(z=>z.html).join('')}</div>`;
 }
-const FACTS=[['Main color','Цвет'],['Silhouette','Силуэт'],['Length','Длина'],['Sleeves','Рукава'],['Accessories','Аксессуары'],['Makeup','Макияж']];
+const FACTS=[['Main color','Цвет'],['Silhouette','Силуэт'],['Length','Длина'],['Sleeves','Рукава'],['Accessories','Аксессуары'],['Makeup','Макияж'],['Outfit','Наряд'],['Dress','Платье']];
+function outfitFacts(d){const rows=FACTS.map(([key,label])=>[label,fld(d,key)]).filter(([,value])=>value);return rows.length?rows:(String(d||'').trim()?[['Описание',String(d).trim()]]:[])}
 function paint(dir){
   const i=item();if(!i)return;const d=i.desc||'';
   $('vImg').src=i.img;$('anno').innerHTML=anno(i,d);
   $('vDesc').readOnly=!can();$('vDesc').value=d;$('vNai').value=i.nai||'';$('vNai').readOnly=!can();$('naiB').hidden=!can()&&!i.nai;
   const k=navL.indexOf(openId);
   $('vCat').textContent=catName(i.cat)+' · '+charName(charOf(i))+(navL.length>1?' · '+(k+1)+' / '+navL.length:'');
-  const mc=fld(d,'Main color');$('vTtl').hidden=false;$('vTtl').textContent=ttl(i);
-  $('vOt').textContent=fld(d,'Outfit')||(mc?'':d);
-  $('vFacts').innerHTML=FACTS.filter(([f])=>fld(d,f)).map(([f,r])=>`<div><dt>${r}</dt><dd>${esc(fld(d,f))}</dd></div>`).join('');
+  $('vTtl').hidden=false;$('vTtl').textContent=ttl(i);
+  $('vFacts').innerHTML=outfitFacts(d).map(([label,value])=>`<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`).join('');
   $('bFav').classList.toggle('on',!!i.fav);$('bFav').textContent=i.fav?'♥ в любимом':'♡ в любимое';
   $('nvL').hidden=$('nvR').hidden=navL.length<2;
   if(dir){const a=$('anno');a.classList.remove('fade');void a.offsetWidth;a.classList.add('fade')}
