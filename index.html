@@ -214,6 +214,7 @@ dialog{border:1px solid var(--bd);box-shadow:0 20px 60px rgba(0,0,0,.45)}
  </div>
  <div class="db">
   <span class="chip" id="vCat"></span>
+  <h3 id="vOutfitTitle" style="margin:8px 0 12px;line-height:1.2;overflow-wrap:anywhere"></h3>
   <textarea id="vDesc" placeholder="Описание: что это, с чем носить…" rows="3"></textarea>
   <div class="row"><button onclick="copyImg()"><svg class="i"><use href="#i-copy"/></svg> Копировать фото</button><button class="ghost" onclick="saveImg()"><svg class="i"><use href="#i-dl"/></svg> Скачать</button></div>
   <div class="row"><button class="ghost" onclick="copyDesc()"><svg class="i"><use href="#i-copy"/></svg> Копировать описание</button></div>
@@ -348,7 +349,8 @@ const ban=(cid,its)=>{const nw=its.filter(isNew);if(!nw.length||selOn)return '';
   const last=Math.max(...nw.map(i=>+String(i.id).slice(1))),n=nw.length,m=n%10,w=(n%100>10&&n%100<20)?'образов':m==1?'образ':(m>1&&m<5)?'образа':'образов';
   return `<div class="nb"><b>NEW</b><div><strong>Новое на полке · ${n} ${w}</strong>добавлено ${new Date(last).toLocaleDateString('ru',{day:'numeric',month:'long'})}</div><button onclick="hideBan('${cid}',${n})" aria-label="Скрыть">✕</button></div>`};
 function hideBan(cid,n){try{localStorage.setItem(nbKey(cid),String(n))}catch(e){}render()}
-const tile=i=>{const on=selOn&&sel.has(i.id);return `<div class="t${on?' sel':''}" data-outfit-id="${esc(i.id)}" onclick="${selOn?`pick('${i.id}',this)`:`openItem('${i.id}')`}"><div class="p"><img src="${esc(WardrobePerf.preview(i.img||''))}"${WardrobePerf.markup(i.img||'')} alt="" loading="lazy" decoding="async" onerror="retry(this)">${isNew(i)&&!selOn?'<div class="nw">NEW</div>':''}${i.fav&&!selOn?`<div class="hb">${ICON('heart')}</div>`:''}${selOn?`<div class="ck">${on?ICON('check'):''}</div>`:''}</div><span>${esc(i.desc||'Без описания')}</span></div>`};
+const outfitTitle=i=>String(i?.name||'').trim()||'Без названия';
+const tile=i=>{const on=selOn&&sel.has(i.id);return `<div class="t${on?' sel':''}" data-outfit-id="${esc(i.id)}" onclick="${selOn?`pick('${i.id}',this)`:`openItem('${i.id}')`}"><div class="p"><img src="${esc(WardrobePerf.preview(i.img||''))}"${WardrobePerf.markup(i.img||'')} alt="" loading="lazy" decoding="async" onerror="retry(this)">${isNew(i)&&!selOn?'<div class="nw">NEW</div>':''}${i.fav&&!selOn?`<div class="hb">${ICON('heart')}</div>`:''}${selOn?`<div class="ck">${on?ICON('check'):''}</div>`:''}</div><span>${esc(outfitTitle(i))}</span></div>`};
 const selBtn=()=>`<button class="ghost ed" onclick="toggleSel()">${ICON('check')} ${selOn?'Отменить выбор':'Выбрать'}</button>`;
 const addTile=c=>`<button class="addt ed" onclick="openAdd('${c}')" aria-label="Добавить вещь">${ICON('plus')}</button>`;
 const wdBeta=/\.workers\.dev$/i.test(location.hostname);
@@ -619,7 +621,7 @@ function addItem(){
 const item=()=>S.items.find(x=>x.id===openId);
 function fit(){const t=$('vDesc');t.style.height='auto';t.style.height=Math.max(90,t.scrollHeight)+'px'}
 function paint(dir){
-  const i=item();$('vDesc').readOnly=!can();$('vImg').src=i.img;$('vDesc').value=i.desc||'';
+  const i=item();$('vDesc').readOnly=!can();$('vImg').src=i.img;$('vDesc').value=i.desc||'';$('vOutfitTitle').textContent=outfitTitle(i);
   const k=navL.indexOf(openId);
   $('vCat').textContent=catName(i.cat)+(V==='fav'||V==='all'?' · '+charName(S.cats.find(c=>c.id===i.cat)?.char):'')+(navL.length>1?' · '+(k+1)+'/'+navL.length:'');
   $('bFav').classList.toggle('on',!!i.fav);
@@ -1110,7 +1112,7 @@ function parseWardrobeImport(raw,mode='auto'){return WardrobeImport.parse(raw,mo
  function metaEdit(list){if(!can()||!list.length)return;const one=list.length===1;meta.body.replaceChildren(el('p','note',one?'Теги через запятую. Промпт необязателен. Всё, что публикуется на GitHub, доступно посетителям — не добавляй секретный стиль.':'Указанные теги добавятся к существующим тегам выбранных нарядов.'));const t=el('textarea');t.placeholder='Например: Для Годжо, Свидание, Нежное';if(one)t.value=custom(list[0]).join(', ');meta.body.append(t);let p;if(one){p=el('textarea');p.placeholder='Необязательный промпт NovelAI (только одежда)';p.value=list[0].naiPrompt||'';meta.body.append(el('p','note','NovelAI'),p)}meta.body.append(btn('Сохранить',async()=>{const set=new Set(list.map(i=>i.id));const values=[...new Set(t.value.split(/[,;\n]+/).map(x=>x.trim()).filter(Boolean))].slice(0,60);if(await change({...S,items:S.items.map(i=>{if(!set.has(i.id))return i;const n={...i,tags:one?values:[...new Set([...custom(i),...values])]};if(one)n.naiPrompt=p.value.trim();return n})})){meta.d.close();if(!$('det').hidden)paint();toast('Сохранено')}},true));meta.d.showModal()}
  const toolRow=el('div');toolRow.id='w26Tools';$('bar').append(toolRow);
  const detail=el('div');detail.id='w26Meta';$('vDesc').after(detail);
- function detailUI(){detail.replaceChildren();const i=item();if(!i)return;if(i.name)detail.append(el('b','',i.name));const ts=tags(i);if(ts.length){const rr=el('div','w26tags');for(const t of ts){const a=el('span','chip',t);rr.append(a)}detail.append(rr)}if(i.naiPrompt&&String(i.naiPrompt).trim()){detail.append(el('p','note','Промпт NovelAI'));const p=el('div','',i.naiPrompt);p.id='w26Prompt';detail.append(p,btn('Копировать промпт',async()=>{try{await navigator.clipboard.writeText(i.naiPrompt);toast('Промпт скопирован')}catch(e){toast('Не удалось скопировать')}}))}if(can()){const r=el('div','w26line');r.append(btn('Умный импорт',()=>{flush();window.smartImportExisting([i])}),btn('Теги / + NovelAI',()=>{flush();metaEdit([i])}),btn('Редактор фото',()=>imageEdit(i)));detail.append(r)}}
+ function detailUI(){detail.replaceChildren();const i=item();if(!i)return;const ts=tags(i);if(ts.length){const rr=el('div','w26tags');for(const t of ts){const a=el('span','chip',t);rr.append(a)}detail.append(rr)}if(i.naiPrompt&&String(i.naiPrompt).trim()){detail.append(el('p','note','Промпт NovelAI'));const p=el('div','',i.naiPrompt);p.id='w26Prompt';detail.append(p,btn('Копировать промпт',async()=>{try{await navigator.clipboard.writeText(i.naiPrompt);toast('Промпт скопирован')}catch(e){toast('Не удалось скопировать')}}))}if(can()){const r=el('div','w26line');r.append(btn('Умный импорт',()=>{flush();window.smartImportExisting([i])}),btn('Теги / + NovelAI',()=>{flush();metaEdit([i])}),btn('Редактор фото',()=>imageEdit(i)));detail.append(r)}}
  const oldPaint=paint;paint=function(dir){oldPaint(dir);detailUI()};
  async function toDraft(list,close=false){if(!list.length||!confirm(`Перенести в черновики: ${list.length}?`))return;const set=new Set(list.map(i=>i.id));if(await change({...S,items:S.items.filter(i=>!set.has(i.id)),drafts:[...drafts(),...list]})){sel.clear();selOn=false;if(close)closeDet();else render();toast('Перенесено в черновики')}}
  function row(i){const r=el('div','w26row');const im=el('img');im.src=i.img||'';im.loading='lazy';const d=el('div','w26txt',(i.desc||'Без описания').slice(0,110));r.append(im,d);return {r,d}}
@@ -1324,7 +1326,7 @@ html,dialog,#det .db{scrollbar-width:thin;scrollbar-color:#d6a0b7 transparent}
     card.type='button';
     card.onclick=()=>openEditorialItem(i);
     if(i.img)card.append(photo(i.img));
-    card.append(el('strong','',catName(i.cat)),el('small','',charName(owner(i))));
+    card.append(el('strong','',outfitTitle(i)),el('small','',catName(i.cat)+' · '+charName(owner(i))));
     grid.append(card);
    }
   }else sortedCats().forEach(c=>grid.append(issueCard(c)));
