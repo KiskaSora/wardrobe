@@ -976,7 +976,7 @@ const ban=(cid,its)=>{const nw=its.filter(isNew);if(!nw.length||selOn)return '';
   return `<div class="nb"><b>NEW</b><div><strong>Новое на полке · ${n} ${w}</strong>добавлено ${new Date(last).toLocaleDateString('ru',{day:'numeric',month:'long'})}</div><button onclick="hideBan('${cid}',${n})" aria-label="Скрыть">✕</button></div>`};
 function hideBan(cid,n){try{localStorage.setItem(nbKey(cid),String(n))}catch(e){}render()}
 const short=s=>{s=s.trim();let t=s.split(/,|;| — /)[0];if(t.length>64){const w=t.search(/\s(with|over|under|and|in)\s/i);if(w>12)t=t.slice(0,w)}return t.trim()};
-const ttl=i=>{const d=i.desc||'',m=d.match(/outfit:\s*([^.]*)/i);return m?short(m[1]):d.trim()};
+const ttl=i=>String(i?.name||'').trim()||'Без названия';
 const fmtD=t=>new Date(t).toLocaleDateString('ru',{day:'numeric',month:'long'});
 const tile=(i,meta)=>{const on=selOn&&sel.has(i.id);if(typeof meta!=='string'){const t=stamp(i);meta=t?'добавлено '+fmtD(t):''}return `<div class="t${on?' sel':''}" onclick="${selOn?`pick('${i.id}',this)`:`openItem('${i.id}')`}"><div class="p"><img src="${i.img}" alt="" loading="lazy" onerror="retry(this)">${isNew(i)&&!selOn?'<div class="nw">NEW</div>':''}${i.fav&&!selOn?`<div class="hb">${ICON('heart')}</div>`:''}${selOn?`<div class="ck">${on?ICON('check'):''}</div>`:''}</div>${ttl(i)?`<span>${esc(ttl(i))}</span>`:''}${meta?`<em class="tm">${esc(meta)}</em>`:''}</div>`};
 const selBtn=()=>`<button class="ghost ed" onclick="toggleSel()">${ICON('check')} ${selOn?'Отменить выбор':'Выбрать'}</button>`;
@@ -1247,7 +1247,7 @@ function addItem(){
 const item=()=>S.items.find(x=>x.id===openId);
 function fit(){for(const id of ['vDesc','vNai']){const t=$(id);t.style.height='auto';t.style.height=Math.max(id==='vNai'?70:90,t.scrollHeight)+'px'}}
 function paint(dir){
-  const i=item();$('vDesc').readOnly=!can();{const m=(i.desc||'').match(/outfit:\s*([^.]*)/i);$('vTtl').hidden=!m;$('vTtl').textContent=m?short(m[1]):''}$('vImg').src=i.img;$('vDesc').value=i.desc||'';$('vNai').value=i.nai||'';$('vNai').readOnly=!can();$('naiB').hidden=!can()&&!i.nai;
+  const i=item();$('vDesc').readOnly=!can();$('vTtl').hidden=false;$('vTtl').textContent=ttl(i);$('vImg').src=i.img;$('vDesc').value=i.desc||'';$('vNai').value=i.nai||'';$('vNai').readOnly=!can();$('naiB').hidden=!can()&&!i.nai;
   const k=navL.indexOf(openId);
   $('vCat').textContent=charName(charOf(i))+' · '+catName(i.cat)+(navL.length>1?' · '+(k+1)+'/'+navL.length:'');
   $('bFav').classList.toggle('on',!!i.fav);
@@ -1746,7 +1746,7 @@ function oChar(){
 
 /* ---------- 3. lists: a shelf, favourites, search, everything ---------- */
 function card(i){const on=selOn&&sel.has(i.id);
-  return `<div class="it paper${on?' sel':''}" data-outfit-id="${esc(i.id)}" onclick="${selOn?`pick('${i.id}',this)`:`openItem('${i.id}')`}"><div class="ph photo"><img src="${esc(WardrobePerf.preview(i.img||''))}"${WardrobePerf.markup(i.img||'')} alt="" loading="lazy" decoding="async"></div>${isNew(i)&&!selOn?'<div class="nw">NEW</div>':''}${i.fav&&!selOn?'<div class="fv">♥</div>':''}${selOn?`<div class="ck">${on?ICON('check'):''}</div>`:''}<div class="cap">${esc(fld(i.desc,'Main color')||ttl(i)||catName(i.cat))}</div></div>`}
+  return `<div class="it paper${on?' sel':''}" data-outfit-id="${esc(i.id)}" onclick="${selOn?`pick('${i.id}',this)`:`openItem('${i.id}')`}"><div class="ph photo"><img src="${esc(WardrobePerf.preview(i.img||''))}"${WardrobePerf.markup(i.img||'')} alt="" loading="lazy" decoding="async"></div>${isNew(i)&&!selOn?'<div class="nw">NEW</div>':''}${i.fav&&!selOn?'<div class="fv">♥</div>':''}${selOn?`<div class="ck">${on?ICON('check'):''}</div>`:''}<div class="cap">${esc(ttl(i))}</div></div>`}
 function drawGrid(){const g=$('g');if(!g)return;if(V==='fav'||(V==='all'&&favAll))LIST=S.items.filter(i=>i.fav);const f=LIST.filter(match),visible=f.slice(0,archiveAllLimit);
   const add=V==='cat'&&!filterOn()&&!selOn?`<button class="addt ed" onclick="openAdd('${catId}')" aria-label="Добавить образ">+</button>`:'';
   g.innerHTML=add+visible.map(card).join('')+(visible.length<f.length?`<button class="pbtn" style="grid-column:1/-1;justify-self:center" onclick="moreArchiveOutfits()">Ещё наряды · ${visible.length} из ${f.length}</button>`:'')+(f.length||add?'':`<div class="empty">${filterOn()?'Ничего не нашлось (；´∀｀)':V==='fav'||favAll?'Здесь будут образы, отмеченные сердечком.':'Пока пусто.'}</div>`);
@@ -1791,7 +1791,7 @@ function paint(dir){
   $('vDesc').readOnly=!can();$('vDesc').value=d;$('vNai').value=i.nai||'';$('vNai').readOnly=!can();$('naiB').hidden=!can()&&!i.nai;
   const k=navL.indexOf(openId);
   $('vCat').textContent=catName(i.cat)+' · '+charName(charOf(i))+(navL.length>1?' · '+(k+1)+' / '+navL.length:'');
-  const mc=fld(d,'Main color');$('vTtl').textContent=mc||ttl(i)||'Образ';
+  const mc=fld(d,'Main color');$('vTtl').hidden=false;$('vTtl').textContent=ttl(i);
   $('vOt').textContent=fld(d,'Outfit')||(mc?'':d);
   $('vFacts').innerHTML=FACTS.filter(([f])=>fld(d,f)).map(([f,r])=>`<div><dt>${r}</dt><dd>${esc(fld(d,f))}</dd></div>`).join('');
   $('bFav').classList.toggle('on',!!i.fav);$('bFav').textContent=i.fav?'♥ в любимом':'♡ в любимое';
