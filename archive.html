@@ -2214,21 +2214,31 @@ const photo=el('input');photo.type='file';photo.accept='image/*';photo.hidden=tr
 </script>
 <script>window.wdChatExportDialog=WardrobeChatExport.create({state:()=>S,toast,import:list=>window.smartImportExisting(list)});</script>
 <style id="wd-archive-pagination">
-/* Gallery pagination is outside the light paper cards. Keep an opaque, readable theme surface. */
+/* Use the actual gallery materials and typefaces, not a separate button palette. */
 body button.pbtn.wd-more-outfits{
   grid-column:1/-1;justify-self:center;align-self:start;
   display:inline-flex!important;align-items:center!important;justify-content:center!important;
   width:fit-content!important;max-width:100%!important;min-height:44px!important;
-  margin:12px auto 24px!important;padding:10px 20px!important;
-  background:#251b14!important;color:#fff0d6!important;border:1px solid #b8975a!important;
-  border-radius:14px!important;font:600 13px/1.35 Manrope,system-ui,sans-serif!important;
-  letter-spacing:0!important;opacity:1!important;box-shadow:0 4px 14px #0005!important;
+  margin:4px auto 20px!important;padding:9px 18px!important;
+  background:radial-gradient(ellipse at 20% 10%,#ffffff59,transparent 50%),radial-gradient(ellipse at 85% 90%,#7850282e,transparent 55%),var(--paper)!important;
+  color:var(--pink)!important;border:0!important;
+  border-radius:12px!important;font:400 12px/1.35 var(--type)!important;
+  letter-spacing:.3px!important;opacity:1!important;box-shadow:0 3px 12px #0003!important;
   text-shadow:none!important;cursor:pointer!important;
+  outline:none;
 }
-body.oly button.pbtn.wd-more-outfits{background:#45291e!important;color:#fff1df!important;border-color:#e4bd8d!important}
-body.sky button.pbtn.wd-more-outfits{background:#242740!important;color:#eee9ff!important;border-color:#9c9ac4!important}
-body button.pbtn.wd-more-outfits:hover{outline:1px solid currentColor;outline-offset:2px}
-body button.pbtn.wd-more-outfits:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+body.oly:not(.sky) button.pbtn.wd-more-outfits{
+  background:color-mix(in srgb,var(--odeep) 82%,var(--otx))!important;
+  color:var(--otx)!important;border:1px solid var(--oe)!important;
+  font:500 12px/1.35 Manrope,system-ui,sans-serif!important;
+}
+body.sky button.pbtn.wd-more-outfits{
+  background:var(--zpp)!important;color:var(--zpi)!important;
+  font:500 13px/1.35 var(--zs)!important;
+}
+body.sky[data-vibe=case] button.pbtn.wd-more-outfits{border-radius:2px!important}
+body button.pbtn.wd-more-outfits:hover{filter:brightness(1.05);outline:none}
+body button.pbtn.wd-more-outfits:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 </style>
 </body>
 </html>
