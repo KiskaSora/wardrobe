@@ -6520,65 +6520,83 @@
   {
    "id": "i1797341690127",
    "cat": "c1791882466077",
-   "desc": "",
+   "desc": "Main color: Washed charcoal, faded black, dark cherry and oxidized silver.\n\nTop: An oversized charcoal-gray T-shirt with a faded dark red graphic print, loose short sleeves and an asymmetrically draped hem.\n\nBottoms: Extremely wide-leg washed black denim jeans with distressed knees, worn fabric detailing and heavily frayed hems.\n\nFootwear: Chunky black leather shoes with thick platform soles.\n\nAccessories: Black and silver over-ear headphones resting around the neck, layered silver chain necklaces, oversized silver rings and a large burgundy leather shoulder bag.",
    "img": "images/asset-60e4bba0e5612321b0a09e3989552b9d2ed711586ec57e326a5414deb0cf943b.jpg",
-   "fav": false
+   "fav": false,
+   "name": "01\\. Grunge Cherry",
+   "naiPrompt": "oversized charcoal-gray graphic t-shirt, faded dark red graphic print, loose short sleeves, asymmetrically draped shirt hem, extremely baggy washed black denim jeans, wide-leg jeans, distressed knees, worn denim texture, heavily frayed hems, chunky black leather platform shoes, black and silver over-ear headphones around neck, layered silver chain necklaces, oversized silver rings, large burgundy leather shoulder bag, grunge fashion, alternative streetwear"
   },
   {
    "id": "i1797341690128",
    "cat": "c1791882466077",
-   "desc": "",
+   "desc": "Main color: Powder blue, black, white and muted gold.\n\nTop: A loose powder-blue button-up shirt with a pointed collar, partially unbuttoned neckline, rolled sleeves and front panels tied together at the waist.\n\nBottoms: A fitted high-waisted black mini skirt with subtle diagonal draping.\n\nLegwear: Plain white ankle socks.\n\nFootwear: Polished black leather loafers with chunky block heels.\n\nAccessories: A black quilted shoulder bag with a golden chain strap, a delicate gold wristwatch and minimalist jewelry.",
    "img": "images/asset-0aed4b51f5404d416207ddc84786759189496f0b92c175c7c50b31d9ce06b873.jpg",
-   "fav": false
+   "fav": false,
+   "name": "02\\. Blue Hour",
+   "naiPrompt": "loose powder-blue button-up shirt, pointed shirt collar, partially unbuttoned neckline, rolled-up sleeves, 1.3::shirt tied at waist, knotted front shirt panels::, fitted high-waisted black mini skirt, subtle diagonal skirt draping, white ankle socks, polished black leather loafers, chunky block heels, black quilted shoulder bag, golden chain shoulder strap, delicate gold wristwatch, minimalist jewelry, smart casual fashion"
   },
   {
    "id": "i1797341690129",
    "cat": "c1791882466077",
-   "desc": "",
+   "desc": "Main color: Soft white, faded light-blue denim, pastel pink and gold.\n\nTop: A fitted white ribbed cropped tank top with wide shoulder straps and a rounded neckline.\n\nBottoms: Relaxed light-wash blue jeans with a slightly low-rise waist, loose straight legs and softly distressed denim.\n\nFootwear: Pastel pink chunky lace-up sneakers.\n\nAccessories: Black sunglasses resting on top of the head, layered delicate gold necklaces, thin bracelets and a soft pastel-pink shoulder bag.",
    "img": "images/asset-8d70242841eb95d4c02e04773733f2e62f6f2732fe72b3f647b478df17c21949.jpg",
-   "fav": false
+   "fav": false,
+   "name": "03\\. Strawberry Denim",
+   "naiPrompt": "fitted white ribbed cropped tank top, wide shoulder straps, rounded neckline, exposed midriff, relaxed light-wash blue denim jeans, slightly low-rise jeans, loose straight legs, softly distressed denim, long denim hems gathering over shoes, pastel pink chunky lace-up sneakers, black sunglasses resting on top of head, layered delicate gold necklaces, thin gold bracelets, soft pastel-pink shoulder bag, relaxed feminine streetwear"
   },
   {
    "id": "i1797341974881",
    "cat": "c1791882466077",
-   "desc": "",
+   "desc": "Main color: Black, charcoal gray, dark burgundy and silver.\n\nTop: A fitted asymmetrical black top with a diagonal off-shoulder neckline, long fitted sleeves and softly draped fabric across the bust.\n\nBottoms: A high-waisted charcoal-gray wrap mini skirt with diagonal ruching and an asymmetrical overlapping hem.\n\nLegwear: Sheer black tights.\n\nFootwear: Black leather knee-high pointed-toe boots with silver buckle decorations around the upper edges.\n\nAccessories: An ornate silver floral shoulder brooch and a small structured burgundy shoulder bag.",
    "img": "images/asset-28ab377d50da5b0627f229e1b4ff42ef74bb6f86e5b53c1b6cc0eee5440a6116.jpg",
-   "fav": false
+   "fav": false,
+   "name": "04\\. Midnight Affair",
+   "naiPrompt": "fitted asymmetrical black top, diagonal off-shoulder neckline, single exposed shoulder, long fitted sleeves, softly draped fabric across bust, high-waisted charcoal-gray wrap mini skirt, diagonal ruching, asymmetrical overlapping skirt hem, sheer black tights, black leather knee-high pointed-toe boots, silver buckles around upper boot edges, ornate silver floral shoulder brooch, small structured burgundy shoulder bag, elegant monochrome fashion"
   },
   {
    "id": "i1797341974882",
    "cat": "c1791882466077",
-   "desc": "",
+   "desc": "Main color: Butter yellow, warm ivory, champagne and soft gold.\n\nTop: A fitted butter-yellow ribbed knit cardigan with a low sweetheart neckline, long sleeves and small decorative buttons, layered over an ivory lace-trimmed camisole.\n\nBottoms: High-waisted ivory tailored trousers with fitted hips, gently flared wide legs and elegant flowing fabric.\n\nFootwear: Cream pointed-toe pumps.\n\nAccessories: A delicate pearl necklace, small gold earrings and a miniature structured butter-yellow handbag.",
    "img": "images/asset-33806ebbbed302d6936670fd49f353e82bab6b7129a76edfd586296bd3788123.jpg",
-   "fav": false
+   "fav": false,
+   "name": "05\\. Vanilla Honey",
+   "naiPrompt": "fitted butter-yellow ribbed knit cardigan, low sweetheart neckline, long fitted sleeves, small decorative front buttons, ivory lace-trimmed camisole underneath cardigan, high-waisted ivory tailored trousers, fitted hips, gently flared wide-leg trousers, elegant flowing fabric, cream pointed-toe pumps, delicate pearl necklace, small gold earrings, miniature structured butter-yellow handbag, soft feminine casual fashion"
   },
   {
    "id": "i1797341974883",
    "cat": "c1791882466077",
-   "desc": "",
+   "desc": "Main color: Chocolate brown, caramel, warm beige and ivory.\n\nTop: A fitted ivory camisole with a delicate floral lace neckline and softly gathered fabric.\n\nOuterwear: A cropped chocolate-brown leather jacket with fitted long sleeves, pointed lapels and a subtle vintage finish.\n\nBottoms: A beige pleated mini skirt with a wide fitted waistband and decorative folded detailing across the hips.\n\nFootwear: Dark chocolate-brown knee-high leather boots with pointed toes, softly gathered shafts and low heels.\n\nAccessories: A caramel-brown structured leather handbag, ornate gold earrings and a large gold wristwatch.",
    "img": "images/asset-d6723f6103c578f5e3108ec915b5b2f1cd473582d5b15cf03b045937cbc2aca3.jpg",
-   "fav": false
+   "fav": false,
+   "name": "06\\. Caramel Kiss",
+   "naiPrompt": "fitted ivory camisole, delicate floral lace neckline, softly gathered fabric, cropped chocolate-brown leather jacket, fitted long sleeves, pointed jacket lapels, vintage leather finish, beige pleated mini skirt, wide fitted waistband, decorative folded fabric across hips, dark chocolate-brown leather knee-high boots, pointed toes, softly gathered boot shafts, low heels, caramel-brown structured leather handbag, ornate gold earrings, large gold wristwatch, feminine vintage casual fashion"
   },
   {
    "id": "i1797341974884",
    "cat": "c1791882466077",
-   "desc": "",
+   "desc": "Main color: Deep wine red, faded blue-gray denim and antique gold.\n\nTop: A fitted burgundy ribbed knit top with a broad square neckline, long sleeves and dramatically flared bell cuffs.\n\nBottoms: High-waisted light-wash gray-blue denim jeans, fitted through the hips and thighs with dramatically flared lower legs.\n\nWaistwear: A narrow burgundy leather belt with a small silver buckle.\n\nFootwear: Glossy dark red pointed-toe pumps.\n\nAccessories: A structured burgundy leather shoulder bag and delicate dangling gold earrings.",
    "img": "images/asset-1043dc96ffb5234e0256f68b51a42e00a5184b2af4317c3d276874c017804052.jpg",
-   "fav": false
+   "fav": false,
+   "name": "07\\. Mulled Cherry",
+   "naiPrompt": "fitted deep burgundy ribbed knit top, broad square neckline, long fitted sleeves, 1.3::dramatically flared bell cuffs::, high-waisted light-wash gray-blue denim jeans, fitted hips and thighs, dramatically flared lower legs, bell-bottom jeans, narrow burgundy leather belt, small silver belt buckle, glossy dark red pointed-toe pumps, structured burgundy leather shoulder bag, delicate dangling gold earrings, romantic retro casual fashion"
   },
   {
    "id": "i1797341974885",
    "cat": "c1791882466077",
-   "desc": "",
+   "desc": "Main color: Pale washed denim, cream, ivory and warm gold.\n\nTop: A fitted ivory scoop-neck camisole.\n\nOuterwear: A cropped light-wash denim jacket with a pointed collar, metallic buttons, chest pockets and rolled cuffs.\n\nBottoms: A matching high-waisted light-wash denim mini skirt with a straight silhouette, central front seam and classic denim pockets.\n\nFootwear: Cream knee-high leather boots with pointed toes and softly gathered shafts.\n\nAccessories: A small ivory leather crossbody bag, layered gold necklaces and delicate golden earrings.",
    "img": "images/asset-fa3074ddd347e1495822951e9aa8427835925f2a79eefa4c136ea9709072292c.jpg",
-   "fav": false
+   "fav": false,
+   "name": "08\\. Sunday Denim",
+   "naiPrompt": "fitted ivory scoop-neck camisole, cropped light-wash denim jacket, pointed jacket collar, metallic buttons, chest pockets, rolled sleeve cuffs, matching high-waisted light-wash denim mini skirt, straight skirt silhouette, central front seam, classic denim pockets, double denim outfit, cream leather knee-high boots, pointed toes, softly gathered boot shafts, small ivory leather crossbody bag, layered gold necklaces, delicate golden earrings, feminine casual fashion"
   },
   {
    "id": "i1797341974886",
    "cat": "c1791882466077",
-   "desc": "",
+   "desc": "Main color: Dusty rose, champagne ivory and soft gold.\n\nTop: A fitted dusty-pink long-sleeved top with an asymmetrical off-shoulder neckline, overlapping diagonal fabric panels and elaborate ruching across the bust and waist.\n\nBottoms: High-waisted champagne-ivory trousers with fitted thighs, dramatically flared lower legs and a soft satin finish.\n\nFootwear: Ivory pointed-toe pumps.\n\nAccessories: A miniature structured blush-pink top-handle handbag with golden hardware and ornate dangling gold earrings.",
    "img": "images/asset-592ee1a4353c7eb6ee1b81f4a94913f090dad580e7ddceecd197a082a3423f16.jpg",
-   "fav": false
+   "fav": false,
+   "name": "09\\. Rose Champagne",
+   "naiPrompt": "fitted dusty-pink long-sleeved top, 1.4::asymmetrical off-shoulder neckline, overlapping diagonal fabric panels, elaborate cross-wrap ruching across bust and waist::, fitted sleeves, high-waisted champagne-ivory trousers, fitted thighs, dramatically flared lower legs, soft satin fabric finish, ivory pointed-toe pumps, miniature structured blush-pink top-handle handbag, golden bag hardware, ornate dangling gold earrings, elegant romantic casual fashion"
   },
   {
    "id": "i1797341974887",
@@ -6853,9 +6871,11 @@
   {
    "id": "i1797433098294",
    "cat": "c1794111487497",
-   "desc": "",
+   "desc": "Main color: Muted terracotta, warm ivory, antique burgundy and aged gold.\n\nTop: An ivory wrap-collar blouse with loose three-quarter-length sleeves gathered at the elbows.\n\nBodice: A fitted sleeveless dusty-terracotta waistcoat featuring delicate golden botanical embroidery, a V-shaped neckline and small decorative front buttons.\n\nWaistwear: A wide dark burgundy fabric sash wrapped around the waist.\n\nBottoms: A flowing ankle-length cream skirt with a softly flared silhouette, layered fabric and subtle pale paint stains.\n\nFootwear: Cream stockings and pointed embroidered slippers decorated with delicate floral motifs.\n\nAccessories: A brown leather artist's utility pouch attached to the waist, small paintbrush holders, a long calligraphy brush, pearl earrings, a golden hairpin and white lily hair ornaments.",
    "img": "images/asset-941db613d844fb4faca9525e3c7fb5bd24afc2e611ef1c75ecf7ec2c218bcadb.jpg",
-   "fav": false
+   "fav": false,
+   "name": "10\\. The Painter's Muse",
+   "naiPrompt": "Chinese-inspired historical artist outfit, ivory wrap-collar blouse, loose three-quarter-length sleeves, sleeves gathered at elbows, fitted sleeveless dusty-terracotta waistcoat, delicate golden botanical embroidery, v-shaped neckline, small decorative front buttons, wide dark burgundy fabric waist sash, flowing ankle-length cream skirt, softly flared skirt silhouette, layered fabric, subtle pale paint stains on skirt, cream stockings, pointed embroidered slippers, delicate floral footwear motifs, 1.3::brown leather artist utility pouch attached to waist, small paintbrush holders, artist accessories::, holding long calligraphy brush, pearl earrings, golden hairpin, white lily hair ornaments"
   }
  ],
  "looks": [
