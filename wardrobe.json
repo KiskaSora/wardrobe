@@ -5721,58 +5721,74 @@
   {
    "id": "i1796899254829",
    "cat": "c1796899232318",
-   "desc": "",
+   "desc": "Main color: Obsidian black, blood red, antique gold and dark olive.\n\nTop: A sleeveless black satin wrap vest with a plunging V-neckline, overlapping draped panels and a fitted waist.\n\nShoulder decoration: An extravagant asymmetrical arrangement of dark crimson roses, golden thorn-covered branches and delicate botanical ornaments extending from one shoulder diagonally across the chest.\n\nBottoms: Tailored black straight-leg trousers with subtle front pleats.\n\nWaistwear: A wide dark olive-green brocade sash featuring intricate antique-gold embroidery.\n\nCape: A luxurious floor-length crimson satin cape attached at one shoulder, cascading into a sweeping train.\n\nFootwear: Black lace-up ankle boots with decorative textured detailing.\n\nAccessories: Golden thorn-shaped bracelets, botanical rings and a gold necklace with a deep red gemstone pendant.",
    "img": "images/i1796899254829.jpg",
-   "fav": false
+   "fav": false,
+   "name": "01\\. Crimson Thorn",
+   "naiPrompt": "sleeveless black satin wrap vest, plunging v-neckline, overlapping draped panels, fitted waist, 1.5::asymmetrical shoulder decoration composed of dark crimson roses and golden thorn-covered branches, botanical ornaments extending diagonally across chest::, wide dark olive-green brocade waist sash, intricate antique-gold embroidery, tailored black straight-leg trousers, subtle front pleats, luxurious floor-length crimson satin cape, single-shoulder cape, sweeping crimson train, black lace-up ankle boots, textured leather detailing, golden thorn-shaped bracelets, botanical rings, gold necklace with deep red gemstone pendant"
   },
   {
    "id": "i1796899254830",
    "cat": "c1796899232318",
-   "desc": "",
+   "desc": "Main color: Burning crimson, molten gold, fiery orange and translucent champagne.\n\nTop: An asymmetrical crimson silk drape crossing the torso from one shoulder to the waist, leaving the opposite shoulder and most of the chest exposed.\n\nShoulder decoration: A monumental sculptural ornament resembling an ascending phoenix wing, composed of translucent orange and crimson flame-shaped feathers with luminous golden edges.\n\nWaistwear: A broad sculptural antique-gold waistpiece featuring overlapping feather-shaped plates and elaborate metallic engraving.\n\nBottoms: Voluminous deep crimson satin trousers with flowing wide legs and golden flame embroidery along one leg.\n\nTrain: Layered translucent champagne fabric panels flowing from the waist, accompanied by long fiery orange and crimson extensions resembling phoenix feathers and flames.\n\nFootwear: Dark crimson pointed-toe leather ankle boots.\n\nAccessories: Engraved golden forearm cuffs, delicate upper-arm jewelry and ornate gold rings.",
    "img": "images/i1796899254830.jpg",
-   "fav": false
+   "fav": false,
+   "name": "02\\. Phoenix Incarnate",
+   "naiPrompt": "asymmetrical crimson silk one-shoulder drape, diagonal fabric across torso, exposed opposite shoulder, partially bare chest, 1.6::monumental sculptural phoenix wing shoulder ornament, translucent orange and crimson flame-shaped feathers, luminous golden feather edges, upward sweeping flame silhouette::, broad sculptural antique-gold waistpiece, overlapping feather-shaped metallic plates, elaborate gold engraving, deep crimson satin wide-leg trousers, golden flame embroidery along one trouser leg, layered translucent champagne hip drapes, 1.4::long fiery orange and crimson train resembling phoenix feathers and flowing flames::, dark crimson pointed-toe leather ankle boots, engraved golden forearm cuffs, golden upper-arm jewelry, ornate gold rings"
   },
   {
    "id": "i1796899254831",
    "cat": "c1796899232318",
-   "desc": "",
+   "desc": "Main color: Midnight blue, storm gray, metallic silver and electric turquoise.\n\nTop: An asymmetrical midnight-blue satin top with diagonal pleating across the torso, a single covered shoulder and an exposed opposite shoulder.\n\nShoulder decoration: An elaborate sculptural silver pauldron resembling overlapping crystalline lightning bolts, with sharp angular metallic extensions.\n\nWaistwear: A wide architectural silver waistpiece composed of interconnected geometric plates and pointed lightning-shaped ornaments.\n\nBottoms: Fitted midnight-blue tailored trousers.\n\nCape: A magnificent translucent storm-gray cape embroidered with branching silver lightning bolts, cascading into a broad floor-length train.\n\nFootwear: Black leather knee-high boots with thick soles and low block heels.\n\nAccessories: Sculptural silver lightning-shaped forearm cuffs and oversized silver rings set with turquoise gemstones.",
    "img": "images/i1796899254831.jpg",
-   "fav": false
+   "fav": false,
+   "name": "03\\. Storm Sovereign",
+   "naiPrompt": "asymmetrical midnight-blue satin one-shoulder top, diagonal pleated fabric across torso, exposed opposite shoulder, 1.5::elaborate sculptural silver pauldron, overlapping crystalline lightning bolts, sharp angular metallic shoulder extensions::, wide architectural silver waistpiece, interconnected geometric metallic plates, pointed lightning-shaped ornaments, fitted midnight-blue tailored trousers, 1.4::magnificent translucent storm-gray floor-length cape, branching silver lightning bolt embroidery, broad sweeping cape train::, black leather knee-high boots, thick soles, low block heels, sculptural silver lightning-shaped forearm cuffs, oversized silver rings, turquoise gemstones"
   },
   {
    "id": "i1796899254832",
    "cat": "c1796899232318",
-   "desc": "",
+   "desc": "Main color: Snow white, glacial blue, crystal silver and pearl ivory.\n\nTop: A luxurious fitted white ceremonial coat with a plunging neckline, overlapping pale-blue satin lapels and long tailored sleeves.\n\nShoulder decoration: An extravagant white fur collar surrounded by monumental crystalline ice formations. Long translucent icicle spikes extend outward from both shoulders, accompanied by intricate frost-covered metallic branches.\n\nWaistwear: A broad sculptural silver belt resembling interwoven ice crystals and frozen branches.\n\nBottoms: Fitted silver-white trousers decorated with miniature sparkling crystals.\n\nOuterwear: A magnificent open-front white ceremonial coat with exceptionally long flowing panels, intricate silver frost embroidery and a floor-sweeping train.\n\nFootwear: White knee-high pointed-toe boots decorated with elaborate silver snowflakes and crystalline botanical embroidery.\n\nAccessories: Silver rings set with icy-blue gemstones and delicate crystalline wrist jewelry.",
    "img": "images/i1796899254832.jpg",
-   "fav": false
+   "fav": false,
+   "name": "04\\. Eternal Frost",
+   "naiPrompt": "luxurious fitted snow-white ceremonial coat, plunging v-neckline, overlapping pale-blue satin lapels, long tailored sleeves, 1.6::extravagant white fur collar, monumental crystalline ice shoulder ornaments, enormous translucent icicle spikes extending outward from both shoulders, intricate frost-covered silver branches::, broad sculptural silver waistpiece, interwoven ice crystals, frozen branch ornaments, fitted silver-white trousers, miniature sparkling crystals, exceptionally long open-front ceremonial coat panels, intricate silver frost embroidery, floor-sweeping white train, white knee-high pointed-toe boots, elaborate silver snowflake decorations, crystalline botanical embroidery on boots, silver rings with icy-blue gemstones, crystalline wrist jewelry"
   },
   {
    "id": "i1796899254833",
    "cat": "c1796899232318",
-   "desc": "",
+   "desc": "Main color: Antique rose, champagne beige, dusty mauve and soft gold.\n\nTop: A sleeveless dusty-rose brocade waistcoat with a deeply plunging neckline, intricate golden botanical embroidery, decorative front buttons and pointed lower panels.\n\nDrapery: An asymmetrical translucent champagne-gold drape covering one shoulder and arm, decorated with fine golden chains and delicate ornamental embroidery.\n\nBottoms: Relaxed high-waisted champagne-taupe trousers with softly tapered legs and elegant fabric folds.\n\nWaistwear: A sculptural antique-gold crescent ornament positioned at one hip, accompanied by long dangling chains.\n\nTrain: Two exceptionally long dusty-rose satin panels extending from the waist and cascading onto the floor.\n\nFootwear: Metallic champagne-gold pointed-toe ankle boots.\n\nAccessories: Delicate gold body chains, pearl bracelets, gemstone rings and elongated golden nail jewelry.",
    "img": "images/i1796899254833.jpg",
-   "fav": false
+   "fav": false,
+   "name": "05\\. Gilded Mirage",
+   "naiPrompt": "sleeveless dusty-rose brocade waistcoat, deeply plunging neckline, intricate golden botanical embroidery, decorative front buttons, pointed lower waistcoat panels, 1.3::asymmetrical translucent champagne-gold shoulder drape, flowing fabric covering one arm, delicate golden chain decorations, ornamental embroidery::, relaxed high-waisted champagne-taupe trousers, softly tapered legs, elegant fabric folds, sculptural antique-gold crescent hip ornament, long dangling waist chains, two exceptionally long dusty-rose satin waist panels, floor-sweeping rose-colored train, metallic champagne-gold pointed-toe ankle boots, delicate gold body chains, pearl bracelets, gemstone rings, elongated golden nail jewelry"
   },
   {
    "id": "i1796899254834",
    "cat": "c1796899232318",
-   "desc": "",
+   "desc": "Main color: Radiant gold, champagne ivory, warm bronze and amber.\n\nTop: An elegant Grecian-inspired champagne silk garment draped diagonally across the torso from one shoulder, leaving the opposite side of the chest exposed.\n\nShoulder decoration: A large sculptural golden sunburst ornament set with a central amber gemstone.\n\nWaistwear: A broad antique-gold ceremonial belt featuring elaborate solar filigree, engraved floral patterns and a central amber gemstone.\n\nBottoms: A floor-length champagne silk draped skirt with luxurious pleating, overlapping panels and an asymmetrical opening revealing one leg.\n\nCape: A long metallic-gold satin cape cascading from one shoulder into a magnificent sweeping train.\n\nBack decoration: An enormous architectural golden sun halo composed of numerous elongated metallic rays extending radially behind the shoulders and head.\n\nFootwear: Ivory and gold strappy sandals decorated with amber gemstones.\n\nAccessories: Broad polished golden wrist cuffs, an engraved upper-arm bracelet and delicate golden body chains.",
    "img": "images/i1796899254834.jpg",
-   "fav": false
+   "fav": false,
+   "name": "06\\. Sol Invictus",
+   "naiPrompt": "Grecian-inspired champagne silk ceremonial garment, asymmetrical one-shoulder draped top, diagonal pleating across torso, partially bare chest, sculptural golden sunburst shoulder ornament, central amber gemstone, broad antique-gold ceremonial waist belt, elaborate solar filigree, engraved floral patterns, amber centerpiece, floor-length champagne silk draped skirt, luxurious pleating, overlapping fabric panels, asymmetrical leg opening, metallic-gold single-shoulder satin cape, magnificent floor-sweeping golden train, 1.6::enormous architectural golden sun halo behind head and shoulders, numerous elongated rigid metallic sun rays, radial golden back ornament::, ivory and gold strappy sandals, amber gemstone decorations, broad polished golden wrist cuffs, engraved upper-arm bracelet, delicate golden body chains"
   },
   {
    "id": "i1796899254835",
    "cat": "c1796899232318",
-   "desc": "",
+   "desc": "Main color: Deep turquoise, seafoam blue, luminous ivory and pearl silver.\n\nTop: An asymmetrical deep-teal velvet garment draped across the torso from one shoulder, leaving the opposite shoulder and chest exposed.\n\nShoulder decoration: An extravagant three-dimensional silver ornament resembling ocean foam, sculptural coral branches and curling waves.\n\nSleeve: A flowing translucent turquoise sleeve attached to the decorated shoulder, creating an elegant asymmetrical silhouette.\n\nWaistwear: A broad turquoise brocade waistpiece with intricate silver aquatic embroidery and a pointed lower edge.\n\nBottoms: Luxurious ivory satin wide-leg trousers decorated with numerous vertical strands of miniature pearls.\n\nTrain: Two magnificent translucent seafoam-blue fabric panels cascading from the waist, embroidered with silver coral formations and ocean-inspired botanical patterns.\n\nFootwear: Metallic silver pointed-toe ankle boots.\n\nAccessories: Layered pearl body chains, turquoise bead necklaces, silver rings with turquoise gemstones and delicate pearl jewelry.",
    "img": "images/i1796899254835.jpg",
-   "fav": false
+   "fav": false,
+   "name": "07\\. Ocean's Heir",
+   "naiPrompt": "asymmetrical deep-teal velvet one-shoulder garment, diagonal fabric draping across torso, exposed opposite shoulder, partially bare chest, 1.5::extravagant three-dimensional silver shoulder ornament resembling ocean foam, sculptural coral branches, curling silver waves::, single flowing translucent turquoise sleeve, broad turquoise brocade waistpiece, intricate silver aquatic embroidery, pointed lower edge, luxurious ivory satin wide-leg trousers, 1.3::numerous vertical strands of miniature pearls decorating trousers::, magnificent translucent seafoam-blue waist drapes, long floor-sweeping turquoise train, silver coral embroidery, ocean-inspired botanical patterns, metallic silver pointed-toe ankle boots, layered pearl body chains across chest, turquoise bead necklaces, silver rings with turquoise gemstones, delicate pearl jewelry"
   },
   {
    "id": "i1796899254836",
    "cat": "c1796899232318",
-   "desc": "",
+   "desc": "Main color: Obsidian black, antique gold, champagne ivory and bronze.\n\nTop: A sleeveless black satin ceremonial vest with a dramatically plunging V-neckline and softly gathered fabric panels.\n\nShoulder decoration: Two monumental sculptural golden crescent-shaped pauldrons extending outward and upward from the shoulders. Their surfaces feature intricate concentric metallic ridges resembling the phases of a celestial eclipse.\n\nWaistwear: A broad architectural antique-gold waistpiece composed of layered geometric chevron-shaped plates.\n\nBottoms: Tailored high-waisted black satin trousers with straight fitted legs.\n\nCape: An asymmetrical dual-colored ceremonial cape. One side consists of flowing translucent black fabric, while the opposite side consists of luminous champagne-ivory satin. Both extend into sweeping floor-length trains.\n\nFootwear: Black pointed-toe ankle boots with sculptural metallic-gold toe caps and golden block heels.\n\nAccessories: Oversized black gemstone rings and subtle antique-gold jewelry.",
    "img": "images/i1796899254836.jpg",
-   "fav": false
+   "fav": false,
+   "name": "08\\. Eclipse Majesty",
+   "naiPrompt": "sleeveless obsidian-black satin ceremonial vest, dramatically plunging v-neckline, softly gathered black fabric panels, exposed chest, 1.7::two monumental sculptural golden crescent-shaped pauldrons, enormous curved metallic shoulder ornaments extending outward and upward, sharp crescent moon tips, intricate concentric golden metallic ridges, architectural celestial eclipse shoulder design::, broad architectural antique-gold waistpiece, layered geometric chevron-shaped metallic plates, tailored high-waisted black satin trousers, straight fitted legs, 1.4::asymmetrical dual-colored floor-length ceremonial cape, translucent black fabric on one side, luminous champagne-ivory satin on opposite side, two sweeping contrasting cape trains::, black pointed-toe ankle boots, sculptural metallic-gold toe caps, golden block heels, oversized black gemstone rings, subtle antique-gold jewelry"
   },
   {
    "id": "i1796905044659",
